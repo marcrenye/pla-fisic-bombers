@@ -182,3 +182,5 @@ td { padding: 10px 8px; border-bottom: 1px solid var(--fons-gris); }
   .sensacions { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .pastilla { margin-left: 0; }
 }
+.pastilla.pendent { background: #5C4A12; color: #FFF1C9; }
+.pastilla.treballant { background: #23405F; color: #D9E8F8; }

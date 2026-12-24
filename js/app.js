@@ -1,7 +1,7 @@
 import { store } from './store.js';
 import { drive } from './drive.js';
 
-const VERSIO = '1.1';
+const VERSIO = '1.2';
 const $app = document.getElementById('app');
 let pla = null;
 let obert = null;            // sessió amb el panell «Canviar» obert (clau data|franja)
@@ -407,13 +407,16 @@ function pintaEstatDrive() {
   if (!el) return;
   const e = drive.estat();
   el.hidden = !drive.configurat();
-  el.textContent = drive.connectat() ? e.text : 'Drive: sense connectar';
+  el.textContent = drive.connectat() ? (drive.teToken() || e.classe ? e.text : 'Toca per desar a Drive') : 'Drive: sense connectar';
   el.className = 'pastilla ' + (e.classe || '');
 }
 
 // ---------- esdeveniments ----------
 document.addEventListener('click', async (ev) => {
   const el = ev.target.closest('[data-accio]');
+  if (ev.target.closest('#drive-estat') && drive.configurat() && drive.connectat()) {
+    ev.preventDefault(); await drive.sincronitza(); render(); return;
+  }
   if (!el || el.tagName === 'INPUT') return;
   const { accio, clau, id } = el.dataset;
   if (accio === 'obre') { obert = obert === clau ? null : clau; render(); }
@@ -481,6 +484,6 @@ fetch(`data/pla.json?v=${VERSIO}`)
   .then((p) => {
     pla = p;
     render();
-    if (drive.configurat() && drive.connectat()) drive.sincronitza().then(render);
+    if (drive.configurat() && drive.connectat()) pintaEstatDrive();
   })
   .catch(() => { $app.innerHTML = '<p class="avis">No s\'ha pogut carregar el pla. Torna-ho a provar.</p>'; });

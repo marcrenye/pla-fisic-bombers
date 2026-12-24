@@ -32,7 +32,8 @@ export const drive = {
     localStorage.removeItem(CLAU_CONNECTAT);
     posaEstat('Sense connectar');
   },
-  sincronitza: () => sincronitza(),
+  sincronitza: () => sincronitza(true),
+  teToken: () => Boolean(token && Date.now() < caducitat - 60000),
 };
 
 function carregaGis() {
@@ -103,8 +104,11 @@ async function puja(id, contingut) {
   return nou;
 }
 
-async function sincronitza() {
+async function sincronitza(perUsuari = false) {
   if (sincronitzant) return;
+  // Sense un clic de l'usuari, el navegador bloqueja la finestra de Google:
+  // si no tenim permís vigent, esperem que premi el botó.
+  if (!perUsuari && !drive.teToken()) { posaEstat('Toca per desar a Drive', 'pendent'); return; }
   sincronitzant = true;
   posaEstat('Sincronitzant…', 'treballant');
   try {
@@ -132,5 +136,5 @@ store.enCanvi((origen) => {
   if (origen !== 'local' || !drive.configurat() || !drive.connectat()) return;
   clearTimeout(temporitzador);
   posaEstat('Canvis pendents de desar…', 'treballant');
-  temporitzador = setTimeout(sincronitza, 4000);
+  temporitzador = setTimeout(() => sincronitza(false), 4000);
 });
