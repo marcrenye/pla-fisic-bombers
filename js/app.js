@@ -1,7 +1,7 @@
 import { store } from './store.js';
 import { drive } from './drive.js';
 
-const VERSIO = '1.5';
+const VERSIO = '1.6';
 const $app = document.getElementById('app');
 let pla = null;
 let obert = null;            // sessió amb el panell «Canviar» obert (clau data|franja)
@@ -84,12 +84,18 @@ const EQUIV = {
   piscinaDura: { tipus: 'piscina', dur: true, titol: 'Intensitat', detall: '8-10 × 50 m ràpids + apnea',
     passos: ['400 m suaus', '8-10 × 50 m ràpids, 1′ de descans', '4-6 × 12-15 m d\'apnea (sempre acompanyat)', '200 m suaus'] },
   descans: { tipus: 'descans', dur: false, titol: 'Descans', detall: 'Sessió saltada', passos: [] },
+  // Fins al 31 de desembre, a la piscina només crol
+  piscinaZ2Crol: { tipus: 'piscina', dur: false, titol: 'Crol Z2 + tècnica', detall: '1.600 m de crol · tocar paret',
+    passos: ['400 m suaus', '6 × 100 m de crol còmode tocant la paret', '4 × 50 m de crol de tècnica', '8 × 25 m de crol progressiu', '200 m suaus'] },
+  piscinaDuraCrol: { tipus: 'piscina', dur: true, titol: 'Crol ràpid', detall: '8 × 50 m de crol ràpids',
+    passos: ['400 m suaus', '8 × 50 m de crol ràpids, 1′ de descans', '4 × 100 m de crol suau', '200 m suaus'] },
 };
+const NOMES_CROL_FINS = '2026-12-31';
 
 function opcions(data, franja, s) {
   const o = [];
   if (s.tipus === 'piscina') o.push({ id: s.dur ? 'cursaDura' : 'cursaZ2', label: 'Fa sol: cursa', hint: s.dur ? 'Intensitat a la piscina → VO2 llarg corrent' : 'Piscina Z2 → cursa Z2 50′' });
-  if (s.tipus === 'cursa') o.push({ id: s.dur ? 'piscinaDura' : 'piscinaZ2', label: 'Plou: piscina', hint: s.dur ? 'Sèries → 8-10 × 50 m ràpids' : 'Cursa Z2 → piscina Z2 + tècnica' });
+  if (s.tipus === 'cursa') o.push({ id: s.dur ? 'piscinaDura' : 'piscinaZ2', label: 'Plou: piscina', hint: data <= NOMES_CROL_FINS ? 'Cursa → piscina, només crol' : (s.dur ? 'Sèries → 8-10 × 50 m ràpids' : 'Cursa Z2 → piscina Z2 + tècnica') });
   if (s.tipus !== 'descans') o.push({ id: 'intercanvi', label: 'Intercanviar', hint: 'Amb una altra sessió d\'aquesta setmana' });
   if (s.tipus !== 'descans') o.push({ id: 'anula', label: 'Anul·lar-la', hint: 'Avui no la faràs (festiu, imprevist…)' });
   if (s.canviada) o.push({ id: 'original', label: 'Tornar al pla', hint: `Original: ${s.original.titol}` });
@@ -101,7 +107,8 @@ function aplicaOpcio(data, franja, id) {
   if (id === 'original') { store.esborra('canvis', clau); obert = null; return; }
   if (id === 'intercanvi') { intercanvi = clau; return; }
   if (id === 'anula') { anula(data, franja, true); obert = null; return; }
-  store.posa('canvis', clau, { sessio: EQUIV[id] });
+  const crol = data <= NOMES_CROL_FINS && EQUIV[id + 'Crol'];
+  store.posa('canvis', clau, { sessio: crol || EQUIV[id] });
   obert = null;
 }
 
