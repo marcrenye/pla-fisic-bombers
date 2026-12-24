@@ -425,13 +425,13 @@
       "tipus": "forca",
       "dur": false,
       "titol": "Força B · Braços",
-      "detall": "3-4 × 8-10",
+      "detall": "3-4 × 8-10 · només manuelles",
       "passos": [
-       "Dominades · 4 sèries de 2 menys del màxim (o negatives de 5″)",
-       "Jaló al pit a la politja · 3-4 × 8-10",
-       "Rem amb manuella · 3-4 × 8-10 per braç",
-       "Press banca amb manuelles o fons · 3-4 × 8-10",
-       "Rotació externa d'espatlla a la politja · 2 × 15"
+       "Rem inclinat amb dues manuelles · 4 × 8-10",
+       "Pullover amb manuella al banc · 3 × 10",
+       "Rem amb manuella recolzat al banc · 3 × 8-10 per braç",
+       "Press banca amb manuelles · 3 × 8-10",
+       "Ocells inclinat amb manuelles, pes lleuger · 2 × 15"
       ],
       "test": false
      },
@@ -567,13 +567,13 @@
       "tipus": "forca",
       "dur": false,
       "titol": "Força B · Braços",
-      "detall": "3-4 × 8-10",
+      "detall": "3-4 × 8-10 · només manuelles",
       "passos": [
-       "Dominades · 4 sèries de 2 menys del màxim (o negatives de 5″)",
-       "Jaló al pit a la politja · 3-4 × 8-10",
-       "Rem amb manuella · 3-4 × 8-10 per braç",
-       "Press banca amb manuelles o fons · 3-4 × 8-10",
-       "Rotació externa d'espatlla a la politja · 2 × 15"
+       "Rem inclinat amb dues manuelles · 4 × 8-10",
+       "Pullover amb manuella al banc · 3 × 10",
+       "Rem amb manuella recolzat al banc · 3 × 8-10 per braç",
+       "Press banca amb manuelles · 3 × 8-10",
+       "Ocells inclinat amb manuelles, pes lleuger · 2 × 15"
       ],
       "test": false
      },
@@ -624,11 +624,11 @@
       "tipus": "forca",
       "dur": false,
       "titol": "Força B2 · Braços (resistència)",
-      "detall": "Circuit, 3 voltes",
+      "detall": "Circuit, 3 voltes · només manuelles",
       "passos": [
        "Circuit 3 voltes, 2′ entre voltes:",
-       "12 jalons amb braços estirats a la politja (gest de la braçada)",
-       "15 extensions de tríceps a la politja",
+       "12 pullovers amb manuella al banc (gest de la braçada)",
+       "12 extensions de tríceps per sobre del cap amb manuella",
        "12 rems amb manuella · 10 flexions · 30″ de planxa lateral per costat"
       ],
       "test": false

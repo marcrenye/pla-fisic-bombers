@@ -23,6 +23,7 @@ Calendari d'entrenament per a la prova física de l'oposició de Bombers de la G
 | `js/app.js` | Vistes i lògica |
 | `js/store.js` | Dades de l'usuari (navegador) i fusió entre dispositius |
 | `js/drive.js` | Sincronització amb Google Drive |
+| `js/exercicis.js` | Dibuixos (figura de pals, inici → final) i consells de cada exercici de força |
 | `js/apnea.js` | Pla d'apnea en sec i temporitzador |
 | `js/strava.js` | Connexió amb l'Strava (a través de `worker/strava-worker.js`) |
 | `js/config.js` | Client de Google i nom del fitxer de Drive |

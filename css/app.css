@@ -37,7 +37,9 @@ code { background: var(--fons-gris); padding: 1px 5px; border-radius: 4px; }
 .menu { display: flex; gap: 4px; }
 .menu a { color: #E6E3DC; text-decoration: none; padding: 10px 14px; border-radius: 8px; font-weight: 600; font-size: 15px; }
 .menu a.actiu, .menu a:hover { background: #34343B; color: #fff; }
-.pastilla { margin-left: auto; font-size: 13px; padding: 6px 12px; border-radius: 999px; background: #34343B; color: #E6E3DC; text-decoration: none; }
+.dreta-sup { margin-left: auto; display: inline-flex; align-items: center; gap: 10px; }
+.versio { font-size: 12px; color: #9A978F; font-variant-numeric: tabular-nums; }
+.pastilla { font-size: 13px; padding: 6px 12px; border-radius: 999px; background: #34343B; color: #E6E3DC; text-decoration: none; }
 .pastilla.ok { background: #24452B; color: #D6F0DA; }
 .pastilla.error { background: #5A2216; color: #FFD9CF; }
 
@@ -273,3 +275,28 @@ a.sessio.apnea:hover { border-color: var(--apnea); }
 .ap-consells { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 6px; font-size: 14px; color: var(--text-2); line-height: 1.45; }
 @media (max-width: 1100px) { .sessio-apnea { grid-column: 1 / -1; } }
 @media (max-width: 600px) { .menu a { padding: 10px 4px; font-size: 14px; } .ap-temps { font-size: 72px; } }
+
+/* dibuixos dels exercicis */
+.pas-caixa { display: flex; flex-direction: column; gap: 6px; }
+.com-es-fa { margin-left: 34px; border: 1px solid var(--vora); border-radius: 10px; background: #fff; }
+.com-es-fa summary { cursor: pointer; padding: 10px 12px; min-height: 24px; font-size: 14px; font-weight: 600; color: var(--piscina); }
+.com-es-fa[open] summary { border-bottom: 1px solid var(--fons-gris); }
+.com-es-fa ul { margin: 0; padding: 4px 16px 12px 32px; font-size: 14px; color: var(--text-2); line-height: 1.45; }
+.dibuixos { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; padding: 10px 12px; }
+.dibuixos figure { margin: 0; display: flex; flex-direction: column; align-items: center; gap: 2px; }
+.dibuixos figcaption { font-size: 12px; font-weight: 600; color: var(--text-3); }
+.fletxa-pas { font-size: 22px; color: var(--cursa); font-weight: 700; }
+.dibuix { width: 150px; height: 150px; background: #FAF9F6; border-radius: 8px; }
+.dibuix line { stroke: #1B1B1F; stroke-width: 3.2; stroke-linecap: round; }
+.dibuix .llunya { stroke: #9A978F; }
+.dibuix .armilla { stroke: #C2410C; stroke-width: 8; opacity: 0.55; }
+.dibuix .cap { fill: #fff; stroke: #1B1B1F; stroke-width: 3; }
+.dibuix .terra { stroke: #CFCBC2; stroke-width: 2; }
+.dibuix .pes, .dibuix .pes rect { fill: #3F3F46; stroke: none; }
+.dibuix .forat { fill: #fff; }
+.dibuix .moble { fill: #D9C3A5; stroke: #8C6B43; stroke-width: 1.5; }
+.dibuix .moble-l { stroke: #8C6B43; stroke-width: 2; }
+.dibuix .barra { stroke: #5A5A62; stroke-width: 3; }
+.dibuix .cable { stroke: #1D5FA8; stroke-width: 1.5; stroke-dasharray: 3 2; }
+.dibuix .politja { fill: #fff; stroke: #1D5FA8; stroke-width: 2; }
+@media (max-width: 600px) { .com-es-fa { margin-left: 0; } .dibuix { width: 132px; height: 132px; } .versio { font-size: 11px; } }

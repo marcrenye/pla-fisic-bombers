@@ -12,7 +12,8 @@ from pathlib import Path
 INICI = date(2026, 12, 21)        # dilluns de la setmana 1
 COMENCA = date(2026, 12, 24)      # primer dia amb sessions
 NOMES_CROL_FINS = date(2026, 12, 31)
-TEST_CROL = date(2027, 1, 5)            # primer dia de piscina després del crol continu   # fins aquest dia, a la piscina només crol (sense apnea, salvament, surar ni remolc)
+TEST_CROL = date(2027, 1, 5)
+SENSE_BARRA_FINS = date(2026, 12, 31)  # fins aquest dia no hi ha estació de dominades ni politja            # primer dia de piscina després del crol continu   # fins aquest dia, a la piscina només crol (sense apnea, salvament, surar ni remolc)
 PROVA = date(2027, 3, 20)         # data prevista de la prova física
 DIES = ["Dilluns", "Dimarts", "Dimecres", "Dijous", "Divendres", "Dissabte", "Diumenge"]
 
@@ -194,6 +195,24 @@ def nomes_crol(s):
                   ["1.500 m de crol continu a ritme còmode (Z2). Tocant la paret amb la mà, sense tombarella"])
 
 
+def forca_casa(s):
+    """Força B i B2 només amb manuelles i banc (sense estació de dominades ni politja)."""
+    if s["titol"].startswith("Força B2"):
+        return sessio("forca", False, "Força B2 · Braços (resistència)", "Circuit, 3 voltes · només manuelles",
+                      ["Circuit 3 voltes, 2′ entre voltes:",
+                       "12 pullovers amb manuella al banc (gest de la braçada)",
+                       "12 extensions de tríceps per sobre del cap amb manuella",
+                       "12 rems amb manuella · 10 flexions · 30″ de planxa lateral per costat"])
+    if s["titol"].startswith("Força B"):
+        return sessio("forca", False, "Força B · Braços", "3-4 × 8-10 · només manuelles",
+                      ["Rem inclinat amb dues manuelles · 4 × 8-10",
+                       "Pullover amb manuella al banc · 3 × 10",
+                       "Rem amb manuella recolzat al banc · 3 × 8-10 per braç",
+                       "Press banca amb manuelles · 3 × 8-10",
+                       "Ocells inclinat amb manuelles, pes lleuger · 2 × 15"])
+    return s
+
+
 def setmana_inici():
     """Setmana 1 (21-27 des): de dilluns a dimecres, abans de començar; de dijous a diumenge, entrada suau."""
     abans = sessio("descans", False, "Abans de començar", "")
@@ -223,6 +242,8 @@ def main():
             elif data == TEST_CROL and mati["tipus"] == "piscina":   # el test de 100 m passa a la primera piscina de gener
                 mati = {**mati, "titol": "Test 100 m crol + Z2", "test": True,
                         "passos": [mati["passos"][0], "Test · 100 m de crol tocant la paret amb la mà, sense impuls. Apunta el temps"] + mati["passos"][1:]}
+            if data <= SENSE_BARRA_FINS and tarda["tipus"] == "forca":
+                tarda = forca_casa(tarda)
             dies.append({"data": data.isoformat(), "nom": DIES[i], "mati": mati, "tarda": tarda,
                          "abans": data < COMENCA})
         setmanes.append({"num": num, "inici": dia.isoformat(), "fase": "Inici" if num == 1 else fase(c),

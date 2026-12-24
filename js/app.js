@@ -2,8 +2,9 @@ import { store } from './store.js';
 import { drive } from './drive.js';
 import { strava } from './strava.js';
 import { creaApnea } from './apnea.js';
+import { exercicisDelPas, dibuixos } from './exercicis.js';
 
-const VERSIO = '1.12';
+const VERSIO = '1.13';
 const $app = document.getElementById('app');
 let pla = null;
 let obert = null;            // sessió amb el panell «Canviar» obert (clau data|franja)
@@ -334,7 +335,12 @@ function vistaDia(data, franja) {
 
   ${s.passos?.length ? `<section class="bloc">
     <h2>Què has de fer</h2>
-    ${s.passos.map((p, i) => `<label class="pas"><input type="checkbox" data-accio="pas" data-clau="${clau}" data-i="${i}" ${passos[i] ? 'checked' : ''}><span>${esc(p)}</span></label>`).join('')}
+    ${s.passos.map((p, i) => `<div class="pas-caixa">
+      <label class="pas"><input type="checkbox" data-accio="pas" data-clau="${clau}" data-i="${i}" ${passos[i] ? 'checked' : ''}><span>${esc(p)}</span></label>
+      ${exercicisDelPas(p).map((id) => { const d = dibuixos(id); return d ? `<details class="com-es-fa"><summary>Com es fa: ${esc(d.nom)}</summary>
+        <div class="dibuixos">${d.svgs.map((x, k) => `${k ? '<span class="fletxa-pas" aria-hidden="true">→</span>' : ''}<figure>${x}<figcaption>${d.svgs.length > 1 ? (k === 0 ? 'Inici' : 'Final') : 'Posició'}</figcaption></figure>`).join('')}</div>
+        <ul>${d.consells.map((c) => `<li>${esc(c)}</li>`).join('')}</ul></details>` : ''; }).join('')}
+    </div>`).join('')}
   </section>` : ''}
 
   ${s.tipus !== 'descans' && !s.anulada ? `<section class="bloc">
@@ -521,6 +527,7 @@ function render() {
   const actiu = !vista || vista === 'dia' || vista.startsWith('apnea') ? 'setmana' : vista;
   document.querySelectorAll('.menu a').forEach((el) => el.classList.toggle('actiu', el.dataset.vista === actiu));
   pintaEstatDrive();
+  const v = document.getElementById('versio'); if (v) v.textContent = `v${VERSIO}`;
 }
 
 function pintaEstatDrive() {
