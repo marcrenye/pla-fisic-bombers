@@ -1,4 +1,6 @@
-"""Genera data/pla.json: el pla de 12 setmanes (28/12/2026 - 20/03/2027).
+"""Genera data/pla.json: el pla de 13 setmanes (21/12/2026 - 20/03/2027).
+
+La setmana 1 és d'inici: el pla comença el dijous 24/12/2026 i els dies d'abans surten en gris.
 
 Executa'l des de l'arrel del repositori:  python3 tools/genera_pla.py
 Si vols canviar el pla, canvia aquest fitxer i torna'l a executar.
@@ -7,7 +9,8 @@ import json
 from datetime import date, timedelta
 from pathlib import Path
 
-INICI = date(2026, 12, 28)        # dilluns de la setmana 1
+INICI = date(2026, 12, 21)        # dilluns de la setmana 1
+COMENCA = date(2026, 12, 24)      # primer dia amb sessions
 PROVA = date(2027, 3, 20)         # data prevista de la prova física
 DIES = ["Dilluns", "Dimarts", "Dimecres", "Dijous", "Divendres", "Dissabte", "Diumenge"]
 
@@ -183,25 +186,41 @@ def setmana(s):
     return d
 
 
+def setmana_inici():
+    """Setmana 1 (21-27 des): de dilluns a dimecres, abans de començar; de dijous a diumenge, entrada suau."""
+    abans = sessio("descans", False, "Abans de començar", "")
+    return {
+        0: (abans, abans), 1: (abans, abans), 2: (abans, abans),
+        3: (piscina_z2(1), forca(1, "B")),
+        4: (z2(1), mobilitat()),
+        5: (z2(1, llarg=True), descans()),
+        6: (descans(), descans()),
+    }
+
+
 def main():
     setmanes = []
-    s = 1
+    num = 1
     dia = INICI
     while dia <= PROVA:
+        c = num - 1                     # setmana de contingut (la 1 del pla de 12 setmanes = la 2 del calendari)
+        plantilla = setmana_inici() if num == 1 else setmana(c)
         dies = []
-        for i, (mati, tarda) in setmana(s).items():
+        for i, (mati, tarda) in plantilla.items():
             data = dia + timedelta(days=i)
             if data > PROVA + timedelta(days=1):
                 break
-            dies.append({"data": data.isoformat(), "nom": DIES[i], "mati": mati, "tarda": tarda})
-        setmanes.append({"num": s, "inici": dia.isoformat(), "fase": fase(s),
-                         "descarrega": s in DESCARREGA, "dies": dies})
-        s += 1
+            dies.append({"data": data.isoformat(), "nom": DIES[i], "mati": mati, "tarda": tarda,
+                         "abans": data < COMENCA})
+        setmanes.append({"num": num, "inici": dia.isoformat(), "fase": "Inici" if num == 1 else fase(c),
+                         "descarrega": c in DESCARREGA, "dies": dies})
+        num += 1
         dia += timedelta(days=7)
 
     pla = {
         "versio": 1,
         "prova": PROVA.isoformat(),
+        "comenca": COMENCA.isoformat(),
         "zones": {"Z1": [0, 120], "Z2": [121, 150], "Z3": [151, 165], "Z4": [166, 179], "Z5": [180, 999]},
         "barem": {  # temps màxim (segons) per a cada nota, «resta de persones»
             "ex1": [[10, 200], [9.5, 216], [9, 227], [8.5, 233], [8, 239], [7.5, 245], [7, 251], [6.5, 257], [6, 263], [5.5, 269], [5, 275],

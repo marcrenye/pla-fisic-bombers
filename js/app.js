@@ -1,7 +1,7 @@
 import { store } from './store.js';
 import { drive } from './drive.js';
 
-const VERSIO = '1.2';
+const VERSIO = '1.3';
 const $app = document.getElementById('app');
 let pla = null;
 let obert = null;            // sessió amb el panell «Canviar» obert (clau data|franja)
@@ -47,10 +47,15 @@ function setmanaDe(data) {
   if (s) return s.num;
   return data < pla.setmanes[0].inici ? 1 : pla.setmanes.length;
 }
+const esFestiu = (data) => Boolean(store.llegeix('festius', data));
 function sessio(data, franja) {
   const c = store.llegeix('canvis', `${data}|${franja}`);
   const original = dia(data)?.[franja];
-  return c ? { ...c.sessio, canviada: true, original } : original;
+  const s = c ? { ...c.sessio, canviada: true, original } : original;
+  if (esFestiu(data) && s && s.tipus !== 'descans') {
+    return { tipus: 'descans', dur: false, titol: 'Anul·lada (festiu)', detall: `Estava previst: ${s.titol}`, passos: [], festiu: true };
+  }
+  return s;
 }
 const feta = (data, franja) => Boolean(store.llegeix('registre', `${data}|${franja}`)?.feta);
 const carregaCames = (s) => s.dur && (s.tipus === 'cursa' || s.tipus === 'prova' || /^Força (A|C)/.test(s.titol));
@@ -128,6 +133,7 @@ function targetaSessio(d, franja) {
   const triant = intercanvi && intercanvi !== clau;
   const potIntercanviar = triant && s.tipus !== 'descans' && !feta(d.data, franja);
   const panell = obert === clau && !intercanvi;
+  if (d.abans) return `<article class="sessio abans"><div class="sessio-cap"><span>${FRANGES[franja]}</span></div><p class="sessio-detall">Abans de començar el pla</p></article>`;
   return `
   <article class="sessio ${s.tipus}" style="--c:${t.color}">
     <div class="sessio-cap"><span>${FRANGES[franja]}</span>${s.tipus !== 'descans' ? `<span class="${s.dur ? 'dur' : 'suau'}">${s.dur ? 'DUR' : 'SUAU'}</span>` : ''}</div>
@@ -168,12 +174,21 @@ function grafica(punts, { invers = false, fmt = (v) => v, alt = 220, color = 'va
   </svg>`;
 }
 
+function botoFestiu(d) {
+  if (d.abans) return '';
+  if (esFestiu(d.data)) return `<div class="festiu-barra"><span>Festiu · dia anul·lat</span><button class="btn petit" data-accio="festiu" data-data="${d.data}">Recuperar</button></div>`;
+  const algunaFeta = ['mati', 'tarda'].some((f) => feta(d.data, f));
+  const res = ['mati', 'tarda'].every((f) => dia(d.data)[f].tipus === 'descans');
+  if (algunaFeta || res) return '';
+  return `<button class="btn petit festiu-boto" data-accio="festiu" data-data="${d.data}" aria-label="Anul·lar el ${d.nom.toLowerCase()} ${dataTxt(d.data)} perquè és festiu">Festiu: anul·lar el dia</button>`;
+}
+
 // ---------- vistes ----------
 function vistaSetmana(n) {
   const s = pla.setmanes[n - 1];
   const fi = s.dies[s.dies.length - 1].data;
   const falten = diesEntre(avui(), pla.prova);
-  const sessions = s.dies.flatMap((d) => ['mati', 'tarda'].map((f) => [d.data, f, sessio(d.data, f)])).filter(([, , x]) => x.tipus !== 'descans');
+  const sessions = s.dies.filter((d) => !d.abans).flatMap((d) => ['mati', 'tarda'].map((f) => [d.data, f, sessio(d.data, f)])).filter(([, , x]) => x.tipus !== 'descans');
   const fetes = sessions.filter(([d, f]) => feta(d, f)).length;
   const dures = sessions.filter(([, , x]) => x.dur).length;
   const av = avisos(s);
@@ -196,8 +211,9 @@ function vistaSetmana(n) {
   ${av.map((a) => `<div class="avis">${esc(a)}</div>`).join('')}
   <div class="setmana">
     ${s.dies.map((d) => `
-    <section class="dia ${d.data === avui() ? 'es-avui' : ''}">
+    <section class="dia ${d.data === avui() ? 'es-avui' : ''} ${d.abans ? 'abans' : ''} ${esFestiu(d.data) ? 'festiu' : ''}">
       <h2>${d.nom} <span>${dataTxt(d.data)}</span></h2>
+      ${botoFestiu(d)}
       ${targetaSessio(d, 'mati')}
       ${targetaSessio(d, 'tarda')}
     </section>`).join('')}
@@ -212,6 +228,7 @@ function vistaSetmana(n) {
 function vistaDia(data, franja) {
   const d = dia(data);
   if (!d) return `<p>Aquest dia no és al pla. <a href="#/setmana/${setmanaDe(avui())}">Torna a la setmana</a>.</p>`;
+  if (d.abans) return `<a class="tornar" href="#/setmana/${d.setmana}">‹ Setmana ${d.setmana}</a><p class="avis info">Aquest dia és abans de començar el pla (${dataTxt(pla.comenca)}).</p>`;
   const s = sessio(data, franja);
   const t = TIPUS[s.tipus] || TIPUS.descans;
   const clau = `${data}|${franja}`;
@@ -222,6 +239,8 @@ function vistaDia(data, franja) {
   const altra = franja === 'mati' ? 'tarda' : 'mati';
   return `
   <a class="tornar" href="#/setmana/${d.setmana}">‹ Setmana ${d.setmana}</a>
+  ${s.festiu ? `<div class="avis info">Has marcat aquest dia com a festiu: no hi ha res a fer. <button class="btn petit" data-accio="festiu" data-data="${data}">Recuperar el dia</button></div>`
+    : (!d.abans && !r.feta && dia(data)[franja].tipus !== 'descans' ? `<div class="botons"><button class="btn petit" data-accio="festiu" data-data="${data}">Festiu: anul·lar tot el dia</button></div>` : '')}
   <header class="fitxa" style="--c:${t.color}">
     <div class="sessio-cap"><span>${t.nom.toUpperCase()} · ${FRANGES[franja].toUpperCase()}</span>${s.tipus !== 'descans' ? `<span class="${s.dur ? 'dur' : 'suau'}">${s.dur ? 'DUR' : 'SUAU'}</span>` : ''}</div>
     <h1>${d.nom} ${dataTxt(data)} · ${esc(s.titol)}</h1>
@@ -237,7 +256,7 @@ function vistaDia(data, franja) {
     ${s.passos.map((p, i) => `<label class="pas"><input type="checkbox" data-accio="pas" data-clau="${clau}" data-i="${i}" ${passos[i] ? 'checked' : ''}><span>${esc(p)}</span></label>`).join('')}
   </section>` : ''}
 
-  ${s.tipus !== 'descans' ? `<section class="bloc">
+  ${s.tipus !== 'descans' && !s.festiu ? `<section class="bloc">
     <h2>Com ha anat</h2>
     <form class="registre" data-form="registre" data-clau="${clau}">
       <div class="camps">
@@ -266,7 +285,7 @@ function vistaDia(data, franja) {
     <p class="ajuda">Si un dia surt 5-7 ppm per sobre del normal, aquell dia fes només Z2 suau.</p>
   </section>` : ''}
 
-  ${!r.feta && (s.tipus !== 'descans' || s.canviada) ? `<section class="bloc gris">
+  ${!r.feta && !s.festiu && (s.tipus !== 'descans' || s.canviada) ? `<section class="bloc gris">
     <h2>Avui no et va bé?</h2>
     <div class="opcions fila">${opcions(data, franja, s).map((o) => `
       <button class="opcio" data-accio="opcio-dia" data-clau="${clau}" data-id="${o.id}"><strong>${o.label}</strong><span>${esc(o.hint)}</span></button>`).join('')}</div>
@@ -290,8 +309,8 @@ function vistaEvolucio() {
   ].sort((a, b) => a.x.localeCompare(b.x));
   const repos = store.entrades('repos').map(([x, e]) => ({ x, y: Number(e.valor) })).filter((p) => p.y).sort((a, b) => a.x.localeCompare(b.x));
   const tests = store.entrades('tests').sort((a, b) => b[0].localeCompare(a[0]));
-  const compliment = pla.setmanes.filter((s) => s.inici <= avui()).map((s) => {
-    const ses = s.dies.flatMap((d) => ['mati', 'tarda'].map((f) => [d.data, f, sessio(d.data, f)])).filter(([, , x]) => x.tipus !== 'descans');
+  const compliment = pla.setmanes.filter((s) => s.inici <= avui() && s.dies.some((d) => !d.abans && d.data <= avui())).map((s) => {
+    const ses = s.dies.filter((d) => !d.abans).flatMap((d) => ['mati', 'tarda'].map((f) => [d.data, f, sessio(d.data, f)])).filter(([, , x]) => x.tipus !== 'descans');
     const fetes = ses.filter(([d, f]) => feta(d, f)).length;
     return { num: s.num, pct: ses.length ? Math.round((fetes / ses.length) * 100) : 0 };
   });
@@ -351,7 +370,7 @@ function vistaEvolucio() {
 
   <section class="bloc">
     <h2>Compliment per setmana</h2>
-    ${compliment.length ? `<div class="barres">${compliment.map((c) => `<div class="barra-v"><span>${c.pct}%</span><i style="height:${Math.max(c.pct, 2)}%"></i><small>S${c.num}</small></div>`).join('')}</div>` : '<p class="buit">El pla comença el 28 de desembre.</p>'}
+    ${compliment.length ? `<div class="barres">${compliment.map((c) => `<div class="barra-v"><span>${c.pct}%</span><i style="height:${Math.max(c.pct, 2)}%"></i><small>S${c.num}</small></div>`).join('')}</div>` : `<p class="buit">El pla comença el ${dataTxt(pla.comenca)}.</p>`}
   </section>`;
 }
 
@@ -427,6 +446,11 @@ document.addEventListener('click', async (ev) => {
   }
   else if (accio === 'intercanvia') { fesIntercanvi(clau); render(); }
   else if (accio === 'cancela') { intercanvi = null; render(); }
+  else if (accio === 'festiu') {
+    const data = el.dataset.data;
+    if (esFestiu(data)) store.esborra('festius', data); else store.posa('festius', data, { festiu: true });
+    obert = null; render();
+  }
   else if (accio === 'desfes') { const r = store.llegeix('registre', clau); store.posa('registre', clau, { ...r, feta: false }); render(); }
   else if (accio === 'esborra-test') { if (confirm('Vols esborrar aquest test?')) { store.esborra('tests', el.dataset.data); render(); } }
   else if (accio === 'drive-connecta') { try { await drive.connecta(); } catch (e) { alert(e.message); } render(); }

@@ -1,6 +1,7 @@
 {
  "versio": 1,
  "prova": "2027-03-20",
+ "comenca": "2026-12-24",
  "zones": {
   "Z1": [
    0,
@@ -340,6 +341,184 @@
  "setmanes": [
   {
    "num": 1,
+   "inici": "2026-12-21",
+   "fase": "Inici",
+   "descarrega": false,
+   "dies": [
+    {
+     "data": "2026-12-21",
+     "nom": "Dilluns",
+     "mati": {
+      "tipus": "descans",
+      "dur": false,
+      "titol": "Abans de començar",
+      "detall": "",
+      "passos": [],
+      "test": false
+     },
+     "tarda": {
+      "tipus": "descans",
+      "dur": false,
+      "titol": "Abans de començar",
+      "detall": "",
+      "passos": [],
+      "test": false
+     },
+     "abans": true
+    },
+    {
+     "data": "2026-12-22",
+     "nom": "Dimarts",
+     "mati": {
+      "tipus": "descans",
+      "dur": false,
+      "titol": "Abans de començar",
+      "detall": "",
+      "passos": [],
+      "test": false
+     },
+     "tarda": {
+      "tipus": "descans",
+      "dur": false,
+      "titol": "Abans de començar",
+      "detall": "",
+      "passos": [],
+      "test": false
+     },
+     "abans": true
+    },
+    {
+     "data": "2026-12-23",
+     "nom": "Dimecres",
+     "mati": {
+      "tipus": "descans",
+      "dur": false,
+      "titol": "Abans de començar",
+      "detall": "",
+      "passos": [],
+      "test": false
+     },
+     "tarda": {
+      "tipus": "descans",
+      "dur": false,
+      "titol": "Abans de començar",
+      "detall": "",
+      "passos": [],
+      "test": false
+     },
+     "abans": true
+    },
+    {
+     "data": "2026-12-24",
+     "nom": "Dijous",
+     "mati": {
+      "tipus": "piscina",
+      "dur": false,
+      "titol": "Z2 + tècnica",
+      "detall": "1.800 m · tocar paret, salvament, surar",
+      "passos": [
+       "Escalfament · 400 m suaus",
+       "6 × 100 m crol còmode, 20″ de descans, tocant la paret amb la mà (sense tombarella)",
+       "4 × 25 m de crol de salvament amb el cap fora",
+       "4 × 30-45″ surant amb el cap i les mans fora (batedora)",
+       "Tornada a la calma · 200 m suaus"
+      ],
+      "test": false
+     },
+     "tarda": {
+      "tipus": "forca",
+      "dur": false,
+      "titol": "Força B · Braços",
+      "detall": "3-4 × 8-10",
+      "passos": [
+       "Dominades · 4 sèries de 2 menys del màxim (o negatives de 5″)",
+       "Jaló al pit a la politja · 3-4 × 8-10",
+       "Rem amb manuella · 3-4 × 8-10 per braç",
+       "Press banca amb manuelles o fons · 3-4 × 8-10",
+       "Rotació externa d'espatlla a la politja · 2 × 15"
+      ],
+      "test": false
+     },
+     "abans": false
+    },
+    {
+     "data": "2026-12-25",
+     "nom": "Divendres",
+     "mati": {
+      "tipus": "cursa",
+      "dur": false,
+      "titol": "Z2 50-60′",
+      "detall": "130-145 ppm, mai per sobre de 150",
+      "passos": [
+       "Escalfament · 10′ en Z1 i mobilitat",
+       "Part principal · 50-60′ a 130-145 ppm",
+       "Tornada a la calma · 5′ caminant"
+      ],
+      "test": false
+     },
+     "tarda": {
+      "tipus": "mobilitat",
+      "dur": false,
+      "titol": "Mobilitat i core",
+      "detall": "20′",
+      "passos": [
+       "Mobilitat de malucs, turmells i espatlles · 10′",
+       "Core: planxa frontal i lateral, bird-dog · 10′"
+      ],
+      "test": false
+     },
+     "abans": false
+    },
+    {
+     "data": "2026-12-26",
+     "nom": "Dissabte",
+     "mati": {
+      "tipus": "cursa",
+      "dur": false,
+      "titol": "Z2 llarg",
+      "detall": "70-80′ de cursa o 90′ de bici, 130-145 ppm",
+      "passos": [
+       "Escalfament · 10′ en Z1",
+       "Part principal · 70-80′ a 130-145 ppm, mai per sobre de 150",
+       "Tornada a la calma · 5′ caminant"
+      ],
+      "test": false
+     },
+     "tarda": {
+      "tipus": "descans",
+      "dur": false,
+      "titol": "Descans",
+      "detall": "",
+      "passos": [],
+      "test": false
+     },
+     "abans": false
+    },
+    {
+     "data": "2026-12-27",
+     "nom": "Diumenge",
+     "mati": {
+      "tipus": "descans",
+      "dur": false,
+      "titol": "Descans",
+      "detall": "",
+      "passos": [],
+      "test": false
+     },
+     "tarda": {
+      "tipus": "descans",
+      "dur": false,
+      "titol": "Descans",
+      "detall": "",
+      "passos": [],
+      "test": false
+     },
+     "abans": false
+    }
+   ]
+  },
+  {
+   "num": 2,
    "inici": "2026-12-28",
    "fase": "Base i tècnica",
    "descarrega": false,
@@ -372,7 +551,8 @@
        "Planxa · 3 × 45″"
       ],
       "test": false
-     }
+     },
+     "abans": false
     },
     {
      "data": "2026-12-29",
@@ -404,7 +584,8 @@
        "Rotació externa d'espatlla a la politja · 2 × 15"
       ],
       "test": false
-     }
+     },
+     "abans": false
     },
     {
      "data": "2026-12-30",
@@ -431,7 +612,8 @@
        "Core: planxa frontal i lateral, bird-dog · 10′"
       ],
       "test": false
-     }
+     },
+     "abans": false
     },
     {
      "data": "2026-12-31",
@@ -461,7 +643,8 @@
        "12 rems amb manuella · 10 flexions · 30″ de planxa lateral per costat"
       ],
       "test": false
-     }
+     },
+     "abans": false
     },
     {
      "data": "2027-01-01",
@@ -490,7 +673,8 @@
        "10 m de gateig · esprint de 9 m. Cronometra cada volta"
       ],
       "test": false
-     }
+     },
+     "abans": false
     },
     {
      "data": "2027-01-02",
@@ -514,7 +698,8 @@
       "detall": "",
       "passos": [],
       "test": false
-     }
+     },
+     "abans": false
     },
     {
      "data": "2027-01-03",
@@ -534,12 +719,13 @@
       "detall": "",
       "passos": [],
       "test": false
-     }
+     },
+     "abans": false
     }
    ]
   },
   {
-   "num": 2,
+   "num": 3,
    "inici": "2027-01-04",
    "fase": "Base i tècnica",
    "descarrega": false,
@@ -572,7 +758,8 @@
        "Planxa · 3 × 45″"
       ],
       "test": false
-     }
+     },
+     "abans": false
     },
     {
      "data": "2027-01-05",
@@ -604,7 +791,8 @@
        "Rotació externa d'espatlla a la politja · 2 × 15"
       ],
       "test": false
-     }
+     },
+     "abans": false
     },
     {
      "data": "2027-01-06",
@@ -631,7 +819,8 @@
        "Core: planxa frontal i lateral, bird-dog · 10′"
       ],
       "test": false
-     }
+     },
+     "abans": false
     },
     {
      "data": "2027-01-07",
@@ -662,7 +851,8 @@
        "12 rems amb manuella · 10 flexions · 30″ de planxa lateral per costat"
       ],
       "test": false
-     }
+     },
+     "abans": false
     },
     {
      "data": "2027-01-08",
@@ -691,7 +881,8 @@
        "10 m de gateig · esprint de 9 m. Cronometra cada volta"
       ],
       "test": false
-     }
+     },
+     "abans": false
     },
     {
      "data": "2027-01-09",
@@ -715,7 +906,8 @@
       "detall": "",
       "passos": [],
       "test": false
-     }
+     },
+     "abans": false
     },
     {
      "data": "2027-01-10",
@@ -735,12 +927,13 @@
       "detall": "",
       "passos": [],
       "test": false
-     }
+     },
+     "abans": false
     }
    ]
   },
   {
-   "num": 3,
+   "num": 4,
    "inici": "2027-01-11",
    "fase": "Base i tècnica",
    "descarrega": false,
@@ -773,7 +966,8 @@
        "Planxa · 3 × 45″"
       ],
       "test": false
-     }
+     },
+     "abans": false
     },
     {
      "data": "2027-01-12",
@@ -805,7 +999,8 @@
        "Rotació externa d'espatlla a la politja · 2 × 15"
       ],
       "test": false
-     }
+     },
+     "abans": false
     },
     {
      "data": "2027-01-13",
@@ -832,7 +1027,8 @@
        "Core: planxa frontal i lateral, bird-dog · 10′"
       ],
       "test": false
-     }
+     },
+     "abans": false
     },
     {
      "data": "2027-01-14",
@@ -863,7 +1059,8 @@
        "12 rems amb manuella · 10 flexions · 30″ de planxa lateral per costat"
       ],
       "test": false
-     }
+     },
+     "abans": false
     },
     {
      "data": "2027-01-15",
@@ -892,7 +1089,8 @@
        "10 m de gateig · esprint de 9 m. Cronometra cada volta"
       ],
       "test": false
-     }
+     },
+     "abans": false
     },
     {
      "data": "2027-01-16",
@@ -916,7 +1114,8 @@
       "detall": "",
       "passos": [],
       "test": false
-     }
+     },
+     "abans": false
     },
     {
      "data": "2027-01-17",
@@ -936,12 +1135,13 @@
       "detall": "",
       "passos": [],
       "test": false
-     }
+     },
+     "abans": false
     }
    ]
   },
   {
-   "num": 4,
+   "num": 5,
    "inici": "2027-01-18",
    "fase": "Base i tècnica",
    "descarrega": true,
@@ -974,7 +1174,8 @@
        "Planxa · 3 × 45″"
       ],
       "test": false
-     }
+     },
+     "abans": false
     },
     {
      "data": "2027-01-19",
@@ -1006,7 +1207,8 @@
        "Rotació externa d'espatlla a la politja · 2 × 15"
       ],
       "test": false
-     }
+     },
+     "abans": false
     },
     {
      "data": "2027-01-20",
@@ -1033,7 +1235,8 @@
        "Core: planxa frontal i lateral, bird-dog · 10′"
       ],
       "test": false
-     }
+     },
+     "abans": false
     },
     {
      "data": "2027-01-21",
@@ -1064,7 +1267,8 @@
        "12 rems amb manuella · 10 flexions · 30″ de planxa lateral per costat"
       ],
       "test": false
-     }
+     },
+     "abans": false
     },
     {
      "data": "2027-01-22",
@@ -1093,7 +1297,8 @@
        "10 m de gateig · esprint de 9 m. Cronometra cada volta"
       ],
       "test": false
-     }
+     },
+     "abans": false
     },
     {
      "data": "2027-01-23",
@@ -1117,7 +1322,8 @@
       "detall": "",
       "passos": [],
       "test": false
-     }
+     },
+     "abans": false
     },
     {
      "data": "2027-01-24",
@@ -1137,12 +1343,13 @@
       "detall": "",
       "passos": [],
       "test": false
-     }
+     },
+     "abans": false
     }
    ]
   },
   {
-   "num": 5,
+   "num": 6,
    "inici": "2027-01-25",
    "fase": "Força",
    "descarrega": false,
@@ -1175,7 +1382,8 @@
        "Planxa · 3 × 45″"
       ],
       "test": false
-     }
+     },
+     "abans": false
     },
     {
      "data": "2027-01-26",
@@ -1207,7 +1415,8 @@
        "Rotació externa d'espatlla a la politja · 2 × 15"
       ],
       "test": false
-     }
+     },
+     "abans": false
     },
     {
      "data": "2027-01-27",
@@ -1234,7 +1443,8 @@
        "Core: planxa frontal i lateral, bird-dog · 10′"
       ],
       "test": false
-     }
+     },
+     "abans": false
     },
     {
      "data": "2027-01-28",
@@ -1265,7 +1475,8 @@
        "12 rems amb manuella · 10 flexions · 30″ de planxa lateral per costat"
       ],
       "test": false
-     }
+     },
+     "abans": false
     },
     {
      "data": "2027-01-29",
@@ -1294,7 +1505,8 @@
        "10 m de gateig · esprint de 9 m. Cronometra cada volta"
       ],
       "test": false
-     }
+     },
+     "abans": false
     },
     {
      "data": "2027-01-30",
@@ -1318,7 +1530,8 @@
       "detall": "",
       "passos": [],
       "test": false
-     }
+     },
+     "abans": false
     },
     {
      "data": "2027-01-31",
@@ -1338,12 +1551,13 @@
       "detall": "",
       "passos": [],
       "test": false
-     }
+     },
+     "abans": false
     }
    ]
   },
   {
-   "num": 6,
+   "num": 7,
    "inici": "2027-02-01",
    "fase": "Força",
    "descarrega": false,
@@ -1376,7 +1590,8 @@
        "Planxa · 3 × 45″"
       ],
       "test": false
-     }
+     },
+     "abans": false
     },
     {
      "data": "2027-02-02",
@@ -1408,7 +1623,8 @@
        "Rotació externa d'espatlla a la politja · 2 × 15"
       ],
       "test": false
-     }
+     },
+     "abans": false
     },
     {
      "data": "2027-02-03",
@@ -1435,7 +1651,8 @@
        "Core: planxa frontal i lateral, bird-dog · 10′"
       ],
       "test": false
-     }
+     },
+     "abans": false
     },
     {
      "data": "2027-02-04",
@@ -1466,7 +1683,8 @@
        "12 rems amb manuella · 10 flexions · 30″ de planxa lateral per costat"
       ],
       "test": false
-     }
+     },
+     "abans": false
     },
     {
      "data": "2027-02-05",
@@ -1495,7 +1713,8 @@
        "10 m de gateig · esprint de 9 m. Cronometra cada volta"
       ],
       "test": false
-     }
+     },
+     "abans": false
     },
     {
      "data": "2027-02-06",
@@ -1519,7 +1738,8 @@
       "detall": "",
       "passos": [],
       "test": false
-     }
+     },
+     "abans": false
     },
     {
      "data": "2027-02-07",
@@ -1539,12 +1759,13 @@
       "detall": "",
       "passos": [],
       "test": false
-     }
+     },
+     "abans": false
     }
    ]
   },
   {
-   "num": 7,
+   "num": 8,
    "inici": "2027-02-08",
    "fase": "Força",
    "descarrega": false,
@@ -1577,7 +1798,8 @@
        "Planxa · 3 × 45″"
       ],
       "test": false
-     }
+     },
+     "abans": false
     },
     {
      "data": "2027-02-09",
@@ -1609,7 +1831,8 @@
        "Rotació externa d'espatlla a la politja · 2 × 15"
       ],
       "test": false
-     }
+     },
+     "abans": false
     },
     {
      "data": "2027-02-10",
@@ -1636,7 +1859,8 @@
        "Core: planxa frontal i lateral, bird-dog · 10′"
       ],
       "test": false
-     }
+     },
+     "abans": false
     },
     {
      "data": "2027-02-11",
@@ -1667,7 +1891,8 @@
        "12 rems amb manuella · 10 flexions · 30″ de planxa lateral per costat"
       ],
       "test": false
-     }
+     },
+     "abans": false
     },
     {
      "data": "2027-02-12",
@@ -1696,7 +1921,8 @@
        "10 m de gateig · esprint de 9 m. Cronometra cada volta"
       ],
       "test": false
-     }
+     },
+     "abans": false
     },
     {
      "data": "2027-02-13",
@@ -1720,7 +1946,8 @@
       "detall": "",
       "passos": [],
       "test": false
-     }
+     },
+     "abans": false
     },
     {
      "data": "2027-02-14",
@@ -1740,12 +1967,13 @@
       "detall": "",
       "passos": [],
       "test": false
-     }
+     },
+     "abans": false
     }
    ]
   },
   {
-   "num": 8,
+   "num": 9,
    "inici": "2027-02-15",
    "fase": "Força",
    "descarrega": true,
@@ -1778,7 +2006,8 @@
        "Planxa · 3 × 45″"
       ],
       "test": false
-     }
+     },
+     "abans": false
     },
     {
      "data": "2027-02-16",
@@ -1810,7 +2039,8 @@
        "Rotació externa d'espatlla a la politja · 2 × 15"
       ],
       "test": false
-     }
+     },
+     "abans": false
     },
     {
      "data": "2027-02-17",
@@ -1837,7 +2067,8 @@
        "Core: planxa frontal i lateral, bird-dog · 10′"
       ],
       "test": false
-     }
+     },
+     "abans": false
     },
     {
      "data": "2027-02-18",
@@ -1868,7 +2099,8 @@
        "12 rems amb manuella · 10 flexions · 30″ de planxa lateral per costat"
       ],
       "test": false
-     }
+     },
+     "abans": false
     },
     {
      "data": "2027-02-19",
@@ -1897,7 +2129,8 @@
        "10 m de gateig · esprint de 9 m. Cronometra cada volta"
       ],
       "test": false
-     }
+     },
+     "abans": false
     },
     {
      "data": "2027-02-20",
@@ -1921,7 +2154,8 @@
       "detall": "",
       "passos": [],
       "test": false
-     }
+     },
+     "abans": false
     },
     {
      "data": "2027-02-21",
@@ -1941,12 +2175,13 @@
       "detall": "",
       "passos": [],
       "test": false
-     }
+     },
+     "abans": false
     }
    ]
   },
   {
-   "num": 9,
+   "num": 10,
    "inici": "2027-02-22",
    "fase": "Específic",
    "descarrega": false,
@@ -1979,7 +2214,8 @@
        "Planxa · 3 × 45″"
       ],
       "test": false
-     }
+     },
+     "abans": false
     },
     {
      "data": "2027-02-23",
@@ -2011,7 +2247,8 @@
        "Rotació externa d'espatlla a la politja · 2 × 15"
       ],
       "test": false
-     }
+     },
+     "abans": false
     },
     {
      "data": "2027-02-24",
@@ -2038,7 +2275,8 @@
        "Core: planxa frontal i lateral, bird-dog · 10′"
       ],
       "test": false
-     }
+     },
+     "abans": false
     },
     {
      "data": "2027-02-25",
@@ -2069,7 +2307,8 @@
        "12 rems amb manuella · 10 flexions · 30″ de planxa lateral per costat"
       ],
       "test": false
-     }
+     },
+     "abans": false
     },
     {
      "data": "2027-02-26",
@@ -2093,7 +2332,8 @@
       "detall": "",
       "passos": [],
       "test": false
-     }
+     },
+     "abans": false
     },
     {
      "data": "2027-02-27",
@@ -2116,7 +2356,8 @@
       "detall": "",
       "passos": [],
       "test": false
-     }
+     },
+     "abans": false
     },
     {
      "data": "2027-02-28",
@@ -2136,12 +2377,13 @@
       "detall": "",
       "passos": [],
       "test": false
-     }
+     },
+     "abans": false
     }
    ]
   },
   {
-   "num": 10,
+   "num": 11,
    "inici": "2027-03-01",
    "fase": "Específic",
    "descarrega": false,
@@ -2174,7 +2416,8 @@
        "Planxa · 3 × 45″"
       ],
       "test": false
-     }
+     },
+     "abans": false
     },
     {
      "data": "2027-03-02",
@@ -2206,7 +2449,8 @@
        "Rotació externa d'espatlla a la politja · 2 × 15"
       ],
       "test": false
-     }
+     },
+     "abans": false
     },
     {
      "data": "2027-03-03",
@@ -2233,7 +2477,8 @@
        "Core: planxa frontal i lateral, bird-dog · 10′"
       ],
       "test": false
-     }
+     },
+     "abans": false
     },
     {
      "data": "2027-03-04",
@@ -2263,7 +2508,8 @@
        "12 rems amb manuella · 10 flexions · 30″ de planxa lateral per costat"
       ],
       "test": false
-     }
+     },
+     "abans": false
     },
     {
      "data": "2027-03-05",
@@ -2290,7 +2536,8 @@
        "2 cops, 4′ de descans. Apunta el temps de cada volta"
       ],
       "test": false
-     }
+     },
+     "abans": false
     },
     {
      "data": "2027-03-06",
@@ -2314,7 +2561,8 @@
       "detall": "",
       "passos": [],
       "test": false
-     }
+     },
+     "abans": false
     },
     {
      "data": "2027-03-07",
@@ -2334,12 +2582,13 @@
       "detall": "",
       "passos": [],
       "test": false
-     }
+     },
+     "abans": false
     }
    ]
   },
   {
-   "num": 11,
+   "num": 12,
    "inici": "2027-03-08",
    "fase": "Afinament",
    "descarrega": false,
@@ -2372,7 +2621,8 @@
        "Planxa · 3 × 45″"
       ],
       "test": false
-     }
+     },
+     "abans": false
     },
     {
      "data": "2027-03-09",
@@ -2404,7 +2654,8 @@
        "Rotació externa d'espatlla a la politja · 2 × 15"
       ],
       "test": false
-     }
+     },
+     "abans": false
     },
     {
      "data": "2027-03-10",
@@ -2431,7 +2682,8 @@
        "Core: planxa frontal i lateral, bird-dog · 10′"
       ],
       "test": false
-     }
+     },
+     "abans": false
     },
     {
      "data": "2027-03-11",
@@ -2462,7 +2714,8 @@
        "12 rems amb manuella · 10 flexions · 30″ de planxa lateral per costat"
       ],
       "test": false
-     }
+     },
+     "abans": false
     },
     {
      "data": "2027-03-12",
@@ -2486,7 +2739,8 @@
       "detall": "",
       "passos": [],
       "test": false
-     }
+     },
+     "abans": false
     },
     {
      "data": "2027-03-13",
@@ -2509,7 +2763,8 @@
       "detall": "",
       "passos": [],
       "test": false
-     }
+     },
+     "abans": false
     },
     {
      "data": "2027-03-14",
@@ -2529,12 +2784,13 @@
       "detall": "",
       "passos": [],
       "test": false
-     }
+     },
+     "abans": false
     }
    ]
   },
   {
-   "num": 12,
+   "num": 13,
    "inici": "2027-03-15",
    "fase": "Afinament",
    "descarrega": false,
@@ -2564,7 +2820,8 @@
        "Core: planxa frontal i lateral, bird-dog · 10′"
       ],
       "test": false
-     }
+     },
+     "abans": false
     },
     {
      "data": "2027-03-16",
@@ -2590,7 +2847,8 @@
       "detall": "",
       "passos": [],
       "test": false
-     }
+     },
+     "abans": false
     },
     {
      "data": "2027-03-17",
@@ -2614,7 +2872,8 @@
       "detall": "",
       "passos": [],
       "test": false
-     }
+     },
+     "abans": false
     },
     {
      "data": "2027-03-18",
@@ -2640,7 +2899,8 @@
       "detall": "",
       "passos": [],
       "test": false
-     }
+     },
+     "abans": false
     },
     {
      "data": "2027-03-19",
@@ -2660,7 +2920,8 @@
       "detall": "",
       "passos": [],
       "test": false
-     }
+     },
+     "abans": false
     },
     {
      "data": "2027-03-20",
@@ -2680,7 +2941,8 @@
       "detall": "",
       "passos": [],
       "test": false
-     }
+     },
+     "abans": false
     },
     {
      "data": "2027-03-21",
@@ -2700,7 +2962,8 @@
       "detall": "",
       "passos": [],
       "test": false
-     }
+     },
+     "abans": false
     }
    ]
   }

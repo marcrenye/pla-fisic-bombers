@@ -6,8 +6,8 @@ Calendari d'entrenament per a la prova física de l'oposició de Bombers de la G
 
 ## Què fa
 
-- **Setmana:** el pla de 12 setmanes (del 28/12/2026 al 20/03/2027), amb el matí (cursa o piscina) i la tarda (força) de cada dia.
-  Cada sessió es pot **canviar** (fa sol → cursa, plou → piscina), **intercanviar** amb una altra de la setmana o saltar.
+- **Setmana:** el pla de 13 setmanes (del 21/12/2026 al 20/03/2027; comença el 24/12, els dies d'abans surten en gris), amb el matí (cursa o piscina) i la tarda (força) de cada dia.
+  Cada sessió es pot **canviar** (fa sol → cursa, plou → piscina), **intercanviar** amb una altra de la setmana o saltar. Si un dia és festiu, es pot anul·lar sencer i recuperar-lo després.
   L'app avisa si queden dues sessions dures de cames en dies seguits.
 - **Sessió del dia:** els passos per marcar, el registre (durada, distància, FC mitjana, sensacions, notes) i la FC en repòs.
 - **Evolució:** ritme de les curses suaus, FC en repòs, tests dels 3 exercicis amb la nota del barem, marques i compliment per setmana.
