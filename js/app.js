@@ -1,7 +1,8 @@
 import { store } from './store.js';
 import { drive } from './drive.js';
+import { strava } from './strava.js';
 
-const VERSIO = '1.6';
+const VERSIO = '1.7';
 const $app = document.getElementById('app');
 let pla = null;
 let obert = null;            // sessió amb el panell «Canviar» obert (clau data|franja)
@@ -223,6 +224,41 @@ function botoFestiu(d) {
   </div>`;
 }
 
+// ---------- Strava ----------
+let missatgeStrava = null;
+async function importaSessions(sessions, forca = false) {
+  // sessions: [[data, franja], ...] → importa les que encara no estan fetes (o totes, si forca)
+  const pendents = sessions.filter(([d, f]) => (forca || !feta(d, f)) && sessio(d, f).tipus !== 'descans' && d <= avui());
+  if (!pendents.length) return { fetes: 0, cap: true };
+  const dates = pendents.map(([d]) => d).sort();
+  const acts = await strava.activitats(dates[0], dates[dates.length - 1]);
+  const propies = new Set(pendents.map(([d, f]) => `${d}|${f}`));
+  const usades = new Set(store.entrades('registre').filter(([k]) => !propies.has(k)).map(([, r]) => r.strava).filter(Boolean));
+  let fetes = 0;
+  for (const [d, f] of pendents) {
+    const s = sessio(d, f);
+    const a = strava.tria(acts.filter((x) => !usades.has(String(x.id))), d, f, s.tipus);
+    if (!a) continue;
+    const r = store.llegeix('registre', `${d}|${f}`) || {};
+    const nou = strava.aRegistre(a, s.tipus);
+    if (r.fc && !nou.fc) nou.fc = r.fc;            // les pulsacions escrites a mà no es perden
+    store.posa('registre', `${d}|${f}`, { ...r, ...nou, feta: true });
+    usades.add(String(a.id));
+    fetes++;
+  }
+  return { fetes };
+}
+async function accioStrava(sessions, quin, forca = false) {
+  try {
+    missatgeStrava = { text: 'Buscant a l\'Strava…', cls: 'info' }; render();
+    const r = await importaSessions(sessions, forca);
+    missatgeStrava = r.fetes ? { text: `Importades ${r.fetes} ${r.fetes === 1 ? 'sessió' : 'sessions'} de l'Strava.`, cls: 'ok' }
+      : { text: r.cap ? 'No hi ha sessions pendents fins avui.' : `No he trobat cap activitat de l'Strava que encaixi ${quin}.`, cls: 'info' };
+  } catch (e) { missatgeStrava = { text: e.message, cls: '' }; }
+  render();
+}
+const avisStrava = () => (missatgeStrava ? `<div class="avis ${missatgeStrava.cls}">${esc(missatgeStrava.text)}</div>` : '');
+
 // ---------- vistes ----------
 function vistaSetmana(n) {
   const s = pla.setmanes[n - 1];
@@ -249,6 +285,8 @@ function vistaSetmana(n) {
   </header>
   ${intercanvi ? `<div class="avis info">Tria a quina sessió vols posar «${esc(sessio(...intercanvi.split('|')).titol)}» i prem <strong>Posar aquí</strong>. <button class="btn petit" data-accio="cancela">Cancel·lar</button></div>` : ''}
   ${av.map((a) => `<div class="avis">${esc(a)}</div>`).join('')}
+  ${avisStrava()}
+  ${strava.configurat() && strava.connectat() && s.inici <= avui() ? `<div class="botons"><button class="btn strava" data-accio="strava-setmana" data-setmana="${s.num}">Importar la setmana de l'Strava</button></div>` : ''}
   <div class="setmana">
     ${s.dies.map((d) => `
     <section class="dia ${d.data === avui() ? 'es-avui' : ''} ${d.abans ? 'abans' : ''} ${esFestiu(d.data) ? 'festiu' : ''}">
@@ -297,7 +335,12 @@ function vistaDia(data, franja) {
   </section>` : ''}
 
   ${s.tipus !== 'descans' && !s.anulada ? `<section class="bloc">
-    <h2>Com ha anat</h2>
+    <div class="titol-bloc"><h2>Com ha anat</h2>
+      ${strava.configurat() && strava.connectat() && data <= avui() ? `<button class="btn strava" type="button" data-accio="strava-sessio" data-clau="${clau}">Importar de Strava</button>` : ''}</div>
+    ${avisStrava()}
+    ${r.strava ? `<p class="ajuda">Dades de l'Strava (${esc(r.esport || '')}${r.fcmax ? ` · FC màx. ${r.fcmax}` : ''}) · <a href="https://www.strava.com/activities/${esc(r.strava)}" target="_blank" rel="noopener">obrir a l'Strava</a></p>` : ''}
+    ${s.tipus === 'piscina' && r.strava && !r.fc ? `<p class="ajuda">L'Strava no té les pulsacions de la natació: si les vols, mira-les a Mi Fitness i escriu-les a FC mitjana.</p>` : ''}
+    ${s.tipus === 'cursa' && !s.dur && Number(r.fc) > 150 ? `<div class="avis">FC mitjana ${esc(r.fc)} ppm: per sobre de la Z2 (fins a 150). La propera sessió suau, baixa el ritme fins a 130-145 ppm.</div>` : ''}
     <form class="registre" data-form="registre" data-clau="${clau}">
       <div class="camps">
         <label>Durada (min)<input name="durada" inputmode="decimal" value="${esc(r.durada ?? '')}"></label>
@@ -438,9 +481,15 @@ function vistaDades() {
       <label class="btn">Importar còpia<input type="file" accept="application/json" data-accio="importa" hidden></label>
     </div>
   </section>
-  <section class="bloc gris">
+  <section class="bloc">
     <h2>Strava</h2>
-    <p>Pròximament: importar la durada, la distància i les pulsacions de cada sessió directament de l'Strava. De moment, apunta-les a mà.</p>
+    ${avisStrava()}
+    ${!strava.configurat() ? `<p>Falta configurar el servidor de Cloudflare que connecta amb l'Strava.</p>`
+      : strava.connectat() ? `<p class="estat-drive ok">Connectat${strava.atleta() ? ` com a ${esc(strava.atleta())}` : ''}.</p>
+        <p class="ajuda">A cada sessió hi ha el botó «Importar de Strava», i a la setmana, «Importar la setmana». Omple la durada, la distància i la FC mitjana i marca la sessió com a feta. La connexió és d'aquest dispositiu: al mòbil i al PC l'has de fer un cop a cadascun.</p>
+        <div class="botons"><button class="btn" data-accio="strava-desconnecta">Desconnectar l'Strava</button></div>`
+      : `<p>Connecta l'Strava per importar la durada, la distància i les pulsacions de cada sessió.</p>
+        <div class="botons"><button class="btn strava" data-accio="strava-connecta">Connectar amb l'Strava</button></div>`}
   </section>
   <p class="ajuda">Versió ${VERSIO}</p>`;
 }
@@ -492,6 +541,13 @@ document.addEventListener('click', async (ev) => {
   }
   else if (accio === 'intercanvia') { fesIntercanvi(clau); render(); }
   else if (accio === 'cancela') { intercanvi = null; render(); }
+  else if (accio === 'strava-connecta') strava.connecta();
+  else if (accio === 'strava-desconnecta') { strava.desconnecta(); missatgeStrava = null; render(); }
+  else if (accio === 'strava-sessio') { const [d, f] = clau.split('|'); accioStrava([[d, f]], 'amb aquesta sessió', true); }
+  else if (accio === 'strava-setmana') {
+    const set = pla.setmanes[Number(el.dataset.setmana) - 1];
+    accioStrava(set.dies.filter((d) => !d.abans).flatMap((d) => [[d.data, 'mati'], [d.data, 'tarda']]), 'aquesta setmana');
+  }
   else if (accio === 'menu-anula') { menuAnula = menuAnula === el.dataset.data ? null : el.dataset.data; render(); }
   else if (accio === 'anula') {
     anula(el.dataset.data, el.dataset.franja, el.dataset.valor === '1');
@@ -544,15 +600,17 @@ document.addEventListener('submit', (ev) => {
   render();
 });
 
-window.addEventListener('hashchange', () => { obert = null; menuAnula = null; render.fet = false; window.scrollTo(0, 0); render(); });
+window.addEventListener('hashchange', () => { obert = null; menuAnula = null; missatgeStrava = null; render.fet = false; window.scrollTo(0, 0); render(); });
 store.enCanvi((origen) => { if (origen === 'fusio') render(); });
 drive.enEstat(pintaEstatDrive);
 
 // ---------- inici ----------
 fetch(`data/pla.json?v=${VERSIO}`)
   .then((r) => r.json())
-  .then((p) => {
+  .then(async (p) => {
     pla = p;
+    try { if (await strava.completaConnexio()) missatgeStrava = { text: 'Strava connectat!', cls: 'ok' }; }
+    catch (e) { missatgeStrava = { text: e.message, cls: '' }; }
     render();
     if (drive.configurat() && drive.connectat()) pintaEstatDrive();
   })

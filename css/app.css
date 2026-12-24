@@ -231,3 +231,9 @@ td { padding: 10px 8px; border-bottom: 1px solid var(--fons-gris); }
 .anula-dia { display: flex; flex-direction: column; gap: 6px; }
 .anula-menu { display: flex; flex-direction: column; gap: 6px; }
 @media (max-width: 1100px) { .anula-dia { grid-column: 1 / -1; } }
+
+/* Strava */
+.btn.strava { background: #FC5200; border-color: #FC5200; color: #fff; }
+.btn.strava:hover { background: #E04800; }
+.avis.ok { background: #E3F1E5; border-color: #B9DCBF; color: #1E4A27; }
+.titol-bloc { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; }
