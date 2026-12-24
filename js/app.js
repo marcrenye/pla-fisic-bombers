@@ -4,7 +4,7 @@ import { strava } from './strava.js';
 import { creaApnea } from './apnea.js';
 import { exercicisDelPas, dibuixos } from './exercicis.js';
 
-const VERSIO = '1.13';
+const VERSIO = '1.15';
 const $app = document.getElementById('app');
 let pla = null;
 let obert = null;            // sessió amb el panell «Canviar» obert (clau data|franja)
@@ -149,6 +149,13 @@ function estatSessio(data, franja, s) {
   return { txt: 'Pendent', cls: '' };
 }
 
+// Capçalera de color de cada sessió (com la de l'apnea)
+function capcal(tipus, franja, s, extra = '') {
+  const t = TIPUS[tipus] || TIPUS.descans;
+  const etiqueta = s && tipus !== 'descans' && !s.anulada ? `<span class="intensitat ${s.dur ? 'dur' : 'suau'}">${s.dur ? 'DUR' : 'SUAU'}</span>` : '';
+  return `<div class="sessio-capcal ${tipus}"><span>${t.nom.toUpperCase()} · ${FRANGES[franja].toUpperCase()}${s?.test ? ' · TEST' : ''}</span>${extra}${etiqueta}</div>`;
+}
+
 function targetaSessio(d, franja) {
   const s = sessio(d.data, franja);
   const t = TIPUS[s.tipus] || TIPUS.descans;
@@ -160,19 +167,20 @@ function targetaSessio(d, franja) {
   if (s.anulada) {
     const to = TIPUS[s.tipusOriginal] || TIPUS.descans;
     return `<article class="sessio anulada" style="--c:${to.color}">
+      <div class="sessio-capcal anul"><span>${to.nom.toUpperCase()} · ${FRANGES[franja].toUpperCase()}</span><span aria-hidden="true">✕</span></div>
+      <div class="sessio-cos">
       <svg class="creu" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5L19 19M19 5L5 19"/></svg>
-      <div class="sessio-cap"><span>${FRANGES[franja]}</span></div>
-      <p class="sessio-tipus">${to.nom.toUpperCase()}</p>
       <p class="sessio-titol"><s>${esc(s.titol)}</s></p>
       <div class="sessio-peu"><span class="estat anul">Anul·lada</span>
         <button class="btn petit" data-accio="anula" data-data="${d.data}" data-franja="${franja}" data-valor="0">Recuperar</button></div>
+      </div>
     </article>`;
   }
-  if (d.abans) return `<article class="sessio abans"><div class="sessio-cap"><span>${FRANGES[franja]}</span></div><p class="sessio-detall">Abans de començar el pla</p></article>`;
+  if (d.abans) return `<article class="sessio abans"><div class="sessio-cos"><div class="sessio-cap"><span>${FRANGES[franja]}</span></div><p class="sessio-detall">Abans de començar el pla</p></div></article>`;
   return `
   <article class="sessio ${s.tipus}" style="--c:${t.color}">
-    <div class="sessio-cap"><span>${FRANGES[franja]}</span>${s.tipus !== 'descans' ? `<span class="${s.dur ? 'dur' : 'suau'}">${s.dur ? 'DUR' : 'SUAU'}</span>` : ''}</div>
-    <p class="sessio-tipus">${t.nom.toUpperCase()}${s.test ? ' · <span class="test">TEST</span>' : ''}</p>
+    ${capcal(s.tipus, franja, s)}
+    <div class="sessio-cos">
     <a class="sessio-titol" href="#/dia/${d.data}/${franja}">${esc(s.titol)}</a>
     ${s.detall ? `<p class="sessio-detall">${esc(s.detall)}</p>` : ''}
     ${s.canviada ? `<p class="canviada">Canviada · abans: ${esc(s.original.titol)}</p>` : ''}
@@ -184,6 +192,7 @@ function targetaSessio(d, franja) {
     </div>
     ${panell ? `<div class="opcions">${opcions(d.data, franja, s).map((o) => `
       <button class="opcio" data-accio="opcio" data-clau="${clau}" data-id="${o.id}"><strong>${o.label}</strong><span>${esc(o.hint)}</span></button>`).join('')}</div>` : ''}
+    </div>
   </article>`;
 }
 
@@ -224,6 +233,29 @@ function botoFestiu(d) {
       ${pot.includes('tarda') ? `<button class="opcio" data-accio="anula" data-data="${d.data}" data-franja="tarda" data-valor="1"><strong>Només la tarda</strong><span>${esc(sessio(d.data, 'tarda').titol)}</span></button>` : ''}
     </div>` : ''}
   </div>`;
+}
+
+// ---------- pesos de força ----------
+const SENSE_PES = new Set(['planxa', 'planxalat', 'flexions', 'gateig', 'dominades']);
+const ambPes = (text) => exercicisDelPas(text).filter((id) => !SENSE_PES.has(id));
+// Historial: { id: [[data, kg], ...] } a partir dels registres
+function historialPesos() {
+  const h = {};
+  for (const [k, r] of store.entrades('registre')) {
+    if (!r.pesos) continue;
+    const [data, franja] = k.split('|');
+    for (const [clauPes, kg] of Object.entries(r.pesos)) {
+      const id = clauPes.split(':')[1];
+      const v = num(kg);
+      if (id && v) (h[id] ||= []).push([data, v]);
+    }
+  }
+  Object.values(h).forEach((l) => l.sort((a, b) => a[0].localeCompare(b[0])));
+  return h;
+}
+function darrerPes(id, abansDe) {
+  const l = (historialPesos()[id] || []).filter(([d]) => d < abansDe);
+  return l.length ? l[l.length - 1] : null;
 }
 
 // ---------- Strava ----------
@@ -324,7 +356,7 @@ function vistaDia(data, franja) {
   ${s.anulada ? `<div class="avis anul"><span class="creu-txt" aria-hidden="true">✕</span> Aquesta sessió està anul·lada. <button class="btn petit" data-accio="anula" data-data="${data}" data-franja="${franja}" data-valor="0">Recuperar-la</button></div>`
     : (!d.abans && !r.feta && s.tipus !== 'descans' ? `<div class="botons"><button class="btn petit" data-accio="anula" data-data="${data}" data-franja="${franja}" data-valor="1">Anul·lar aquesta sessió</button><button class="btn petit" data-accio="anula" data-data="${data}" data-franja="dia" data-valor="1">Anul·lar tot el dia</button></div>` : '')}
   <header class="fitxa" style="--c:${t.color}">
-    <div class="sessio-cap"><span>${t.nom.toUpperCase()} · ${FRANGES[franja].toUpperCase()}</span>${s.tipus !== 'descans' ? `<span class="${s.dur ? 'dur' : 'suau'}">${s.dur ? 'DUR' : 'SUAU'}</span>` : ''}</div>
+    ${s.anulada ? `<div class="sessio-capcal anul"><span>${t.nom.toUpperCase()} · ${FRANGES[franja].toUpperCase()}</span><span aria-hidden="true">✕</span></div>` : capcal(s.tipus, franja, s)}
     <h1>${d.nom} ${dataTxt(data)} · ${esc(s.titol)}</h1>
     ${s.detall ? `<p>${esc(s.detall)}</p>` : ''}
     ${s.canviada ? `<p class="canviada">Canviada · al pla hi havia: ${esc(s.original.titol)}</p>` : ''}
@@ -337,6 +369,13 @@ function vistaDia(data, franja) {
     <h2>Què has de fer</h2>
     ${s.passos.map((p, i) => `<div class="pas-caixa">
       <label class="pas"><input type="checkbox" data-accio="pas" data-clau="${clau}" data-i="${i}" ${passos[i] ? 'checked' : ''}><span>${esc(p)}</span></label>
+      ${s.tipus === 'forca' ? ambPes(p).map((id) => {
+        const darrer = darrerPes(id, data);
+        const nom = dibuixos(id)?.nom || id;
+        return `<label class="pes-input"><span>${esc(nom)}: pes per manuella</span>
+          <span class="pes-camp"><input inputmode="decimal" data-accio="pes" data-clau="${clau}" data-pes="${i}:${id}" value="${esc(r.pesos?.[`${i}:${id}`] ?? '')}" placeholder="${darrer ? darrer[1] : '—'}"> kg</span>
+          ${darrer ? `<small>La darrera vegada: ${darrer[1]} kg (${dataTxt(darrer[0])})</small>` : ''}</label>`;
+      }).join('') : ''}
       ${exercicisDelPas(p).map((id) => { const d = dibuixos(id); return d ? `<details class="com-es-fa"><summary>Com es fa: ${esc(d.nom)}</summary>
         <div class="dibuixos">${d.svgs.map((x, k) => `${k ? '<span class="fletxa-pas" aria-hidden="true">→</span>' : ''}<figure>${x}<figcaption>${d.svgs.length > 1 ? (k === 0 ? 'Inici' : 'Final') : 'Posició'}</figcaption></figure>`).join('')}</div>
         <ul>${d.consells.map((c) => `<li>${esc(c)}</li>`).join('')}</ul></details>` : ''; }).join('')}
@@ -442,6 +481,16 @@ function vistaEvolucio() {
       }).join('')}</tbody></table></div><p class="ajuda">* Només quan hi ha els tres temps. Cal un 5 per aprovar.</p>` : '<p class="buit">Encara no hi ha cap test.</p>'}
   </section>
 
+  ${(() => {
+    const h = historialPesos();
+    const ids = Object.keys(h);
+    if (!ids.length) return '';
+    return `<section class="bloc"><h2>Pesos de força</h2><p class="ajuda">Kg per manuella, tal com els apuntes a cada sessió.</p>
+      <div class="taula-caixa"><table><thead><tr><th>Exercici</th><th>Darrer</th><th>Màxim</th><th>Evolució</th></tr></thead><tbody>
+      ${ids.sort().map((id) => { const l = h[id]; const ult = l[l.length - 1]; const max = Math.max(...l.map((x) => x[1]));
+        return `<tr><td>${esc(dibuixos(id)?.nom || id)}</td><td>${ult[1]} kg <small>(${dataTxt(ult[0])})</small></td><td>${max} kg</td><td>${l.slice(-6).map((x) => x[1]).join(' → ')}</td></tr>`; }).join('')}
+      </tbody></table></div></section>`;
+  })()}
   <section class="bloc">
     <h2>Marques</h2>
     <div class="marques">${MARQUES.map((m) => {
@@ -584,6 +633,13 @@ document.addEventListener('click', async (ev) => {
 
 document.addEventListener('change', async (ev) => {
   const el = ev.target;
+  if (el.dataset.accio === 'pes') {
+    const r = store.llegeix('registre', el.dataset.clau) || {};
+    const pesos = { ...(r.pesos || {}) };
+    if (num(el.value)) pesos[el.dataset.pes] = num(el.value); else delete pesos[el.dataset.pes];
+    store.posa('registre', el.dataset.clau, { ...r, pesos });
+    return;
+  }
   if (el.dataset.accio === 'pas') {
     const r = store.llegeix('registre', el.dataset.clau) || {};
     const passos = [...(r.passos || [])];
