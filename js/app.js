@@ -3,7 +3,7 @@ import { drive } from './drive.js';
 import { strava } from './strava.js';
 import { creaApnea } from './apnea.js';
 
-const VERSIO = '1.11';
+const VERSIO = '1.12';
 const $app = document.getElementById('app');
 let pla = null;
 let obert = null;            // sessió amb el panell «Canviar» obert (clau data|franja)
@@ -301,6 +301,7 @@ function vistaSetmana(n) {
   <div class="resum">
     <div class="xifra"><span>Sessions fetes</span><strong>${fetes} / ${sessions.length}</strong><div class="barra"><i style="width:${sessions.length ? (fetes / sessions.length) * 100 : 0}%"></i></div></div>
     <div class="xifra"><span>Sessions dures</span><strong>${dures} de ${sessions.length}</strong><small>Al voltant d'un 20-35 % de la feina; la resta, suau.</small></div>
+    <div class="xifra"><span>Millor apnea en sec</span><strong>${apnea.maxActual() ? `${apnea.maxActual()}″` : '—'}</strong><small>Els tests d'apnea ajusten les taules soles.</small></div>
     <div class="xifra"><span>FC en repòs avui</span><strong>${store.llegeix('repos', avui())?.valor ?? '—'} ppm</strong><small><a href="#/dia/${avui()}/mati">Apunta-la a la sessió del matí</a></small></div>
   </div>`;
 }
@@ -505,10 +506,7 @@ function render() {
   else if (vista === 'evolucio') html = vistaEvolucio();
   else if (vista === 'dades') html = vistaDades();
   else if (vista === 'apnea' && a) html = apnea.vistaSessio(a);
-  else if (vista === 'apnea-setmana' || vista === 'apnea') {
-    const n = Math.min(Math.max(Number(a) || setmanaDe(avui()), 1), pla.setmanes.length);
-    html = apnea.vistaSetmana(n);
-  }
+  else if (vista === 'apnea-setmana' || vista === 'apnea') { location.hash = '#/setmana'; return; }
   else {
     const n = Math.min(Math.max(Number(a) || setmanaDe(avui()), 1), pla.setmanes.length);
     html = vistaSetmana(n);
@@ -520,7 +518,7 @@ function render() {
     if (elAvui && window.innerWidth <= 600 && !obert && !intercanvi && !render.fet) { elAvui.scrollIntoView({ block: 'start' }); window.scrollBy(0, -100); }
     render.fet = true;
   }
-  const actiu = !vista || vista === 'dia' ? 'setmana' : vista.startsWith('apnea') ? 'apnea' : vista;
+  const actiu = !vista || vista === 'dia' || vista.startsWith('apnea') ? 'setmana' : vista;
   document.querySelectorAll('.menu a').forEach((el) => el.classList.toggle('actiu', el.dataset.vista === actiu));
   pintaEstatDrive();
 }

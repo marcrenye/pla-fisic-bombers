@@ -15,7 +15,7 @@
   --mobilitat: #6B5B95;
   --prova: #B3361A;
   --descans: #8A877F;
-  --apnea: #0E7470;
+  --apnea: #0B6B66;
   --radi: 14px;
   font-family: Inter, system-ui, sans-serif;
   color: var(--text);
@@ -240,11 +240,18 @@ td { padding: 10px 8px; border-bottom: 1px solid var(--fons-gris); }
 .titol-bloc { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; }
 
 /* apnea */
-.xip-apnea { display: flex; flex-wrap: wrap; gap: 2px 6px; align-items: center; padding: 8px 10px; border-radius: 10px; background: #E1F0EF; color: #0B4F4C;
-  font-size: 13px; font-weight: 600; text-decoration: none; border: 1px solid #B9DAD8; }
-.xip-apnea span { font-size: 11px; font-weight: 700; letter-spacing: 0.06em; color: var(--apnea); }
-.xip-apnea.ok { background: #E3F1E5; border-color: #B9DCBF; color: #1E4A27; }
-.xip-apnea.anul { background: #FBF3F1; border-color: #E9C3B8; color: #7A1D12; text-decoration: line-through; }
+.sessio-apnea { display: flex; flex-direction: column; border-radius: 10px; overflow: hidden; text-decoration: none; color: var(--text);
+  background: #fff; border: 2px solid var(--apnea); }
+.sessio-apnea:hover { box-shadow: 0 0 0 2px #9FD3CF; }
+.apnea-cap { display: flex; justify-content: space-between; align-items: center; padding: 6px 10px; background: var(--apnea); color: #fff;
+  font-size: 12px; font-weight: 700; letter-spacing: 0.08em; }
+.apnea-cos { display: flex; flex-direction: column; gap: 4px; padding: 8px 10px 10px; background: #EAF5F4; }
+.apnea-cos strong { font-size: 15px; line-height: 1.3; }
+.sessio-apnea.ok .apnea-cap { background: #2F6B3A; }
+.sessio-apnea.ok { border-color: #2F6B3A; }
+.sessio-apnea.anul .apnea-cap { background: #C62D1F; }
+.sessio-apnea.anul { border-color: #C62D1F; }
+.sessio-apnea.anul .apnea-cos { background: #FBF3F1; color: var(--text-3); }
 a.sessio.apnea { text-decoration: none; color: inherit; }
 a.sessio.apnea:hover { border-color: var(--apnea); }
 .buit.petit { font-size: 13px; padding: 6px 2px; }
@@ -264,5 +271,5 @@ a.sessio.apnea:hover { border-color: var(--apnea); }
 .ap-llista { margin: 0; padding-left: 22px; display: flex; flex-direction: column; gap: 6px; font-size: 15px; }
 .ap-llista .ok { color: var(--ok); } .ap-llista .ko { color: #C62D1F; }
 .ap-consells { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 6px; font-size: 14px; color: var(--text-2); line-height: 1.45; }
-@media (max-width: 1100px) { .xip-apnea { grid-column: 1 / -1; } .apnea-setmana .dia { grid-template-columns: 1fr; } }
+@media (max-width: 1100px) { .sessio-apnea { grid-column: 1 / -1; } }
 @media (max-width: 600px) { .menu a { padding: 10px 4px; font-size: 14px; } .ap-temps { font-size: 72px; } }

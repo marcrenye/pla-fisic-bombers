@@ -112,70 +112,36 @@ export function creaApnea(ctx) {
     return { txt: 'Pendent', cls: '' };
   };
 
-  // Xip per al calendari principal
+  // Targeta per al calendari principal (franja de nit)
   function xip(data) {
     const def = definicio(data);
     if (!def) return '';
     const e = estat(data);
-    return `<a class="xip-apnea ${e.cls}" href="#/apnea/${data}"><span>APNEA</span> ${esc(NOMS[def.tipus])}${e.cls === 'ok' ? ' ✓' : e.cls === 'anul' ? ' ✕' : ''}</a>`;
+    const max = maxActual(data);
+    return `<a class="sessio-apnea ${e.cls}" href="#/apnea/${data}">
+      <span class="apnea-cap"><span>APNEA · NIT</span>${e.cls === 'anul' ? '<span aria-hidden="true">✕</span>' : e.cls === 'ok' ? '<span>✓</span>' : ''}</span>
+      <span class="apnea-cos">
+        <strong>${e.cls === 'anul' ? `<s>${esc(NOMS[def.tipus])}</s>` : esc(NOMS[def.tipus])}</strong>
+        <span class="sessio-detall">${esc(resum(def, max))}</span>
+        <span class="estat ${e.cls}">${e.txt}</span>
+      </span>
+    </a>`;
   }
 
   // ---------- vistes ----------
-  function vistaSetmana(n) {
-    const p = pla();
-    const s = p.setmanes[n - 1];
-    const max = maxActual();
-    const dies = s.dies.map((d) => ({ d, def: definicio(d.data) }));
-    const fetes = dies.filter(({ d, def }) => def && registre(d.data)?.feta).length;
-    const total = dies.filter(({ d, def }) => def && !registre(d.data)?.anulada).length;
-    return `
-    <header class="cap">
-      <div>
-        <p class="etiqueta">Apnea en sec · setmana ${s.num} de ${p.setmanes.length}</p>
-        <h1>${dataTxt(s.inici)} – ${dataTxt(s.dies[s.dies.length - 1].data)}</h1>
-      </div>
-      <div class="cap-dreta">
-        <div class="compte"><span>Millor apnea en sec</span><strong>${max ? `${max}″` : 'Encara sense test'}</strong></div>
-        <nav class="nav-setmana" aria-label="Canviar de setmana">
-          <a class="btn icona" href="#/apnea-setmana/${Math.max(1, n - 1)}" aria-label="Setmana anterior">‹</a>
-          <a class="btn" href="#/apnea-setmana">Avui</a>
-          <a class="btn icona" href="#/apnea-setmana/${Math.min(p.setmanes.length, n + 1)}" aria-label="Setmana següent">›</a>
-        </nav>
-      </div>
-    </header>
-    <div class="avis seguretat"><strong>Seguretat:</strong> només en sec, assegut o estirat, mai a l'aigua ni conduint. No hiperventilis abans de retenir. Si et marejes, veus punts o notes formigueig, para i respira. Si tens cap problema de cor o de pressió, consulta-ho abans amb el metge.</div>
-    <div class="setmana apnea-setmana">
-      ${dies.map(({ d, def }) => {
-        const e = def ? estat(d.data) : null;
-        return `<section class="dia ${d.data === avui() ? 'es-avui' : ''} ${d.abans ? 'abans' : ''}">
-          <h2>${d.nom} <span>${dataTxt(d.data)}</span></h2>
-          ${def ? `<a class="sessio apnea ${e.cls === 'anul' ? 'anulada' : ''}" href="#/apnea/${d.data}" style="--c:var(--apnea)">
-              <div class="sessio-cap"><span>Nit · 10-20′</span><span class="estat ${e.cls}">${e.txt}</span></div>
-              <p class="sessio-tipus">APNEA</p>
-              <p class="sessio-titol">${e.cls === 'anul' ? `<s>${esc(NOMS[def.tipus])}</s>` : esc(NOMS[def.tipus])}</p>
-              <p class="sessio-detall">${esc(resum(def, max))}</p>
-            </a>` : `<p class="buit petit">${d.abans ? 'Abans de començar' : 'Sense apnea'}</p>`}
-        </section>`;
-      }).join('')}
-    </div>
-    <div class="resum">
-      <div class="xifra"><span>Sessions d'apnea fetes</span><strong>${fetes} / ${total}</strong><div class="barra"><i style="width:${total ? (fetes / total) * 100 : 0}%"></i></div></div>
-      <div class="xifra"><span>Com funciona</span><small>Les taules es calculen amb el teu millor test. Fes el test (setmanes 1, 4, 7 i 10) i els temps s'ajusten sols.</small></div>
-    </div>`;
-  }
-
   function vistaSessio(data) {
     const def = definicio(data);
     const p = pla();
     const set = p.setmanes.find((s) => s.dies.some((d) => d.data === data));
     const dia = set?.dies.find((d) => d.data === data);
-    if (!def) return `<a class="tornar" href="#/apnea-setmana">‹ Apnea</a><p class="avis info">Aquest dia no hi ha apnea.</p>`;
+    if (!def) return `<a class="tornar" href="#/setmana">‹ Setmana</a><p class="avis info">Aquest dia no hi ha apnea.</p>`;
     const max = maxActual(data) || MAX_PER_DEFECTE;
     const r = registre(data) || {};
     const fs = fases(def, max);
     const resultats = r.resultats || [];
     return `
-    <a class="tornar" href="#/apnea-setmana/${set.num}">‹ Apnea · setmana ${set.num}</a>
+    <a class="tornar" href="#/setmana/${set.num}">‹ Setmana ${set.num}</a>
+    <div class="avis seguretat"><strong>Seguretat:</strong> només en sec, assegut o estirat, mai a l'aigua ni conduint. No hiperventilis abans de retenir. Si et marejes, veus punts o notes formigueig, para i respira. Si tens cap problema de cor o de pressió, consulta-ho abans amb el metge.</div>
     ${r.anulada ? `<div class="avis anul"><span class="creu-txt" aria-hidden="true">✕</span> Sessió anul·lada. <button class="btn petit" data-accio="apnea-anula" data-data="${data}" data-valor="0">Recuperar-la</button></div>` : ''}
     <header class="fitxa" style="--c:var(--apnea)">
       <div class="sessio-cap"><span>APNEA EN SEC · NIT</span><span class="estat ${estat(data).cls}">${estat(data).txt}</span></div>
@@ -338,5 +304,5 @@ export function creaApnea(ctx) {
   const enMarxa = () => Boolean(t);
   const atura = () => { if (t) acaba(true); };
 
-  return { vistaSetmana, vistaSessio, xip, accio, enMarxa, atura, definicio };
+  return { vistaSessio, xip, accio, enMarxa, atura, definicio, maxActual };
 }

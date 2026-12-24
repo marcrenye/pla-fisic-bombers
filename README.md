@@ -10,7 +10,7 @@ Calendari d'entrenament per a la prova física de l'oposició de Bombers de la G
   Cada sessió es pot **canviar** (fa sol → cursa, plou → piscina), **intercanviar** amb una altra de la setmana o saltar. Es pot anul·lar tot un dia, només el matí o només la tarda (queda amb una creu vermella) i recuperar-ho després.
   L'app avisa si queden dues sessions dures de cames en dies seguits.
 - **Sessió del dia:** els passos per marcar, el registre (durada, distància, FC mitjana, sensacions, notes) i la FC en repòs.
-- **Apnea:** pla d'apnea en sec per fer a casa (taules de CO₂ i d'O₂, apnea caminant i després d'esforç), amb calendari propi i temporitzador guiat amb so i vibració. Els tests de les setmanes 1, 4, 7 i 10 ajusten els temps de les taules.
+- **Apnea:** pla d'apnea en sec per fer a casa (taules de CO₂ i d'O₂, apnea caminant i després d'esforç), dins del mateix calendari (franja «Apnea · nit», amb capçalera verda) i temporitzador guiat amb so i vibració. Els tests de les setmanes 1, 4, 7 i 10 ajusten els temps de les taules.
 - **Evolució:** ritme de les curses suaus, FC en repòs, tests dels 3 exercicis amb la nota del barem, marques i compliment per setmana.
 - **Dades:** sincronització amb Google Drive, còpia manual i, més endavant, Strava.
 
