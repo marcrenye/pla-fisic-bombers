@@ -1,7 +1,7 @@
 import { store } from './store.js';
 import { drive } from './drive.js';
 
-const VERSIO = '1.0';
+const VERSIO = '1.1';
 const $app = document.getElementById('app');
 let pla = null;
 let obert = null;            // sessió amb el panell «Canviar» obert (clau data|franja)

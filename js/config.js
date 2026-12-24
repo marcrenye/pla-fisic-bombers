@@ -4,7 +4,7 @@
 // No és secret (Google l'exposa sempre a la web), però només funciona des de les
 // adreces autoritzades a Google Cloud (https://marcrenye.github.io).
 // Mentre estigui buit, el botó de Drive explica com configurar-lo.
-export const GOOGLE_CLIENT_ID = '';
+export const GOOGLE_CLIENT_ID = '475979289192-1tvua4ls5upmk2kqfvnv08srk3kldjs2.apps.googleusercontent.com';
 
 // Nom del fitxer de dades que l'app crea al teu Google Drive.
 export const FITXER_DRIVE = 'pla-fisic-bombers-dades.json';
