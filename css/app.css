@@ -333,3 +333,8 @@ a.sessio.apnea:hover { border-color: var(--apnea); }
 @media (max-width: 600px) { .fitxa > .sessio-capcal { margin: 0 -16px 8px; padding: 9px 16px; } }
 .sessio.anulada .sessio-titol { padding-right: 34px; }
 @media (min-width: 1101px) { .sessio-capcal { letter-spacing: 0.04em; font-size: 11.5px; } }
+
+.ap-passos { margin: 0; padding-left: 24px; display: flex; flex-direction: column; gap: 8px; font-size: 15px; line-height: 1.45; color: var(--text-2); }
+.ap-passos li { padding: 6px 8px; border-radius: 8px; }
+.ap-passos li strong { color: var(--text); }
+.ap-passos li.actiu { background: #E1F0EF; outline: 2px solid var(--apnea); }

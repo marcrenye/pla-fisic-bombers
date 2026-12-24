@@ -102,6 +102,17 @@ export function creaApnea(ctx) {
     return `${def.reps} × (30″ activació + ${holds[0]}″) · ${min}′`;
   }
 
+  const temps = (x) => (x >= 60 ? `${Math.floor(x / 60)}′${x % 60 ? `${String(x % 60).padStart(2, '0')}″` : ''}` : `${x}″`);
+  // Descripció de cada fase per a la llista pas a pas
+  function pas(f) {
+    if (f.tipus === 'respira') return `<strong>${temps(f.dur)} de relaxació.</strong> Respiració amb el diafragma (s'infla la panxa, no les espatlles): inspira 4″ pel nas i deixa anar l'aire 6-8″ per la boca.`;
+    if (f.tipus === 'descans') return `<strong>${temps(f.dur)} de respiració tranquil·la.</strong> Primer 2-3 respiracions de recuperació (inspira ràpid, aguanta 1″ i expira a poc a poc) i després torna a la respiració lenta.`;
+    if (f.tipus === 'activa') return `<strong>${temps(f.dur)} d'activació.</strong> Dret, genolls amunt suaus per pujar una mica les pulsacions.`;
+    if (f.tipus === 'aguanta') return `<strong>Apnea de ${temps(f.dur)}.</strong> Agafa aire profundament però sense forçar (2-3″), aguanta ${temps(f.dur)} amb la cara i les espatlles relaxades i, en acabar, deixa anar l'aire a poc a poc.`;
+    if (f.tipus === 'lliure' && f.ronda && /camina/.test(f.text)) return `<strong>Apnea caminant ${f.ronda}.</strong> Agafa aire sense forçar i camina a pas tranquil aguantant. Atura't i respira abans de passar-ho malament: prem «Respiro» i s'apunta el temps.`;
+    return `<strong>Apnea màxima (intent ${f.ronda}).</strong> Agafa aire sense forçar i aguanta tot el que puguis, relaxat. Quan respiris, prem «Respiro» i s'apunta el temps.`;
+  }
+
   const registre = (data) => store.llegeix('apnea', data);
   const estat = (data) => {
     const r = registre(data);
@@ -160,6 +171,15 @@ export function creaApnea(ctx) {
         <button class="btn gran" id="ap-atura" data-accio="apnea-atura" hidden>Aturar</button>
       </div>
     </section>` : ''}
+
+    <section class="bloc">
+      <h2>Tota la sessió, pas a pas</h2>
+      <p class="ajuda">Durada aproximada: ${Math.round(fs.reduce((a, x) => a + (x.dur || 60), 0) / 60)} minuts. Durant la sessió, el pas que toca queda marcat.</p>
+      <ol class="ap-passos" id="ap-passos">${(() => { const vist = new Set(); return fs.map((x, k) => {
+        const txt = pas(x); const clau = x.tipus === 'lliure' ? x.text : x.tipus;
+        const curt = vist.has(clau) ? txt.replace(/<\/strong>.*$/, '</strong>') : txt; vist.add(clau);
+        return `<li data-k="${k}">${curt}</li>`; }).join(''); })()}</ol>
+    </section>
 
     <section class="bloc">
       <h2>Rondes</h2>
@@ -284,6 +304,7 @@ export function creaApnea(ctx) {
     b.textContent = f.tipus === 'aguanta' ? 'He respirat' : f.tipus === 'lliure' ? 'Respiro (atura el temps)' : 'Saltar';
     b.className = 'btn gran ' + (f.tipus === 'lliure' || f.tipus === 'aguanta' ? 'perill' : 'primari');
     $('ap-atura').hidden = false;
+    document.querySelectorAll('#ap-passos li').forEach((li) => li.classList.toggle('actiu', Number(li.dataset.k) === t.idx));
   }
 
   // ---------- accions ----------

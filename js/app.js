@@ -4,7 +4,7 @@ import { strava } from './strava.js';
 import { creaApnea } from './apnea.js';
 import { exercicisDelPas, dibuixos } from './exercicis.js';
 
-const VERSIO = '1.15';
+const VERSIO = '1.16';
 const $app = document.getElementById('app');
 let pla = null;
 let obert = null;            // sessió amb el panell «Canviar» obert (clau data|franja)
