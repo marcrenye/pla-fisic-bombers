@@ -41,7 +41,11 @@ export default {
       }
       const r = await fetch('https://www.strava.com/oauth/token', { method: 'POST', body: params });
       const d = await r.json();
-      if (!r.ok) return json({ error: d.message || 'error de l\'Strava' }, r.status);
+      if (!r.ok) {
+        // p. ex. «Authorization Error (client_secret invalid)»: diu quin camp ha fallat
+        const detall = (d.errors || []).map((e) => `${e.field} ${e.code}`).join(', ');
+        return json({ error: (d.message || 'error de l\'Strava') + (detall ? ` (${detall})` : '') }, r.status);
+      }
       return json({ access_token: d.access_token, refresh_token: d.refresh_token, expires_at: d.expires_at,
         athlete: d.athlete ? { id: d.athlete.id, firstname: d.athlete.firstname } : undefined });
     }

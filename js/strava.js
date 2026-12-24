@@ -15,7 +15,13 @@ async function post(ruta, cos) {
     method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(cos),
   });
   const d = await r.json().catch(() => ({}));
-  if (!r.ok) throw new Error('Strava: ' + (d.error || r.status));
+  if (!r.ok) {
+    const e = String(d.error || r.status);
+    if (e.includes('client_secret')) throw new Error('Strava: el Client Secret del Worker de Cloudflare no és correcte. Revisa la variable STRAVA_CLIENT_SECRET.');
+    if (e.includes('client_id')) throw new Error('Strava: el Client ID del Worker de Cloudflare no és correcte. Revisa la variable STRAVA_CLIENT_ID.');
+    if (e.includes('code')) throw new Error('Strava: el permís ha caducat. Torna a prémer «Connectar amb l\'Strava».');
+    throw new Error('Strava: ' + e + '. Revisa les variables del Worker i torna a connectar.');
+  }
   return d;
 }
 
