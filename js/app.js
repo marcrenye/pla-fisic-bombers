@@ -2,7 +2,7 @@ import { store } from './store.js';
 import { drive } from './drive.js';
 import { strava } from './strava.js';
 
-const VERSIO = '1.9';
+const VERSIO = '1.10';
 const $app = document.getElementById('app');
 let pla = null;
 let obert = null;            // sessió amb el panell «Canviar» obert (clau data|franja)
@@ -86,10 +86,10 @@ const EQUIV = {
     passos: ['400 m suaus', '8-10 × 50 m ràpids, 1′ de descans', '4-6 × 12-15 m d\'apnea (sempre acompanyat)', '200 m suaus'] },
   descans: { tipus: 'descans', dur: false, titol: 'Descans', detall: 'Sessió saltada', passos: [] },
   // Fins al 31 de desembre, a la piscina només crol
-  piscinaZ2Crol: { tipus: 'piscina', dur: false, titol: 'Crol Z2 + tècnica', detall: '1.600 m de crol · tocar paret',
-    passos: ['400 m suaus', '6 × 100 m de crol còmode tocant la paret', '4 × 50 m de crol de tècnica', '8 × 25 m de crol progressiu', '200 m suaus'] },
-  piscinaDuraCrol: { tipus: 'piscina', dur: true, titol: 'Crol ràpid', detall: '8 × 50 m de crol ràpids',
-    passos: ['400 m suaus', '8 × 50 m de crol ràpids, 1′ de descans', '4 × 100 m de crol suau', '200 m suaus'] },
+  piscinaZ2Crol: { tipus: 'piscina', dur: false, titol: 'Crol continu', detall: '1.500 m de crol seguits, a ritme còmode',
+    passos: ['1.500 m de crol continu a ritme còmode (Z2). Tocant la paret amb la mà, sense tombarella'] },
+  piscinaDuraCrol: { tipus: 'piscina', dur: false, titol: 'Crol continu', detall: '1.500 m de crol seguits, a ritme còmode',
+    passos: ['1.500 m de crol continu a ritme còmode (Z2). Tocant la paret amb la mà, sense tombarella'] },
 };
 const NOMES_CROL_FINS = '2026-12-31';
 

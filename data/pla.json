@@ -414,14 +414,10 @@
      "mati": {
       "tipus": "piscina",
       "dur": false,
-      "titol": "Crol Z2 + tècnica",
-      "detall": "1.600 m de crol · tocar paret",
+      "titol": "Crol continu",
+      "detall": "1.500 m de crol seguits, a ritme còmode",
       "passos": [
-       "Escalfament · 400 m suaus",
-       "6 × 100 m de crol còmode, 20″ de descans, tocant la paret amb la mà (sense tombarella)",
-       "4 × 50 m de crol de tècnica: braçada llarga i respiració cada 3",
-       "8 × 25 m de crol progressiu, 15″ de descans",
-       "Tornada a la calma · 200 m suaus"
+       "1.500 m de crol continu a ritme còmode (Z2). Tocant la paret amb la mà, sense tombarella"
       ],
       "test": false
      },
@@ -560,14 +556,10 @@
      "mati": {
       "tipus": "piscina",
       "dur": false,
-      "titol": "Crol Z2 + tècnica",
-      "detall": "1.600 m de crol · tocar paret",
+      "titol": "Crol continu",
+      "detall": "1.500 m de crol seguits, a ritme còmode",
       "passos": [
-       "Escalfament · 400 m suaus",
-       "6 × 100 m de crol còmode, 20″ de descans, tocant la paret amb la mà (sense tombarella)",
-       "4 × 50 m de crol de tècnica: braçada llarga i respiració cada 3",
-       "8 × 25 m de crol progressiu, 15″ de descans",
-       "Tornada a la calma · 200 m suaus"
+       "1.500 m de crol continu a ritme còmode (Z2). Tocant la paret amb la mà, sense tombarella"
       ],
       "test": false
      },
@@ -620,16 +612,13 @@
      "nom": "Dijous",
      "mati": {
       "tipus": "piscina",
-      "dur": true,
-      "titol": "Test 100 m crol",
-      "detall": "100 m sense impuls + 6 × 50 m ràpids",
+      "dur": false,
+      "titol": "Crol continu",
+      "detall": "1.500 m de crol seguits, a ritme còmode",
       "passos": [
-       "Escalfament · 400 m suaus",
-       "Test · 100 m de crol tocant la paret amb la mà, sense impuls. Apunta el temps",
-       "6 × 50 m ràpids, 1′ de descans",
-       "Tornada a la calma · 200 m suaus"
+       "1.500 m de crol continu a ritme còmode (Z2). Tocant la paret amb la mà, sense tombarella"
       ],
-      "test": true
+      "test": false
      },
      "tarda": {
       "tipus": "forca",
@@ -767,16 +756,17 @@
      "mati": {
       "tipus": "piscina",
       "dur": false,
-      "titol": "Z2 + tècnica",
+      "titol": "Test 100 m crol + Z2",
       "detall": "1.800 m · tocar paret, salvament, surar",
       "passos": [
        "Escalfament · 400 m suaus",
+       "Test · 100 m de crol tocant la paret amb la mà, sense impuls. Apunta el temps",
        "6 × 100 m crol còmode, 20″ de descans, tocant la paret amb la mà (sense tombarella)",
        "4 × 25 m de crol de salvament amb el cap fora",
        "4 × 30-45″ surant amb el cap i les mans fora (batedora)",
        "Tornada a la calma · 200 m suaus"
       ],
-      "test": false
+      "test": true
      },
      "tarda": {
       "tipus": "forca",

@@ -11,7 +11,8 @@ from pathlib import Path
 
 INICI = date(2026, 12, 21)        # dilluns de la setmana 1
 COMENCA = date(2026, 12, 24)      # primer dia amb sessions
-NOMES_CROL_FINS = date(2026, 12, 31)   # fins aquest dia, a la piscina només crol (sense apnea, salvament, surar ni remolc)
+NOMES_CROL_FINS = date(2026, 12, 31)
+TEST_CROL = date(2027, 1, 5)            # primer dia de piscina després del crol continu   # fins aquest dia, a la piscina només crol (sense apnea, salvament, surar ni remolc)
 PROVA = date(2027, 3, 20)         # data prevista de la prova física
 DIES = ["Dilluns", "Dimarts", "Dimecres", "Dijous", "Divendres", "Dissabte", "Diumenge"]
 
@@ -188,19 +189,9 @@ def setmana(s):
 
 
 def nomes_crol(s):
-    """Versió de la sessió de piscina amb només crol."""
-    if s["test"]:
-        return s   # el test de 100 m ja és només crol
-    if s["dur"]:
-        return sessio("piscina", True, "Crol ràpid", "8 × 50 m de crol ràpids",
-                      [ESC_PISCINA, "8 × 50 m de crol ràpids, 1′ de descans (objectiu: de 70″ a 60″)",
-                       "4 × 100 m de crol suau, 20″ de descans", CALMA_PISCINA])
-    return sessio("piscina", False, "Crol Z2 + tècnica", "1.600 m de crol · tocar paret",
-                  [ESC_PISCINA,
-                   "6 × 100 m de crol còmode, 20″ de descans, tocant la paret amb la mà (sense tombarella)",
-                   "4 × 50 m de crol de tècnica: braçada llarga i respiració cada 3",
-                   "8 × 25 m de crol progressiu, 15″ de descans",
-                   CALMA_PISCINA])
+    """Fins a NOMES_CROL_FINS: piscina = crol continu, sense sèries ni fases."""
+    return sessio("piscina", False, "Crol continu", "1.500 m de crol seguits, a ritme còmode",
+                  ["1.500 m de crol continu a ritme còmode (Z2). Tocant la paret amb la mà, sense tombarella"])
 
 
 def setmana_inici():
@@ -229,6 +220,9 @@ def main():
                 break
             if data <= NOMES_CROL_FINS and mati["tipus"] == "piscina":
                 mati = nomes_crol(mati)
+            elif data == TEST_CROL and mati["tipus"] == "piscina":   # el test de 100 m passa a la primera piscina de gener
+                mati = {**mati, "titol": "Test 100 m crol + Z2", "test": True,
+                        "passos": [mati["passos"][0], "Test · 100 m de crol tocant la paret amb la mà, sense impuls. Apunta el temps"] + mati["passos"][1:]}
             dies.append({"data": data.isoformat(), "nom": DIES[i], "mati": mati, "tarda": tarda,
                          "abans": data < COMENCA})
         setmanes.append({"num": num, "inici": dia.isoformat(), "fase": "Inici" if num == 1 else fase(c),
