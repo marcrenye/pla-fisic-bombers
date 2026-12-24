@@ -11,4 +11,4 @@ export const FITXER_DRIVE = 'pla-fisic-bombers-dades.json';
 
 // Strava: Client ID de l'app de l'Strava (públic) i adreça del Worker de Cloudflare que guarda el secret.
 export const STRAVA_CLIENT_ID = '312072';
-export const STRAVA_WORKER = '';
+export const STRAVA_WORKER = 'https://pla-fisic-strava.marc-xiri.workers.dev';

@@ -2,7 +2,7 @@ import { store } from './store.js';
 import { drive } from './drive.js';
 import { strava } from './strava.js';
 
-const VERSIO = '1.7';
+const VERSIO = '1.8';
 const $app = document.getElementById('app');
 let pla = null;
 let obert = null;            // sessió amb el panell «Canviar» obert (clau data|franja)
