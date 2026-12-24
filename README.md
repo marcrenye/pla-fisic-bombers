@@ -1,1 +1,35 @@
-# pla-fisic-bombers
+# Pla físic · Bombers 81/26
+
+Calendari d'entrenament per a la prova física de l'oposició de Bombers de la Generalitat (convocatòria 81/26).
+
+**Web:** https://marcrenye.github.io/pla-fisic-bombers/
+
+## Què fa
+
+- **Setmana:** el pla de 12 setmanes (del 28/12/2026 al 20/03/2027), amb el matí (cursa o piscina) i la tarda (força) de cada dia.
+  Cada sessió es pot **canviar** (fa sol → cursa, plou → piscina), **intercanviar** amb una altra de la setmana o saltar.
+  L'app avisa si queden dues sessions dures de cames en dies seguits.
+- **Sessió del dia:** els passos per marcar, el registre (durada, distància, FC mitjana, sensacions, notes) i la FC en repòs.
+- **Evolució:** ritme de les curses suaus, FC en repòs, tests dels 3 exercicis amb la nota del barem, marques i compliment per setmana.
+- **Dades:** sincronització amb Google Drive, còpia manual i, més endavant, Strava.
+
+## Estructura
+
+| Fitxer | Què hi ha |
+| --- | --- |
+| `index.html` | La pàgina |
+| `css/app.css` | Estils |
+| `js/app.js` | Vistes i lògica |
+| `js/store.js` | Dades de l'usuari (navegador) i fusió entre dispositius |
+| `js/drive.js` | Sincronització amb Google Drive |
+| `js/config.js` | Client de Google i nom del fitxer de Drive |
+| `data/pla.json` | El pla (generat) |
+| `tools/genera_pla.py` | Genera `data/pla.json`. Per canviar el pla, edita'l i executa `python3 tools/genera_pla.py` |
+
+En cada versió nova cal pujar el número `VERSIO` de `js/app.js` i els `?v=` d'`index.html`.
+
+## Dades
+
+Les dades es guarden al navegador i, si s'hi connecta, en un fitxer `pla-fisic-bombers-dades.json` del Google Drive de l'usuari
+(abast `drive.file`: l'app només veu aquest fitxer). Cada registre porta l'hora de l'última modificació i, en fusionar dispositius,
+guanya el més recent.

@@ -1,0 +1,2708 @@
+{
+ "versio": 1,
+ "prova": "2027-03-20",
+ "zones": {
+  "Z1": [
+   0,
+   120
+  ],
+  "Z2": [
+   121,
+   150
+  ],
+  "Z3": [
+   151,
+   165
+  ],
+  "Z4": [
+   166,
+   179
+  ],
+  "Z5": [
+   180,
+   999
+  ]
+ },
+ "barem": {
+  "ex1": [
+   [
+    10,
+    200
+   ],
+   [
+    9.5,
+    216
+   ],
+   [
+    9,
+    227
+   ],
+   [
+    8.5,
+    233
+   ],
+   [
+    8,
+    239
+   ],
+   [
+    7.5,
+    245
+   ],
+   [
+    7,
+    251
+   ],
+   [
+    6.5,
+    257
+   ],
+   [
+    6,
+    263
+   ],
+   [
+    5.5,
+    269
+   ],
+   [
+    5,
+    275
+   ],
+   [
+    4.5,
+    281
+   ],
+   [
+    4,
+    287
+   ],
+   [
+    3.5,
+    293
+   ],
+   [
+    3,
+    299
+   ],
+   [
+    2.5,
+    305
+   ],
+   [
+    2,
+    311
+   ],
+   [
+    1.5,
+    317
+   ],
+   [
+    1,
+    323
+   ],
+   [
+    0.5,
+    329
+   ]
+  ],
+  "ex2": [
+   [
+    10,
+    86
+   ],
+   [
+    9.5,
+    102
+   ],
+   [
+    9,
+    113
+   ],
+   [
+    8.5,
+    119
+   ],
+   [
+    8,
+    125
+   ],
+   [
+    7.5,
+    131
+   ],
+   [
+    7,
+    137
+   ],
+   [
+    6.5,
+    143
+   ],
+   [
+    6,
+    149
+   ],
+   [
+    5.5,
+    155
+   ],
+   [
+    5,
+    161
+   ],
+   [
+    4.5,
+    167
+   ],
+   [
+    4,
+    173
+   ],
+   [
+    3.5,
+    179
+   ],
+   [
+    3,
+    185
+   ],
+   [
+    2.5,
+    191
+   ],
+   [
+    2,
+    197
+   ],
+   [
+    1.5,
+    203
+   ],
+   [
+    1,
+    209
+   ],
+   [
+    0.5,
+    215
+   ]
+  ],
+  "ex3": [
+   [
+    10,
+    128
+   ],
+   [
+    9.5,
+    144
+   ],
+   [
+    9,
+    155
+   ],
+   [
+    8.5,
+    161
+   ],
+   [
+    8,
+    167
+   ],
+   [
+    7.5,
+    173
+   ],
+   [
+    7,
+    179
+   ],
+   [
+    6.5,
+    185
+   ],
+   [
+    6,
+    191
+   ],
+   [
+    5.5,
+    197
+   ],
+   [
+    5,
+    203
+   ],
+   [
+    4.5,
+    209
+   ],
+   [
+    4,
+    215
+   ],
+   [
+    3.5,
+    221
+   ],
+   [
+    3,
+    227
+   ],
+   [
+    2.5,
+    233
+   ],
+   [
+    2,
+    239
+   ],
+   [
+    1.5,
+    245
+   ],
+   [
+    1,
+    251
+   ],
+   [
+    0.5,
+    257
+   ]
+  ]
+ },
+ "historic": [
+  [
+   "2026-10-30",
+   469
+  ],
+  [
+   "2026-11-02",
+   476
+  ],
+  [
+   "2026-11-04",
+   472
+  ],
+  [
+   "2026-11-06",
+   452
+  ],
+  [
+   "2026-11-09",
+   436
+  ],
+  [
+   "2026-11-11",
+   429
+  ],
+  [
+   "2026-11-16",
+   406
+  ],
+  [
+   "2026-11-20",
+   389
+  ],
+  [
+   "2026-11-23",
+   381
+  ],
+  [
+   "2026-11-27",
+   375
+  ],
+  [
+   "2026-12-02",
+   424
+  ],
+  [
+   "2026-12-12",
+   427
+  ],
+  [
+   "2026-12-14",
+   428
+  ],
+  [
+   "2026-12-16",
+   410
+  ],
+  [
+   "2026-12-21",
+   399
+  ],
+  [
+   "2026-12-23",
+   359
+  ]
+ ],
+ "setmanes": [
+  {
+   "num": 1,
+   "inici": "2026-12-28",
+   "fase": "Base i tècnica",
+   "descarrega": false,
+   "dies": [
+    {
+     "data": "2026-12-28",
+     "nom": "Dilluns",
+     "mati": {
+      "tipus": "cursa",
+      "dur": true,
+      "titol": "VO2 llarg",
+      "detall": "5 × 3′ a 170-180 ppm, rec. 2-3′ de trot",
+      "passos": [
+       "Escalfament · 15′: trot suau en Z1 i 4 acceleracions de 15″",
+       "Part principal · 5 × 3′ a 170-180 ppm (Z4 alta-Z5), 2-3′ de trot entre sèries",
+       "Tornada a la calma · 10′ suau i estiraments"
+      ],
+      "test": false
+     },
+     "tarda": {
+      "tipus": "forca",
+      "dur": true,
+      "titol": "Força A · Calaix i cames",
+      "detall": "3-4 × 8-10",
+      "passos": [
+       "Pujades al calaix amb armilla i 2 manuelles (de 2 × 10 a 2 × 12 kg) · 4 × 10 per cama",
+       "Esquat búlgar amb manuelles · 3-4 × 8-10",
+       "Pes mort romanès amb manuelles · 3-4 × 8-10",
+       "Passeig del granger amb 2 manuelles pesades · 4 × 40 m",
+       "Planxa · 3 × 45″"
+      ],
+      "test": false
+     }
+    },
+    {
+     "data": "2026-12-29",
+     "nom": "Dimarts",
+     "mati": {
+      "tipus": "piscina",
+      "dur": false,
+      "titol": "Z2 + tècnica",
+      "detall": "1.800 m · tocar paret, salvament, surar",
+      "passos": [
+       "Escalfament · 400 m suaus",
+       "6 × 100 m crol còmode, 20″ de descans, tocant la paret amb la mà (sense tombarella)",
+       "4 × 25 m de crol de salvament amb el cap fora",
+       "4 × 30-45″ surant amb el cap i les mans fora (batedora)",
+       "Tornada a la calma · 200 m suaus"
+      ],
+      "test": false
+     },
+     "tarda": {
+      "tipus": "forca",
+      "dur": false,
+      "titol": "Força B · Braços",
+      "detall": "3-4 × 8-10",
+      "passos": [
+       "Dominades · 4 sèries de 2 menys del màxim (o negatives de 5″)",
+       "Jaló al pit a la politja · 3-4 × 8-10",
+       "Rem amb manuella · 3-4 × 8-10 per braç",
+       "Press banca amb manuelles o fons · 3-4 × 8-10",
+       "Rotació externa d'espatlla a la politja · 2 × 15"
+      ],
+      "test": false
+     }
+    },
+    {
+     "data": "2026-12-30",
+     "nom": "Dimecres",
+     "mati": {
+      "tipus": "cursa",
+      "dur": false,
+      "titol": "Z2 50-60′",
+      "detall": "130-145 ppm, mai per sobre de 150",
+      "passos": [
+       "Escalfament · 10′ en Z1 i mobilitat",
+       "Part principal · 50-60′ a 130-145 ppm",
+       "Tornada a la calma · 5′ caminant"
+      ],
+      "test": false
+     },
+     "tarda": {
+      "tipus": "mobilitat",
+      "dur": false,
+      "titol": "Mobilitat i core",
+      "detall": "20′",
+      "passos": [
+       "Mobilitat de malucs, turmells i espatlles · 10′",
+       "Core: planxa frontal i lateral, bird-dog · 10′"
+      ],
+      "test": false
+     }
+    },
+    {
+     "data": "2026-12-31",
+     "nom": "Dijous",
+     "mati": {
+      "tipus": "piscina",
+      "dur": true,
+      "titol": "Test 100 m crol",
+      "detall": "100 m sense impuls + 6 × 50 m ràpids",
+      "passos": [
+       "Escalfament · 400 m suaus",
+       "Test · 100 m de crol tocant la paret amb la mà, sense impuls. Apunta el temps",
+       "6 × 50 m ràpids, 1′ de descans",
+       "Tornada a la calma · 200 m suaus"
+      ],
+      "test": true
+     },
+     "tarda": {
+      "tipus": "forca",
+      "dur": false,
+      "titol": "Força B2 · Braços (resistència)",
+      "detall": "Circuit, 3 voltes",
+      "passos": [
+       "Circuit 3 voltes, 2′ entre voltes:",
+       "12 jalons amb braços estirats a la politja (gest de la braçada)",
+       "15 extensions de tríceps a la politja",
+       "12 rems amb manuella · 10 flexions · 30″ de planxa lateral per costat"
+      ],
+      "test": false
+     }
+    },
+    {
+     "data": "2027-01-01",
+     "nom": "Divendres",
+     "mati": {
+      "tipus": "cursa",
+      "dur": true,
+      "titol": "Test exercici 1",
+      "detall": "Exercici 1 sencer, descansat i cronometrat",
+      "passos": [
+       "Escalfament · 15′ i 3 rectes de 20 m amb gir",
+       "Test · 8 rectes + 16 llançaments, 10 + 20, 12 + 24, sense parar. Apunta el temps",
+       "Tornada a la calma · 10′ suau"
+      ],
+      "test": true
+     },
+     "tarda": {
+      "tipus": "forca",
+      "dur": true,
+      "titol": "Força C · Circuit calaix",
+      "detall": "Exercici 2 sense trineu, 4 voltes",
+      "passos": [
+       "Amb l'armilla de 10 kg, 4 voltes amb 3′ de descans:",
+       "40 m amb 2 discos de 10 kg sota les aixelles · 10 pujades al calaix",
+       "40 m amb 2 manuelles a la mà · 10 pujades al calaix",
+       "10 m de gateig · esprint de 9 m. Cronometra cada volta"
+      ],
+      "test": false
+     }
+    },
+    {
+     "data": "2027-01-02",
+     "nom": "Dissabte",
+     "mati": {
+      "tipus": "cursa",
+      "dur": false,
+      "titol": "Z2 llarg",
+      "detall": "70-80′ de cursa o 90′ de bici, 130-145 ppm",
+      "passos": [
+       "Escalfament · 10′ en Z1",
+       "Part principal · 70-80′ a 130-145 ppm, mai per sobre de 150",
+       "Tornada a la calma · 5′ caminant"
+      ],
+      "test": false
+     },
+     "tarda": {
+      "tipus": "descans",
+      "dur": false,
+      "titol": "Descans",
+      "detall": "",
+      "passos": [],
+      "test": false
+     }
+    },
+    {
+     "data": "2027-01-03",
+     "nom": "Diumenge",
+     "mati": {
+      "tipus": "descans",
+      "dur": false,
+      "titol": "Descans",
+      "detall": "",
+      "passos": [],
+      "test": false
+     },
+     "tarda": {
+      "tipus": "descans",
+      "dur": false,
+      "titol": "Descans",
+      "detall": "",
+      "passos": [],
+      "test": false
+     }
+    }
+   ]
+  },
+  {
+   "num": 2,
+   "inici": "2027-01-04",
+   "fase": "Base i tècnica",
+   "descarrega": false,
+   "dies": [
+    {
+     "data": "2027-01-04",
+     "nom": "Dilluns",
+     "mati": {
+      "tipus": "cursa",
+      "dur": true,
+      "titol": "VO2 llarg",
+      "detall": "5 × 3′ a 170-180 ppm, rec. 2-3′ de trot",
+      "passos": [
+       "Escalfament · 15′: trot suau en Z1 i 4 acceleracions de 15″",
+       "Part principal · 5 × 3′ a 170-180 ppm (Z4 alta-Z5), 2-3′ de trot entre sèries",
+       "Tornada a la calma · 10′ suau i estiraments"
+      ],
+      "test": false
+     },
+     "tarda": {
+      "tipus": "forca",
+      "dur": true,
+      "titol": "Força A · Calaix i cames",
+      "detall": "3-4 × 8-10",
+      "passos": [
+       "Pujades al calaix amb armilla i 2 manuelles (de 2 × 10 a 2 × 12 kg) · 4 × 10 per cama",
+       "Esquat búlgar amb manuelles · 3-4 × 8-10",
+       "Pes mort romanès amb manuelles · 3-4 × 8-10",
+       "Passeig del granger amb 2 manuelles pesades · 4 × 40 m",
+       "Planxa · 3 × 45″"
+      ],
+      "test": false
+     }
+    },
+    {
+     "data": "2027-01-05",
+     "nom": "Dimarts",
+     "mati": {
+      "tipus": "piscina",
+      "dur": false,
+      "titol": "Z2 + tècnica",
+      "detall": "1.800 m · tocar paret, salvament, surar",
+      "passos": [
+       "Escalfament · 400 m suaus",
+       "6 × 100 m crol còmode, 20″ de descans, tocant la paret amb la mà (sense tombarella)",
+       "4 × 25 m de crol de salvament amb el cap fora",
+       "4 × 30-45″ surant amb el cap i les mans fora (batedora)",
+       "Tornada a la calma · 200 m suaus"
+      ],
+      "test": false
+     },
+     "tarda": {
+      "tipus": "forca",
+      "dur": false,
+      "titol": "Força B · Braços",
+      "detall": "3-4 × 8-10",
+      "passos": [
+       "Dominades · 4 sèries de 2 menys del màxim (o negatives de 5″)",
+       "Jaló al pit a la politja · 3-4 × 8-10",
+       "Rem amb manuella · 3-4 × 8-10 per braç",
+       "Press banca amb manuelles o fons · 3-4 × 8-10",
+       "Rotació externa d'espatlla a la politja · 2 × 15"
+      ],
+      "test": false
+     }
+    },
+    {
+     "data": "2027-01-06",
+     "nom": "Dimecres",
+     "mati": {
+      "tipus": "cursa",
+      "dur": false,
+      "titol": "Z2 50-60′",
+      "detall": "130-145 ppm, mai per sobre de 150",
+      "passos": [
+       "Escalfament · 10′ en Z1 i mobilitat",
+       "Part principal · 50-60′ a 130-145 ppm",
+       "Tornada a la calma · 5′ caminant"
+      ],
+      "test": false
+     },
+     "tarda": {
+      "tipus": "mobilitat",
+      "dur": false,
+      "titol": "Mobilitat i core",
+      "detall": "20′",
+      "passos": [
+       "Mobilitat de malucs, turmells i espatlles · 10′",
+       "Core: planxa frontal i lateral, bird-dog · 10′"
+      ],
+      "test": false
+     }
+    },
+    {
+     "data": "2027-01-07",
+     "nom": "Dijous",
+     "mati": {
+      "tipus": "piscina",
+      "dur": true,
+      "titol": "Intensitat",
+      "detall": "8 × 50 m ràpids + apnea + remolc",
+      "passos": [
+       "Escalfament · 400 m suaus",
+       "8 × 50 m ràpids, 1′ de descans (objectiu: de 70″ a 60″)",
+       "4-6 × 12-15 m d'apnea, 1′ de descans. Sempre amb algú vigilant i sense hiperventilar",
+       "4 × 25 m de remolc amb una ampolla plena o un pes petit",
+       "Tornada a la calma · 200 m suaus"
+      ],
+      "test": false
+     },
+     "tarda": {
+      "tipus": "forca",
+      "dur": false,
+      "titol": "Força B2 · Braços (resistència)",
+      "detall": "Circuit, 3 voltes",
+      "passos": [
+       "Circuit 3 voltes, 2′ entre voltes:",
+       "12 jalons amb braços estirats a la politja (gest de la braçada)",
+       "15 extensions de tríceps a la politja",
+       "12 rems amb manuella · 10 flexions · 30″ de planxa lateral per costat"
+      ],
+      "test": false
+     }
+    },
+    {
+     "data": "2027-01-08",
+     "nom": "Divendres",
+     "mati": {
+      "tipus": "cursa",
+      "dur": true,
+      "titol": "VO2 curt",
+      "detall": "2 × 10 × 30″ fort / 30″ suau en rectes de 20 m",
+      "passos": [
+       "Escalfament · 15′: trot suau en Z1 i 4 acceleracions de 15″",
+       "Part principal · 2 × 10 × (30″ fort + 30″ suau), en rectes de 20 m girant al con. 3′ entre sèries",
+       "Tornada a la calma · 10′ suau i estiraments"
+      ],
+      "test": false
+     },
+     "tarda": {
+      "tipus": "forca",
+      "dur": true,
+      "titol": "Força C · Circuit calaix",
+      "detall": "Exercici 2 sense trineu, 4 voltes",
+      "passos": [
+       "Amb l'armilla de 10 kg, 4 voltes amb 3′ de descans:",
+       "40 m amb 2 discos de 10 kg sota les aixelles · 10 pujades al calaix",
+       "40 m amb 2 manuelles a la mà · 10 pujades al calaix",
+       "10 m de gateig · esprint de 9 m. Cronometra cada volta"
+      ],
+      "test": false
+     }
+    },
+    {
+     "data": "2027-01-09",
+     "nom": "Dissabte",
+     "mati": {
+      "tipus": "cursa",
+      "dur": false,
+      "titol": "Z2 llarg",
+      "detall": "70-80′ de cursa o 90′ de bici, 130-145 ppm",
+      "passos": [
+       "Escalfament · 10′ en Z1",
+       "Part principal · 70-80′ a 130-145 ppm, mai per sobre de 150",
+       "Tornada a la calma · 5′ caminant"
+      ],
+      "test": false
+     },
+     "tarda": {
+      "tipus": "descans",
+      "dur": false,
+      "titol": "Descans",
+      "detall": "",
+      "passos": [],
+      "test": false
+     }
+    },
+    {
+     "data": "2027-01-10",
+     "nom": "Diumenge",
+     "mati": {
+      "tipus": "descans",
+      "dur": false,
+      "titol": "Descans",
+      "detall": "",
+      "passos": [],
+      "test": false
+     },
+     "tarda": {
+      "tipus": "descans",
+      "dur": false,
+      "titol": "Descans",
+      "detall": "",
+      "passos": [],
+      "test": false
+     }
+    }
+   ]
+  },
+  {
+   "num": 3,
+   "inici": "2027-01-11",
+   "fase": "Base i tècnica",
+   "descarrega": false,
+   "dies": [
+    {
+     "data": "2027-01-11",
+     "nom": "Dilluns",
+     "mati": {
+      "tipus": "cursa",
+      "dur": true,
+      "titol": "VO2 llarg",
+      "detall": "6 × 3′ a 170-180 ppm, rec. 2-3′ de trot",
+      "passos": [
+       "Escalfament · 15′: trot suau en Z1 i 4 acceleracions de 15″",
+       "Part principal · 6 × 3′ a 170-180 ppm (Z4 alta-Z5), 2-3′ de trot entre sèries",
+       "Tornada a la calma · 10′ suau i estiraments"
+      ],
+      "test": false
+     },
+     "tarda": {
+      "tipus": "forca",
+      "dur": true,
+      "titol": "Força A · Calaix i cames",
+      "detall": "3-4 × 8-10",
+      "passos": [
+       "Pujades al calaix amb armilla i 2 manuelles (de 2 × 10 a 2 × 12 kg) · 4 × 10 per cama",
+       "Esquat búlgar amb manuelles · 3-4 × 8-10",
+       "Pes mort romanès amb manuelles · 3-4 × 8-10",
+       "Passeig del granger amb 2 manuelles pesades · 4 × 40 m",
+       "Planxa · 3 × 45″"
+      ],
+      "test": false
+     }
+    },
+    {
+     "data": "2027-01-12",
+     "nom": "Dimarts",
+     "mati": {
+      "tipus": "piscina",
+      "dur": false,
+      "titol": "Z2 + tècnica",
+      "detall": "1.800 m · tocar paret, salvament, surar",
+      "passos": [
+       "Escalfament · 400 m suaus",
+       "6 × 100 m crol còmode, 20″ de descans, tocant la paret amb la mà (sense tombarella)",
+       "4 × 25 m de crol de salvament amb el cap fora",
+       "4 × 30-45″ surant amb el cap i les mans fora (batedora)",
+       "Tornada a la calma · 200 m suaus"
+      ],
+      "test": false
+     },
+     "tarda": {
+      "tipus": "forca",
+      "dur": false,
+      "titol": "Força B · Braços",
+      "detall": "3-4 × 8-10",
+      "passos": [
+       "Dominades · 4 sèries de 2 menys del màxim (o negatives de 5″)",
+       "Jaló al pit a la politja · 3-4 × 8-10",
+       "Rem amb manuella · 3-4 × 8-10 per braç",
+       "Press banca amb manuelles o fons · 3-4 × 8-10",
+       "Rotació externa d'espatlla a la politja · 2 × 15"
+      ],
+      "test": false
+     }
+    },
+    {
+     "data": "2027-01-13",
+     "nom": "Dimecres",
+     "mati": {
+      "tipus": "cursa",
+      "dur": false,
+      "titol": "Z2 50-60′",
+      "detall": "130-145 ppm, mai per sobre de 150",
+      "passos": [
+       "Escalfament · 10′ en Z1 i mobilitat",
+       "Part principal · 50-60′ a 130-145 ppm",
+       "Tornada a la calma · 5′ caminant"
+      ],
+      "test": false
+     },
+     "tarda": {
+      "tipus": "mobilitat",
+      "dur": false,
+      "titol": "Mobilitat i core",
+      "detall": "20′",
+      "passos": [
+       "Mobilitat de malucs, turmells i espatlles · 10′",
+       "Core: planxa frontal i lateral, bird-dog · 10′"
+      ],
+      "test": false
+     }
+    },
+    {
+     "data": "2027-01-14",
+     "nom": "Dijous",
+     "mati": {
+      "tipus": "piscina",
+      "dur": true,
+      "titol": "Intensitat",
+      "detall": "8 × 50 m ràpids + apnea + remolc",
+      "passos": [
+       "Escalfament · 400 m suaus",
+       "8 × 50 m ràpids, 1′ de descans (objectiu: de 70″ a 60″)",
+       "4-6 × 12-15 m d'apnea, 1′ de descans. Sempre amb algú vigilant i sense hiperventilar",
+       "4 × 25 m de remolc amb una ampolla plena o un pes petit",
+       "Tornada a la calma · 200 m suaus"
+      ],
+      "test": false
+     },
+     "tarda": {
+      "tipus": "forca",
+      "dur": false,
+      "titol": "Força B2 · Braços (resistència)",
+      "detall": "Circuit, 3 voltes",
+      "passos": [
+       "Circuit 3 voltes, 2′ entre voltes:",
+       "12 jalons amb braços estirats a la politja (gest de la braçada)",
+       "15 extensions de tríceps a la politja",
+       "12 rems amb manuella · 10 flexions · 30″ de planxa lateral per costat"
+      ],
+      "test": false
+     }
+    },
+    {
+     "data": "2027-01-15",
+     "nom": "Divendres",
+     "mati": {
+      "tipus": "cursa",
+      "dur": true,
+      "titol": "VO2 curt",
+      "detall": "2 × 10 × 30″ fort / 30″ suau en rectes de 20 m",
+      "passos": [
+       "Escalfament · 15′: trot suau en Z1 i 4 acceleracions de 15″",
+       "Part principal · 2 × 10 × (30″ fort + 30″ suau), en rectes de 20 m girant al con. 3′ entre sèries",
+       "Tornada a la calma · 10′ suau i estiraments"
+      ],
+      "test": false
+     },
+     "tarda": {
+      "tipus": "forca",
+      "dur": true,
+      "titol": "Força C · Circuit calaix",
+      "detall": "Exercici 2 sense trineu, 4 voltes",
+      "passos": [
+       "Amb l'armilla de 10 kg, 4 voltes amb 3′ de descans:",
+       "40 m amb 2 discos de 10 kg sota les aixelles · 10 pujades al calaix",
+       "40 m amb 2 manuelles a la mà · 10 pujades al calaix",
+       "10 m de gateig · esprint de 9 m. Cronometra cada volta"
+      ],
+      "test": false
+     }
+    },
+    {
+     "data": "2027-01-16",
+     "nom": "Dissabte",
+     "mati": {
+      "tipus": "cursa",
+      "dur": false,
+      "titol": "Z2 llarg",
+      "detall": "70-80′ de cursa o 90′ de bici, 130-145 ppm",
+      "passos": [
+       "Escalfament · 10′ en Z1",
+       "Part principal · 70-80′ a 130-145 ppm, mai per sobre de 150",
+       "Tornada a la calma · 5′ caminant"
+      ],
+      "test": false
+     },
+     "tarda": {
+      "tipus": "descans",
+      "dur": false,
+      "titol": "Descans",
+      "detall": "",
+      "passos": [],
+      "test": false
+     }
+    },
+    {
+     "data": "2027-01-17",
+     "nom": "Diumenge",
+     "mati": {
+      "tipus": "descans",
+      "dur": false,
+      "titol": "Descans",
+      "detall": "",
+      "passos": [],
+      "test": false
+     },
+     "tarda": {
+      "tipus": "descans",
+      "dur": false,
+      "titol": "Descans",
+      "detall": "",
+      "passos": [],
+      "test": false
+     }
+    }
+   ]
+  },
+  {
+   "num": 4,
+   "inici": "2027-01-18",
+   "fase": "Base i tècnica",
+   "descarrega": true,
+   "dies": [
+    {
+     "data": "2027-01-18",
+     "nom": "Dilluns",
+     "mati": {
+      "tipus": "cursa",
+      "dur": true,
+      "titol": "VO2 llarg",
+      "detall": "4 × 3′ a 170-180 ppm, rec. 2-3′ de trot",
+      "passos": [
+       "Escalfament · 15′: trot suau en Z1 i 4 acceleracions de 15″",
+       "Part principal · 4 × 3′ a 170-180 ppm (Z4 alta-Z5), 2-3′ de trot entre sèries",
+       "Tornada a la calma · 10′ suau i estiraments"
+      ],
+      "test": false
+     },
+     "tarda": {
+      "tipus": "forca",
+      "dur": true,
+      "titol": "Força A · Calaix i cames",
+      "detall": "2 × 8, pes moderat",
+      "passos": [
+       "Pujades al calaix amb armilla i 2 manuelles (de 2 × 10 a 2 × 12 kg) · 4 × 10 per cama",
+       "Esquat búlgar amb manuelles · 2 × 8, pes moderat",
+       "Pes mort romanès amb manuelles · 2 × 8, pes moderat",
+       "Passeig del granger amb 2 manuelles pesades · 4 × 40 m",
+       "Planxa · 3 × 45″"
+      ],
+      "test": false
+     }
+    },
+    {
+     "data": "2027-01-19",
+     "nom": "Dimarts",
+     "mati": {
+      "tipus": "piscina",
+      "dur": false,
+      "titol": "Z2 + tècnica",
+      "detall": "1.200 m · tocar paret, salvament, surar",
+      "passos": [
+       "Escalfament · 400 m suaus",
+       "6 × 100 m crol còmode, 20″ de descans, tocant la paret amb la mà (sense tombarella)",
+       "4 × 25 m de crol de salvament amb el cap fora",
+       "4 × 30-45″ surant amb el cap i les mans fora (batedora)",
+       "Tornada a la calma · 200 m suaus"
+      ],
+      "test": false
+     },
+     "tarda": {
+      "tipus": "forca",
+      "dur": false,
+      "titol": "Força B · Braços",
+      "detall": "2 × 8, pes moderat",
+      "passos": [
+       "Dominades · 4 sèries de 2 menys del màxim (o negatives de 5″)",
+       "Jaló al pit a la politja · 2 × 8, pes moderat",
+       "Rem amb manuella · 2 × 8, pes moderat per braç",
+       "Press banca amb manuelles o fons · 2 × 8, pes moderat",
+       "Rotació externa d'espatlla a la politja · 2 × 15"
+      ],
+      "test": false
+     }
+    },
+    {
+     "data": "2027-01-20",
+     "nom": "Dimecres",
+     "mati": {
+      "tipus": "cursa",
+      "dur": false,
+      "titol": "Z2 40′",
+      "detall": "130-145 ppm, mai per sobre de 150",
+      "passos": [
+       "Escalfament · 10′ en Z1 i mobilitat",
+       "Part principal · 40′ a 130-145 ppm",
+       "Tornada a la calma · 5′ caminant"
+      ],
+      "test": false
+     },
+     "tarda": {
+      "tipus": "mobilitat",
+      "dur": false,
+      "titol": "Mobilitat i core",
+      "detall": "20′",
+      "passos": [
+       "Mobilitat de malucs, turmells i espatlles · 10′",
+       "Core: planxa frontal i lateral, bird-dog · 10′"
+      ],
+      "test": false
+     }
+    },
+    {
+     "data": "2027-01-21",
+     "nom": "Dijous",
+     "mati": {
+      "tipus": "piscina",
+      "dur": true,
+      "titol": "Intensitat",
+      "detall": "6 × 50 m ràpids + apnea + remolc",
+      "passos": [
+       "Escalfament · 400 m suaus",
+       "6 × 50 m ràpids, 1′ de descans (objectiu: de 70″ a 60″)",
+       "4-6 × 12-15 m d'apnea, 1′ de descans. Sempre amb algú vigilant i sense hiperventilar",
+       "4 × 25 m de remolc amb una ampolla plena o un pes petit",
+       "Tornada a la calma · 200 m suaus"
+      ],
+      "test": false
+     },
+     "tarda": {
+      "tipus": "forca",
+      "dur": false,
+      "titol": "Força B2 · Braços (resistència)",
+      "detall": "Circuit, 2 voltes",
+      "passos": [
+       "Circuit 2 voltes, 2′ entre voltes:",
+       "12 jalons amb braços estirats a la politja (gest de la braçada)",
+       "15 extensions de tríceps a la politja",
+       "12 rems amb manuella · 10 flexions · 30″ de planxa lateral per costat"
+      ],
+      "test": false
+     }
+    },
+    {
+     "data": "2027-01-22",
+     "nom": "Divendres",
+     "mati": {
+      "tipus": "cursa",
+      "dur": true,
+      "titol": "VO2 curt",
+      "detall": "1 × 10 × 30″ fort / 30″ suau en rectes de 20 m",
+      "passos": [
+       "Escalfament · 15′: trot suau en Z1 i 4 acceleracions de 15″",
+       "Part principal · 1 × 10 × (30″ fort + 30″ suau), en rectes de 20 m girant al con. 3′ entre sèries",
+       "Tornada a la calma · 10′ suau i estiraments"
+      ],
+      "test": false
+     },
+     "tarda": {
+      "tipus": "forca",
+      "dur": true,
+      "titol": "Força C · Circuit calaix",
+      "detall": "Exercici 2 sense trineu, 3 voltes",
+      "passos": [
+       "Amb l'armilla de 10 kg, 3 voltes amb 3′ de descans:",
+       "40 m amb 2 discos de 10 kg sota les aixelles · 10 pujades al calaix",
+       "40 m amb 2 manuelles a la mà · 10 pujades al calaix",
+       "10 m de gateig · esprint de 9 m. Cronometra cada volta"
+      ],
+      "test": false
+     }
+    },
+    {
+     "data": "2027-01-23",
+     "nom": "Dissabte",
+     "mati": {
+      "tipus": "cursa",
+      "dur": false,
+      "titol": "Z2 llarg",
+      "detall": "50′ de cursa o 90′ de bici, 130-145 ppm",
+      "passos": [
+       "Escalfament · 10′ en Z1",
+       "Part principal · 50′ a 130-145 ppm, mai per sobre de 150",
+       "Tornada a la calma · 5′ caminant"
+      ],
+      "test": false
+     },
+     "tarda": {
+      "tipus": "descans",
+      "dur": false,
+      "titol": "Descans",
+      "detall": "",
+      "passos": [],
+      "test": false
+     }
+    },
+    {
+     "data": "2027-01-24",
+     "nom": "Diumenge",
+     "mati": {
+      "tipus": "descans",
+      "dur": false,
+      "titol": "Descans",
+      "detall": "",
+      "passos": [],
+      "test": false
+     },
+     "tarda": {
+      "tipus": "descans",
+      "dur": false,
+      "titol": "Descans",
+      "detall": "",
+      "passos": [],
+      "test": false
+     }
+    }
+   ]
+  },
+  {
+   "num": 5,
+   "inici": "2027-01-25",
+   "fase": "Força",
+   "descarrega": false,
+   "dies": [
+    {
+     "data": "2027-01-25",
+     "nom": "Dilluns",
+     "mati": {
+      "tipus": "cursa",
+      "dur": true,
+      "titol": "VO2 llarg",
+      "detall": "5 × 4′ a 170-180 ppm, rec. 2-3′ de trot",
+      "passos": [
+       "Escalfament · 15′: trot suau en Z1 i 4 acceleracions de 15″",
+       "Part principal · 5 × 4′ a 170-180 ppm (Z4 alta-Z5), 2-3′ de trot entre sèries",
+       "Tornada a la calma · 10′ suau i estiraments"
+      ],
+      "test": false
+     },
+     "tarda": {
+      "tipus": "forca",
+      "dur": true,
+      "titol": "Força A · Calaix i cames",
+      "detall": "4 × 5-6, més pes",
+      "passos": [
+       "Pujades al calaix amb armilla i 2 manuelles (de 2 × 10 a 2 × 12 kg) · 4 × 10 per cama",
+       "Esquat búlgar amb manuelles · 4 × 5-6, més pes",
+       "Pes mort romanès amb manuelles · 4 × 5-6, més pes",
+       "Passeig del granger amb 2 manuelles pesades · 4 × 40 m",
+       "Planxa · 3 × 45″"
+      ],
+      "test": false
+     }
+    },
+    {
+     "data": "2027-01-26",
+     "nom": "Dimarts",
+     "mati": {
+      "tipus": "piscina",
+      "dur": false,
+      "titol": "Z2 + tècnica",
+      "detall": "2.000 m · tocar paret, salvament, surar",
+      "passos": [
+       "Escalfament · 400 m suaus",
+       "6 × 100 m crol còmode, 20″ de descans, tocant la paret amb la mà (sense tombarella)",
+       "4 × 25 m de crol de salvament amb el cap fora",
+       "4 × 30-45″ surant amb el cap i les mans fora (batedora) · + 4 × 25 m de remolc",
+       "Tornada a la calma · 200 m suaus"
+      ],
+      "test": false
+     },
+     "tarda": {
+      "tipus": "forca",
+      "dur": false,
+      "titol": "Força B · Braços",
+      "detall": "4 × 5-6, més pes",
+      "passos": [
+       "Dominades · 4 sèries de 2 menys del màxim (o negatives de 5″)",
+       "Jaló al pit a la politja · 4 × 5-6, més pes",
+       "Rem amb manuella · 4 × 5-6, més pes per braç",
+       "Press banca amb manuelles o fons · 4 × 5-6, més pes",
+       "Rotació externa d'espatlla a la politja · 2 × 15"
+      ],
+      "test": false
+     }
+    },
+    {
+     "data": "2027-01-27",
+     "nom": "Dimecres",
+     "mati": {
+      "tipus": "cursa",
+      "dur": false,
+      "titol": "Z2 50-60′",
+      "detall": "130-145 ppm, mai per sobre de 150",
+      "passos": [
+       "Escalfament · 10′ en Z1 i mobilitat",
+       "Part principal · 50-60′ a 130-145 ppm",
+       "Tornada a la calma · 5′ caminant"
+      ],
+      "test": false
+     },
+     "tarda": {
+      "tipus": "mobilitat",
+      "dur": false,
+      "titol": "Mobilitat i core",
+      "detall": "20′",
+      "passos": [
+       "Mobilitat de malucs, turmells i espatlles · 10′",
+       "Core: planxa frontal i lateral, bird-dog · 10′"
+      ],
+      "test": false
+     }
+    },
+    {
+     "data": "2027-01-28",
+     "nom": "Dijous",
+     "mati": {
+      "tipus": "piscina",
+      "dur": true,
+      "titol": "Intensitat",
+      "detall": "10 × 50 m ràpids + apnea + remolc",
+      "passos": [
+       "Escalfament · 400 m suaus",
+       "10 × 50 m ràpids, 1′ de descans (objectiu: de 70″ a 60″)",
+       "4-6 × 12-15 m d'apnea, 1′ de descans. Sempre amb algú vigilant i sense hiperventilar",
+       "4 × 25 m de remolc amb una ampolla plena o un pes petit",
+       "Tornada a la calma · 200 m suaus"
+      ],
+      "test": false
+     },
+     "tarda": {
+      "tipus": "forca",
+      "dur": false,
+      "titol": "Força B2 · Braços (resistència)",
+      "detall": "Circuit, 3 voltes",
+      "passos": [
+       "Circuit 3 voltes, 2′ entre voltes:",
+       "12 jalons amb braços estirats a la politja (gest de la braçada)",
+       "15 extensions de tríceps a la politja",
+       "12 rems amb manuella · 10 flexions · 30″ de planxa lateral per costat"
+      ],
+      "test": false
+     }
+    },
+    {
+     "data": "2027-01-29",
+     "nom": "Divendres",
+     "mati": {
+      "tipus": "cursa",
+      "dur": true,
+      "titol": "Test exercici 1",
+      "detall": "Exercici 1 sencer, descansat i cronometrat",
+      "passos": [
+       "Escalfament · 15′ i 3 rectes de 20 m amb gir",
+       "Test · 8 rectes + 16 llançaments, 10 + 20, 12 + 24, sense parar. Apunta el temps",
+       "Tornada a la calma · 10′ suau"
+      ],
+      "test": true
+     },
+     "tarda": {
+      "tipus": "forca",
+      "dur": true,
+      "titol": "Força C · Circuit calaix",
+      "detall": "Exercici 2 sense trineu, 4 voltes",
+      "passos": [
+       "Amb l'armilla de 10 kg, 4 voltes amb 3′ de descans:",
+       "40 m amb 2 discos de 10 kg sota les aixelles · 10 pujades al calaix",
+       "40 m amb 2 manuelles a la mà · 10 pujades al calaix",
+       "10 m de gateig · esprint de 9 m. Cronometra cada volta"
+      ],
+      "test": false
+     }
+    },
+    {
+     "data": "2027-01-30",
+     "nom": "Dissabte",
+     "mati": {
+      "tipus": "cursa",
+      "dur": false,
+      "titol": "Z2 llarg",
+      "detall": "70-80′ de cursa o 90′ de bici, 130-145 ppm",
+      "passos": [
+       "Escalfament · 10′ en Z1",
+       "Part principal · 70-80′ a 130-145 ppm, mai per sobre de 150",
+       "Tornada a la calma · 5′ caminant"
+      ],
+      "test": false
+     },
+     "tarda": {
+      "tipus": "descans",
+      "dur": false,
+      "titol": "Descans",
+      "detall": "",
+      "passos": [],
+      "test": false
+     }
+    },
+    {
+     "data": "2027-01-31",
+     "nom": "Diumenge",
+     "mati": {
+      "tipus": "descans",
+      "dur": false,
+      "titol": "Descans",
+      "detall": "",
+      "passos": [],
+      "test": false
+     },
+     "tarda": {
+      "tipus": "descans",
+      "dur": false,
+      "titol": "Descans",
+      "detall": "",
+      "passos": [],
+      "test": false
+     }
+    }
+   ]
+  },
+  {
+   "num": 6,
+   "inici": "2027-02-01",
+   "fase": "Força",
+   "descarrega": false,
+   "dies": [
+    {
+     "data": "2027-02-01",
+     "nom": "Dilluns",
+     "mati": {
+      "tipus": "cursa",
+      "dur": true,
+      "titol": "VO2 llarg",
+      "detall": "5 × 4′ a 170-180 ppm, rec. 2-3′ de trot",
+      "passos": [
+       "Escalfament · 15′: trot suau en Z1 i 4 acceleracions de 15″",
+       "Part principal · 5 × 4′ a 170-180 ppm (Z4 alta-Z5), 2-3′ de trot entre sèries",
+       "Tornada a la calma · 10′ suau i estiraments"
+      ],
+      "test": false
+     },
+     "tarda": {
+      "tipus": "forca",
+      "dur": true,
+      "titol": "Força A · Calaix i cames",
+      "detall": "4 × 5-6, més pes",
+      "passos": [
+       "Pujades al calaix amb armilla i 2 manuelles (de 2 × 10 a 2 × 12 kg) · 4 × 10 per cama",
+       "Esquat búlgar amb manuelles · 4 × 5-6, més pes",
+       "Pes mort romanès amb manuelles · 4 × 5-6, més pes",
+       "Passeig del granger amb 2 manuelles pesades · 4 × 40 m",
+       "Planxa · 3 × 45″"
+      ],
+      "test": false
+     }
+    },
+    {
+     "data": "2027-02-02",
+     "nom": "Dimarts",
+     "mati": {
+      "tipus": "piscina",
+      "dur": false,
+      "titol": "Z2 + tècnica",
+      "detall": "2.000 m · tocar paret, salvament, surar",
+      "passos": [
+       "Escalfament · 400 m suaus",
+       "6 × 100 m crol còmode, 20″ de descans, tocant la paret amb la mà (sense tombarella)",
+       "4 × 25 m de crol de salvament amb el cap fora",
+       "4 × 30-45″ surant amb el cap i les mans fora (batedora) · + 4 × 25 m de remolc",
+       "Tornada a la calma · 200 m suaus"
+      ],
+      "test": false
+     },
+     "tarda": {
+      "tipus": "forca",
+      "dur": false,
+      "titol": "Força B · Braços",
+      "detall": "4 × 5-6, més pes",
+      "passos": [
+       "Dominades · 4 sèries de 2 menys del màxim (o negatives de 5″)",
+       "Jaló al pit a la politja · 4 × 5-6, més pes",
+       "Rem amb manuella · 4 × 5-6, més pes per braç",
+       "Press banca amb manuelles o fons · 4 × 5-6, més pes",
+       "Rotació externa d'espatlla a la politja · 2 × 15"
+      ],
+      "test": false
+     }
+    },
+    {
+     "data": "2027-02-03",
+     "nom": "Dimecres",
+     "mati": {
+      "tipus": "cursa",
+      "dur": false,
+      "titol": "Z2 50-60′",
+      "detall": "130-145 ppm, mai per sobre de 150",
+      "passos": [
+       "Escalfament · 10′ en Z1 i mobilitat",
+       "Part principal · 50-60′ a 130-145 ppm",
+       "Tornada a la calma · 5′ caminant"
+      ],
+      "test": false
+     },
+     "tarda": {
+      "tipus": "mobilitat",
+      "dur": false,
+      "titol": "Mobilitat i core",
+      "detall": "20′",
+      "passos": [
+       "Mobilitat de malucs, turmells i espatlles · 10′",
+       "Core: planxa frontal i lateral, bird-dog · 10′"
+      ],
+      "test": false
+     }
+    },
+    {
+     "data": "2027-02-04",
+     "nom": "Dijous",
+     "mati": {
+      "tipus": "piscina",
+      "dur": true,
+      "titol": "Intensitat",
+      "detall": "10 × 50 m ràpids + apnea + remolc",
+      "passos": [
+       "Escalfament · 400 m suaus",
+       "10 × 50 m ràpids, 1′ de descans (objectiu: de 70″ a 60″)",
+       "4-6 × 12-15 m d'apnea, 1′ de descans. Sempre amb algú vigilant i sense hiperventilar",
+       "4 × 25 m de remolc amb una ampolla plena o un pes petit",
+       "Tornada a la calma · 200 m suaus"
+      ],
+      "test": false
+     },
+     "tarda": {
+      "tipus": "forca",
+      "dur": false,
+      "titol": "Força B2 · Braços (resistència)",
+      "detall": "Circuit, 3 voltes",
+      "passos": [
+       "Circuit 3 voltes, 2′ entre voltes:",
+       "12 jalons amb braços estirats a la politja (gest de la braçada)",
+       "15 extensions de tríceps a la politja",
+       "12 rems amb manuella · 10 flexions · 30″ de planxa lateral per costat"
+      ],
+      "test": false
+     }
+    },
+    {
+     "data": "2027-02-05",
+     "nom": "Divendres",
+     "mati": {
+      "tipus": "cursa",
+      "dur": true,
+      "titol": "VO2 curt",
+      "detall": "2 × 10 × 30″ fort / 30″ suau en rectes de 20 m",
+      "passos": [
+       "Escalfament · 15′: trot suau en Z1 i 4 acceleracions de 15″",
+       "Part principal · 2 × 10 × (30″ fort + 30″ suau), en rectes de 20 m girant al con. 3′ entre sèries",
+       "Tornada a la calma · 10′ suau i estiraments"
+      ],
+      "test": false
+     },
+     "tarda": {
+      "tipus": "forca",
+      "dur": true,
+      "titol": "Força C · Circuit calaix",
+      "detall": "Exercici 2 sense trineu, 4 voltes",
+      "passos": [
+       "Amb l'armilla de 10 kg, 4 voltes amb 3′ de descans:",
+       "40 m amb 2 discos de 10 kg sota les aixelles · 10 pujades al calaix",
+       "40 m amb 2 manuelles a la mà · 10 pujades al calaix",
+       "10 m de gateig · esprint de 9 m. Cronometra cada volta"
+      ],
+      "test": false
+     }
+    },
+    {
+     "data": "2027-02-06",
+     "nom": "Dissabte",
+     "mati": {
+      "tipus": "cursa",
+      "dur": false,
+      "titol": "Z2 llarg",
+      "detall": "70-80′ de cursa o 90′ de bici, 130-145 ppm",
+      "passos": [
+       "Escalfament · 10′ en Z1",
+       "Part principal · 70-80′ a 130-145 ppm, mai per sobre de 150",
+       "Tornada a la calma · 5′ caminant"
+      ],
+      "test": false
+     },
+     "tarda": {
+      "tipus": "descans",
+      "dur": false,
+      "titol": "Descans",
+      "detall": "",
+      "passos": [],
+      "test": false
+     }
+    },
+    {
+     "data": "2027-02-07",
+     "nom": "Diumenge",
+     "mati": {
+      "tipus": "descans",
+      "dur": false,
+      "titol": "Descans",
+      "detall": "",
+      "passos": [],
+      "test": false
+     },
+     "tarda": {
+      "tipus": "descans",
+      "dur": false,
+      "titol": "Descans",
+      "detall": "",
+      "passos": [],
+      "test": false
+     }
+    }
+   ]
+  },
+  {
+   "num": 7,
+   "inici": "2027-02-08",
+   "fase": "Força",
+   "descarrega": false,
+   "dies": [
+    {
+     "data": "2027-02-08",
+     "nom": "Dilluns",
+     "mati": {
+      "tipus": "cursa",
+      "dur": true,
+      "titol": "VO2 llarg",
+      "detall": "5 × 4′ a 170-180 ppm, rec. 2-3′ de trot",
+      "passos": [
+       "Escalfament · 15′: trot suau en Z1 i 4 acceleracions de 15″",
+       "Part principal · 5 × 4′ a 170-180 ppm (Z4 alta-Z5), 2-3′ de trot entre sèries",
+       "Tornada a la calma · 10′ suau i estiraments"
+      ],
+      "test": false
+     },
+     "tarda": {
+      "tipus": "forca",
+      "dur": true,
+      "titol": "Força A · Calaix i cames",
+      "detall": "4 × 5-6, més pes",
+      "passos": [
+       "Pujades al calaix amb armilla i 2 manuelles (de 2 × 10 a 2 × 12 kg) · 4 × 10 per cama",
+       "Esquat búlgar amb manuelles · 4 × 5-6, més pes",
+       "Pes mort romanès amb manuelles · 4 × 5-6, més pes",
+       "Passeig del granger amb 2 manuelles pesades · 4 × 40 m",
+       "Planxa · 3 × 45″"
+      ],
+      "test": false
+     }
+    },
+    {
+     "data": "2027-02-09",
+     "nom": "Dimarts",
+     "mati": {
+      "tipus": "piscina",
+      "dur": false,
+      "titol": "Z2 + tècnica",
+      "detall": "2.000 m · tocar paret, salvament, surar",
+      "passos": [
+       "Escalfament · 400 m suaus",
+       "6 × 100 m crol còmode, 20″ de descans, tocant la paret amb la mà (sense tombarella)",
+       "4 × 25 m de crol de salvament amb el cap fora",
+       "4 × 30-45″ surant amb el cap i les mans fora (batedora) · + 4 × 25 m de remolc",
+       "Tornada a la calma · 200 m suaus"
+      ],
+      "test": false
+     },
+     "tarda": {
+      "tipus": "forca",
+      "dur": false,
+      "titol": "Força B · Braços",
+      "detall": "4 × 5-6, més pes",
+      "passos": [
+       "Dominades · 4 sèries de 2 menys del màxim (o negatives de 5″)",
+       "Jaló al pit a la politja · 4 × 5-6, més pes",
+       "Rem amb manuella · 4 × 5-6, més pes per braç",
+       "Press banca amb manuelles o fons · 4 × 5-6, més pes",
+       "Rotació externa d'espatlla a la politja · 2 × 15"
+      ],
+      "test": false
+     }
+    },
+    {
+     "data": "2027-02-10",
+     "nom": "Dimecres",
+     "mati": {
+      "tipus": "cursa",
+      "dur": false,
+      "titol": "Z2 50-60′",
+      "detall": "130-145 ppm, mai per sobre de 150",
+      "passos": [
+       "Escalfament · 10′ en Z1 i mobilitat",
+       "Part principal · 50-60′ a 130-145 ppm",
+       "Tornada a la calma · 5′ caminant"
+      ],
+      "test": false
+     },
+     "tarda": {
+      "tipus": "mobilitat",
+      "dur": false,
+      "titol": "Mobilitat i core",
+      "detall": "20′",
+      "passos": [
+       "Mobilitat de malucs, turmells i espatlles · 10′",
+       "Core: planxa frontal i lateral, bird-dog · 10′"
+      ],
+      "test": false
+     }
+    },
+    {
+     "data": "2027-02-11",
+     "nom": "Dijous",
+     "mati": {
+      "tipus": "piscina",
+      "dur": true,
+      "titol": "Intensitat",
+      "detall": "10 × 50 m ràpids + apnea + remolc",
+      "passos": [
+       "Escalfament · 400 m suaus",
+       "10 × 50 m ràpids, 1′ de descans (objectiu: de 70″ a 60″)",
+       "4-6 × 12-15 m d'apnea, 1′ de descans. Sempre amb algú vigilant i sense hiperventilar",
+       "4 × 25 m de remolc amb una ampolla plena o un pes petit",
+       "Tornada a la calma · 200 m suaus"
+      ],
+      "test": false
+     },
+     "tarda": {
+      "tipus": "forca",
+      "dur": false,
+      "titol": "Força B2 · Braços (resistència)",
+      "detall": "Circuit, 3 voltes",
+      "passos": [
+       "Circuit 3 voltes, 2′ entre voltes:",
+       "12 jalons amb braços estirats a la politja (gest de la braçada)",
+       "15 extensions de tríceps a la politja",
+       "12 rems amb manuella · 10 flexions · 30″ de planxa lateral per costat"
+      ],
+      "test": false
+     }
+    },
+    {
+     "data": "2027-02-12",
+     "nom": "Divendres",
+     "mati": {
+      "tipus": "cursa",
+      "dur": true,
+      "titol": "VO2 curt",
+      "detall": "2 × 10 × 30″ fort / 30″ suau en rectes de 20 m",
+      "passos": [
+       "Escalfament · 15′: trot suau en Z1 i 4 acceleracions de 15″",
+       "Part principal · 2 × 10 × (30″ fort + 30″ suau), en rectes de 20 m girant al con. 3′ entre sèries",
+       "Tornada a la calma · 10′ suau i estiraments"
+      ],
+      "test": false
+     },
+     "tarda": {
+      "tipus": "forca",
+      "dur": true,
+      "titol": "Força C · Circuit calaix",
+      "detall": "Exercici 2 sense trineu, 4 voltes",
+      "passos": [
+       "Amb l'armilla de 10 kg, 4 voltes amb 3′ de descans:",
+       "40 m amb 2 discos de 10 kg sota les aixelles · 10 pujades al calaix",
+       "40 m amb 2 manuelles a la mà · 10 pujades al calaix",
+       "10 m de gateig · esprint de 9 m. Cronometra cada volta"
+      ],
+      "test": false
+     }
+    },
+    {
+     "data": "2027-02-13",
+     "nom": "Dissabte",
+     "mati": {
+      "tipus": "cursa",
+      "dur": false,
+      "titol": "Z2 llarg",
+      "detall": "70-80′ de cursa o 90′ de bici, 130-145 ppm",
+      "passos": [
+       "Escalfament · 10′ en Z1",
+       "Part principal · 70-80′ a 130-145 ppm, mai per sobre de 150",
+       "Tornada a la calma · 5′ caminant"
+      ],
+      "test": false
+     },
+     "tarda": {
+      "tipus": "descans",
+      "dur": false,
+      "titol": "Descans",
+      "detall": "",
+      "passos": [],
+      "test": false
+     }
+    },
+    {
+     "data": "2027-02-14",
+     "nom": "Diumenge",
+     "mati": {
+      "tipus": "descans",
+      "dur": false,
+      "titol": "Descans",
+      "detall": "",
+      "passos": [],
+      "test": false
+     },
+     "tarda": {
+      "tipus": "descans",
+      "dur": false,
+      "titol": "Descans",
+      "detall": "",
+      "passos": [],
+      "test": false
+     }
+    }
+   ]
+  },
+  {
+   "num": 8,
+   "inici": "2027-02-15",
+   "fase": "Força",
+   "descarrega": true,
+   "dies": [
+    {
+     "data": "2027-02-15",
+     "nom": "Dilluns",
+     "mati": {
+      "tipus": "cursa",
+      "dur": true,
+      "titol": "VO2 llarg",
+      "detall": "4 × 3′ a 170-180 ppm, rec. 2-3′ de trot",
+      "passos": [
+       "Escalfament · 15′: trot suau en Z1 i 4 acceleracions de 15″",
+       "Part principal · 4 × 3′ a 170-180 ppm (Z4 alta-Z5), 2-3′ de trot entre sèries",
+       "Tornada a la calma · 10′ suau i estiraments"
+      ],
+      "test": false
+     },
+     "tarda": {
+      "tipus": "forca",
+      "dur": true,
+      "titol": "Força A · Calaix i cames",
+      "detall": "2 × 8, pes moderat",
+      "passos": [
+       "Pujades al calaix amb armilla i 2 manuelles (de 2 × 10 a 2 × 12 kg) · 4 × 10 per cama",
+       "Esquat búlgar amb manuelles · 2 × 8, pes moderat",
+       "Pes mort romanès amb manuelles · 2 × 8, pes moderat",
+       "Passeig del granger amb 2 manuelles pesades · 4 × 40 m",
+       "Planxa · 3 × 45″"
+      ],
+      "test": false
+     }
+    },
+    {
+     "data": "2027-02-16",
+     "nom": "Dimarts",
+     "mati": {
+      "tipus": "piscina",
+      "dur": false,
+      "titol": "Z2 + tècnica",
+      "detall": "1.200 m · tocar paret, salvament, surar",
+      "passos": [
+       "Escalfament · 400 m suaus",
+       "6 × 100 m crol còmode, 20″ de descans, tocant la paret amb la mà (sense tombarella)",
+       "4 × 25 m de crol de salvament amb el cap fora",
+       "4 × 30-45″ surant amb el cap i les mans fora (batedora) · + 4 × 25 m de remolc",
+       "Tornada a la calma · 200 m suaus"
+      ],
+      "test": false
+     },
+     "tarda": {
+      "tipus": "forca",
+      "dur": false,
+      "titol": "Força B · Braços",
+      "detall": "2 × 8, pes moderat",
+      "passos": [
+       "Dominades · 4 sèries de 2 menys del màxim (o negatives de 5″)",
+       "Jaló al pit a la politja · 2 × 8, pes moderat",
+       "Rem amb manuella · 2 × 8, pes moderat per braç",
+       "Press banca amb manuelles o fons · 2 × 8, pes moderat",
+       "Rotació externa d'espatlla a la politja · 2 × 15"
+      ],
+      "test": false
+     }
+    },
+    {
+     "data": "2027-02-17",
+     "nom": "Dimecres",
+     "mati": {
+      "tipus": "cursa",
+      "dur": false,
+      "titol": "Z2 40′",
+      "detall": "130-145 ppm, mai per sobre de 150",
+      "passos": [
+       "Escalfament · 10′ en Z1 i mobilitat",
+       "Part principal · 40′ a 130-145 ppm",
+       "Tornada a la calma · 5′ caminant"
+      ],
+      "test": false
+     },
+     "tarda": {
+      "tipus": "mobilitat",
+      "dur": false,
+      "titol": "Mobilitat i core",
+      "detall": "20′",
+      "passos": [
+       "Mobilitat de malucs, turmells i espatlles · 10′",
+       "Core: planxa frontal i lateral, bird-dog · 10′"
+      ],
+      "test": false
+     }
+    },
+    {
+     "data": "2027-02-18",
+     "nom": "Dijous",
+     "mati": {
+      "tipus": "piscina",
+      "dur": true,
+      "titol": "Intensitat",
+      "detall": "6 × 50 m ràpids + apnea + remolc",
+      "passos": [
+       "Escalfament · 400 m suaus",
+       "6 × 50 m ràpids, 1′ de descans (objectiu: de 70″ a 60″)",
+       "4-6 × 12-15 m d'apnea, 1′ de descans. Sempre amb algú vigilant i sense hiperventilar",
+       "4 × 25 m de remolc amb una ampolla plena o un pes petit",
+       "Tornada a la calma · 200 m suaus"
+      ],
+      "test": false
+     },
+     "tarda": {
+      "tipus": "forca",
+      "dur": false,
+      "titol": "Força B2 · Braços (resistència)",
+      "detall": "Circuit, 2 voltes",
+      "passos": [
+       "Circuit 2 voltes, 2′ entre voltes:",
+       "12 jalons amb braços estirats a la politja (gest de la braçada)",
+       "15 extensions de tríceps a la politja",
+       "12 rems amb manuella · 10 flexions · 30″ de planxa lateral per costat"
+      ],
+      "test": false
+     }
+    },
+    {
+     "data": "2027-02-19",
+     "nom": "Divendres",
+     "mati": {
+      "tipus": "cursa",
+      "dur": true,
+      "titol": "VO2 curt",
+      "detall": "1 × 10 × 30″ fort / 30″ suau en rectes de 20 m",
+      "passos": [
+       "Escalfament · 15′: trot suau en Z1 i 4 acceleracions de 15″",
+       "Part principal · 1 × 10 × (30″ fort + 30″ suau), en rectes de 20 m girant al con. 3′ entre sèries",
+       "Tornada a la calma · 10′ suau i estiraments"
+      ],
+      "test": false
+     },
+     "tarda": {
+      "tipus": "forca",
+      "dur": true,
+      "titol": "Força C · Circuit calaix",
+      "detall": "Exercici 2 sense trineu, 3 voltes",
+      "passos": [
+       "Amb l'armilla de 10 kg, 3 voltes amb 3′ de descans:",
+       "40 m amb 2 discos de 10 kg sota les aixelles · 10 pujades al calaix",
+       "40 m amb 2 manuelles a la mà · 10 pujades al calaix",
+       "10 m de gateig · esprint de 9 m. Cronometra cada volta"
+      ],
+      "test": false
+     }
+    },
+    {
+     "data": "2027-02-20",
+     "nom": "Dissabte",
+     "mati": {
+      "tipus": "cursa",
+      "dur": false,
+      "titol": "Z2 llarg",
+      "detall": "50′ de cursa o 90′ de bici, 130-145 ppm",
+      "passos": [
+       "Escalfament · 10′ en Z1",
+       "Part principal · 50′ a 130-145 ppm, mai per sobre de 150",
+       "Tornada a la calma · 5′ caminant"
+      ],
+      "test": false
+     },
+     "tarda": {
+      "tipus": "descans",
+      "dur": false,
+      "titol": "Descans",
+      "detall": "",
+      "passos": [],
+      "test": false
+     }
+    },
+    {
+     "data": "2027-02-21",
+     "nom": "Diumenge",
+     "mati": {
+      "tipus": "descans",
+      "dur": false,
+      "titol": "Descans",
+      "detall": "",
+      "passos": [],
+      "test": false
+     },
+     "tarda": {
+      "tipus": "descans",
+      "dur": false,
+      "titol": "Descans",
+      "detall": "",
+      "passos": [],
+      "test": false
+     }
+    }
+   ]
+  },
+  {
+   "num": 9,
+   "inici": "2027-02-22",
+   "fase": "Específic",
+   "descarrega": false,
+   "dies": [
+    {
+     "data": "2027-02-22",
+     "nom": "Dilluns",
+     "mati": {
+      "tipus": "cursa",
+      "dur": true,
+      "titol": "VO2 llarg",
+      "detall": "4 × 4′ + 4 × 1′ fort a 170-180 ppm, rec. 2-3′ de trot",
+      "passos": [
+       "Escalfament · 15′: trot suau en Z1 i 4 acceleracions de 15″",
+       "Part principal · 4 × 4′ + 4 × 1′ fort a 170-180 ppm (Z4 alta-Z5), 2-3′ de trot entre sèries",
+       "Tornada a la calma · 10′ suau i estiraments"
+      ],
+      "test": false
+     },
+     "tarda": {
+      "tipus": "forca",
+      "dur": true,
+      "titol": "Força A · Calaix i cames",
+      "detall": "3 × 5",
+      "passos": [
+       "Pujades al calaix amb armilla i 2 manuelles (de 2 × 10 a 2 × 12 kg) · 4 × 10 per cama",
+       "Esquat búlgar amb manuelles · 3 × 5",
+       "Pes mort romanès amb manuelles · 3 × 5",
+       "Passeig del granger amb 2 manuelles pesades · 4 × 40 m",
+       "Planxa · 3 × 45″"
+      ],
+      "test": false
+     }
+    },
+    {
+     "data": "2027-02-23",
+     "nom": "Dimarts",
+     "mati": {
+      "tipus": "piscina",
+      "dur": false,
+      "titol": "Z2 + tècnica",
+      "detall": "2.000 m · tocar paret, salvament, surar",
+      "passos": [
+       "Escalfament · 400 m suaus",
+       "6 × 100 m crol còmode, 20″ de descans, tocant la paret amb la mà (sense tombarella)",
+       "4 × 25 m de crol de salvament amb el cap fora",
+       "4 × 30-45″ surant amb el cap i les mans fora (batedora) · + 4 × 25 m de remolc",
+       "Tornada a la calma · 200 m suaus"
+      ],
+      "test": false
+     },
+     "tarda": {
+      "tipus": "forca",
+      "dur": false,
+      "titol": "Força B · Braços",
+      "detall": "3 × 5",
+      "passos": [
+       "Dominades · 4 sèries de 2 menys del màxim (o negatives de 5″)",
+       "Jaló al pit a la politja · 3 × 5",
+       "Rem amb manuella · 3 × 5 per braç",
+       "Press banca amb manuelles o fons · 3 × 5",
+       "Rotació externa d'espatlla a la politja · 2 × 15"
+      ],
+      "test": false
+     }
+    },
+    {
+     "data": "2027-02-24",
+     "nom": "Dimecres",
+     "mati": {
+      "tipus": "cursa",
+      "dur": false,
+      "titol": "Z2 50-60′",
+      "detall": "130-145 ppm, mai per sobre de 150",
+      "passos": [
+       "Escalfament · 10′ en Z1 i mobilitat",
+       "Part principal · 50-60′ a 130-145 ppm",
+       "Tornada a la calma · 5′ caminant"
+      ],
+      "test": false
+     },
+     "tarda": {
+      "tipus": "mobilitat",
+      "dur": false,
+      "titol": "Mobilitat i core",
+      "detall": "20′",
+      "passos": [
+       "Mobilitat de malucs, turmells i espatlles · 10′",
+       "Core: planxa frontal i lateral, bird-dog · 10′"
+      ],
+      "test": false
+     }
+    },
+    {
+     "data": "2027-02-25",
+     "nom": "Dijous",
+     "mati": {
+      "tipus": "piscina",
+      "dur": false,
+      "titol": "Z2 + tècnica",
+      "detall": "2.000 m · tocar paret, salvament, surar",
+      "passos": [
+       "Escalfament · 400 m suaus",
+       "6 × 100 m crol còmode, 20″ de descans, tocant la paret amb la mà (sense tombarella)",
+       "4 × 25 m de crol de salvament amb el cap fora",
+       "4 × 30-45″ surant amb el cap i les mans fora (batedora) · + 4 × 25 m de remolc",
+       "Tornada a la calma · 200 m suaus"
+      ],
+      "test": false
+     },
+     "tarda": {
+      "tipus": "forca",
+      "dur": false,
+      "titol": "Força B2 · Braços (resistència)",
+      "detall": "Circuit, 3 voltes",
+      "passos": [
+       "Circuit 3 voltes, 2′ entre voltes:",
+       "12 jalons amb braços estirats a la politja (gest de la braçada)",
+       "15 extensions de tríceps a la politja",
+       "12 rems amb manuella · 10 flexions · 30″ de planxa lateral per costat"
+      ],
+      "test": false
+     }
+    },
+    {
+     "data": "2027-02-26",
+     "nom": "Divendres",
+     "mati": {
+      "tipus": "cursa",
+      "dur": false,
+      "titol": "Z2 30′ + acceleracions",
+      "detall": "Suau, per arribar fresc al simulacre",
+      "passos": [
+       "Part principal · 30′ a 130-145 ppm",
+       "4 acceleracions de 15″",
+       "Estiraments suaus"
+      ],
+      "test": false
+     },
+     "tarda": {
+      "tipus": "descans",
+      "dur": false,
+      "titol": "Descans",
+      "detall": "",
+      "passos": [],
+      "test": false
+     }
+    },
+    {
+     "data": "2027-02-27",
+     "nom": "Dissabte",
+     "mati": {
+      "tipus": "prova",
+      "dur": true,
+      "titol": "Simulacre complet",
+      "detall": "Els 3 exercicis encadenats, 15′ entre cadascun",
+      "passos": [
+       "Escalfament · 15′",
+       "Exercici 1 → 15′ → exercici 2 (circuit) → 15′ → exercici 3. Apunta els tres temps"
+      ],
+      "test": true
+     },
+     "tarda": {
+      "tipus": "descans",
+      "dur": false,
+      "titol": "Descans",
+      "detall": "",
+      "passos": [],
+      "test": false
+     }
+    },
+    {
+     "data": "2027-02-28",
+     "nom": "Diumenge",
+     "mati": {
+      "tipus": "descans",
+      "dur": false,
+      "titol": "Descans",
+      "detall": "",
+      "passos": [],
+      "test": false
+     },
+     "tarda": {
+      "tipus": "descans",
+      "dur": false,
+      "titol": "Descans",
+      "detall": "",
+      "passos": [],
+      "test": false
+     }
+    }
+   ]
+  },
+  {
+   "num": 10,
+   "inici": "2027-03-01",
+   "fase": "Específic",
+   "descarrega": false,
+   "dies": [
+    {
+     "data": "2027-03-01",
+     "nom": "Dilluns",
+     "mati": {
+      "tipus": "cursa",
+      "dur": true,
+      "titol": "VO2 llarg",
+      "detall": "4 × 4′ + 4 × 1′ fort a 170-180 ppm, rec. 2-3′ de trot",
+      "passos": [
+       "Escalfament · 15′: trot suau en Z1 i 4 acceleracions de 15″",
+       "Part principal · 4 × 4′ + 4 × 1′ fort a 170-180 ppm (Z4 alta-Z5), 2-3′ de trot entre sèries",
+       "Tornada a la calma · 10′ suau i estiraments"
+      ],
+      "test": false
+     },
+     "tarda": {
+      "tipus": "forca",
+      "dur": true,
+      "titol": "Força A · Calaix i cames",
+      "detall": "3 × 5",
+      "passos": [
+       "Pujades al calaix amb armilla i 2 manuelles (de 2 × 10 a 2 × 12 kg) · 4 × 10 per cama",
+       "Esquat búlgar amb manuelles · 3 × 5",
+       "Pes mort romanès amb manuelles · 3 × 5",
+       "Passeig del granger amb 2 manuelles pesades · 4 × 40 m",
+       "Planxa · 3 × 45″"
+      ],
+      "test": false
+     }
+    },
+    {
+     "data": "2027-03-02",
+     "nom": "Dimarts",
+     "mati": {
+      "tipus": "piscina",
+      "dur": false,
+      "titol": "Z2 + tècnica",
+      "detall": "2.000 m · tocar paret, salvament, surar",
+      "passos": [
+       "Escalfament · 400 m suaus",
+       "6 × 100 m crol còmode, 20″ de descans, tocant la paret amb la mà (sense tombarella)",
+       "4 × 25 m de crol de salvament amb el cap fora",
+       "4 × 30-45″ surant amb el cap i les mans fora (batedora) · + 4 × 25 m de remolc",
+       "Tornada a la calma · 200 m suaus"
+      ],
+      "test": false
+     },
+     "tarda": {
+      "tipus": "forca",
+      "dur": false,
+      "titol": "Força B · Braços",
+      "detall": "3 × 5",
+      "passos": [
+       "Dominades · 4 sèries de 2 menys del màxim (o negatives de 5″)",
+       "Jaló al pit a la politja · 3 × 5",
+       "Rem amb manuella · 3 × 5 per braç",
+       "Press banca amb manuelles o fons · 3 × 5",
+       "Rotació externa d'espatlla a la politja · 2 × 15"
+      ],
+      "test": false
+     }
+    },
+    {
+     "data": "2027-03-03",
+     "nom": "Dimecres",
+     "mati": {
+      "tipus": "cursa",
+      "dur": false,
+      "titol": "Z2 50-60′",
+      "detall": "130-145 ppm, mai per sobre de 150",
+      "passos": [
+       "Escalfament · 10′ en Z1 i mobilitat",
+       "Part principal · 50-60′ a 130-145 ppm",
+       "Tornada a la calma · 5′ caminant"
+      ],
+      "test": false
+     },
+     "tarda": {
+      "tipus": "mobilitat",
+      "dur": false,
+      "titol": "Mobilitat i core",
+      "detall": "20′",
+      "passos": [
+       "Mobilitat de malucs, turmells i espatlles · 10′",
+       "Core: planxa frontal i lateral, bird-dog · 10′"
+      ],
+      "test": false
+     }
+    },
+    {
+     "data": "2027-03-04",
+     "nom": "Dijous",
+     "mati": {
+      "tipus": "piscina",
+      "dur": true,
+      "titol": "Exercici 3 cronometrat",
+      "detall": "Exercici 3 complet + 6 × 50 m",
+      "passos": [
+       "Escalfament · 400 m suaus",
+       "Exercici 3 complet, cronometrant cada fase (sempre amb algú vigilant)",
+       "6 × 50 m ràpids, 1′ de descans",
+       "Tornada a la calma · 200 m suaus"
+      ],
+      "test": false
+     },
+     "tarda": {
+      "tipus": "forca",
+      "dur": false,
+      "titol": "Força B2 · Braços (resistència)",
+      "detall": "Circuit, 3 voltes",
+      "passos": [
+       "Circuit 3 voltes, 2′ entre voltes:",
+       "12 jalons amb braços estirats a la politja (gest de la braçada)",
+       "15 extensions de tríceps a la politja",
+       "12 rems amb manuella · 10 flexions · 30″ de planxa lateral per costat"
+      ],
+      "test": false
+     }
+    },
+    {
+     "data": "2027-03-05",
+     "nom": "Divendres",
+     "mati": {
+      "tipus": "cursa",
+      "dur": true,
+      "titol": "Exercici 1 sencer",
+      "detall": "1-2 cops a ritme de prova, 6′ de descans",
+      "passos": [
+       "Escalfament · 15′: trot suau en Z1 i 4 acceleracions de 15″",
+       "Part principal · exercici 1 sencer, 1-2 cops",
+       "Tornada a la calma · 10′ suau i estiraments"
+      ],
+      "test": false
+     },
+     "tarda": {
+      "tipus": "forca",
+      "dur": true,
+      "titol": "Força C · Circuit sencer",
+      "detall": "Exercici 2 sense trineu, 2 cops cronometrat",
+      "passos": [
+       "Amb l'armilla de 10 kg: 40 m discos + 10 calaix + 40 m manuelles + 10 calaix + 10 m gateig + esprint 9 m",
+       "2 cops, 4′ de descans. Apunta el temps de cada volta"
+      ],
+      "test": false
+     }
+    },
+    {
+     "data": "2027-03-06",
+     "nom": "Dissabte",
+     "mati": {
+      "tipus": "cursa",
+      "dur": false,
+      "titol": "Z2 llarg",
+      "detall": "70-80′ de cursa o 90′ de bici, 130-145 ppm",
+      "passos": [
+       "Escalfament · 10′ en Z1",
+       "Part principal · 70-80′ a 130-145 ppm, mai per sobre de 150",
+       "Tornada a la calma · 5′ caminant"
+      ],
+      "test": false
+     },
+     "tarda": {
+      "tipus": "descans",
+      "dur": false,
+      "titol": "Descans",
+      "detall": "",
+      "passos": [],
+      "test": false
+     }
+    },
+    {
+     "data": "2027-03-07",
+     "nom": "Diumenge",
+     "mati": {
+      "tipus": "descans",
+      "dur": false,
+      "titol": "Descans",
+      "detall": "",
+      "passos": [],
+      "test": false
+     },
+     "tarda": {
+      "tipus": "descans",
+      "dur": false,
+      "titol": "Descans",
+      "detall": "",
+      "passos": [],
+      "test": false
+     }
+    }
+   ]
+  },
+  {
+   "num": 11,
+   "inici": "2027-03-08",
+   "fase": "Afinament",
+   "descarrega": false,
+   "dies": [
+    {
+     "data": "2027-03-08",
+     "nom": "Dilluns",
+     "mati": {
+      "tipus": "cursa",
+      "dur": true,
+      "titol": "VO2 llarg",
+      "detall": "4 × 3′ a 170-180 ppm, rec. 2-3′ de trot",
+      "passos": [
+       "Escalfament · 15′: trot suau en Z1 i 4 acceleracions de 15″",
+       "Part principal · 4 × 3′ a 170-180 ppm (Z4 alta-Z5), 2-3′ de trot entre sèries",
+       "Tornada a la calma · 10′ suau i estiraments"
+      ],
+      "test": false
+     },
+     "tarda": {
+      "tipus": "forca",
+      "dur": true,
+      "titol": "Força A · Calaix i cames",
+      "detall": "lleugera, 2 × 5",
+      "passos": [
+       "Pujades al calaix amb armilla i 2 manuelles (de 2 × 10 a 2 × 12 kg) · 4 × 10 per cama",
+       "Esquat búlgar amb manuelles · lleugera, 2 × 5",
+       "Pes mort romanès amb manuelles · lleugera, 2 × 5",
+       "Passeig del granger amb 2 manuelles pesades · 4 × 40 m",
+       "Planxa · 3 × 45″"
+      ],
+      "test": false
+     }
+    },
+    {
+     "data": "2027-03-09",
+     "nom": "Dimarts",
+     "mati": {
+      "tipus": "piscina",
+      "dur": false,
+      "titol": "Z2 + tècnica",
+      "detall": "2.000 m · tocar paret, salvament, surar",
+      "passos": [
+       "Escalfament · 400 m suaus",
+       "6 × 100 m crol còmode, 20″ de descans, tocant la paret amb la mà (sense tombarella)",
+       "4 × 25 m de crol de salvament amb el cap fora",
+       "4 × 30-45″ surant amb el cap i les mans fora (batedora) · + 4 × 25 m de remolc",
+       "Tornada a la calma · 200 m suaus"
+      ],
+      "test": false
+     },
+     "tarda": {
+      "tipus": "forca",
+      "dur": false,
+      "titol": "Força B · Braços",
+      "detall": "lleugera, 2 × 5",
+      "passos": [
+       "Dominades · 4 sèries de 2 menys del màxim (o negatives de 5″)",
+       "Jaló al pit a la politja · lleugera, 2 × 5",
+       "Rem amb manuella · lleugera, 2 × 5 per braç",
+       "Press banca amb manuelles o fons · lleugera, 2 × 5",
+       "Rotació externa d'espatlla a la politja · 2 × 15"
+      ],
+      "test": false
+     }
+    },
+    {
+     "data": "2027-03-10",
+     "nom": "Dimecres",
+     "mati": {
+      "tipus": "cursa",
+      "dur": false,
+      "titol": "Z2 50-60′",
+      "detall": "130-145 ppm, mai per sobre de 150",
+      "passos": [
+       "Escalfament · 10′ en Z1 i mobilitat",
+       "Part principal · 50-60′ a 130-145 ppm",
+       "Tornada a la calma · 5′ caminant"
+      ],
+      "test": false
+     },
+     "tarda": {
+      "tipus": "mobilitat",
+      "dur": false,
+      "titol": "Mobilitat i core",
+      "detall": "20′",
+      "passos": [
+       "Mobilitat de malucs, turmells i espatlles · 10′",
+       "Core: planxa frontal i lateral, bird-dog · 10′"
+      ],
+      "test": false
+     }
+    },
+    {
+     "data": "2027-03-11",
+     "nom": "Dijous",
+     "mati": {
+      "tipus": "piscina",
+      "dur": false,
+      "titol": "Z2 + tècnica",
+      "detall": "2.000 m · tocar paret, salvament, surar",
+      "passos": [
+       "Escalfament · 400 m suaus",
+       "6 × 100 m crol còmode, 20″ de descans, tocant la paret amb la mà (sense tombarella)",
+       "4 × 25 m de crol de salvament amb el cap fora",
+       "4 × 30-45″ surant amb el cap i les mans fora (batedora) · + 4 × 25 m de remolc",
+       "Tornada a la calma · 200 m suaus"
+      ],
+      "test": false
+     },
+     "tarda": {
+      "tipus": "forca",
+      "dur": false,
+      "titol": "Força B2 · Braços (resistència)",
+      "detall": "Circuit, 2 voltes",
+      "passos": [
+       "Circuit 2 voltes, 2′ entre voltes:",
+       "12 jalons amb braços estirats a la politja (gest de la braçada)",
+       "15 extensions de tríceps a la politja",
+       "12 rems amb manuella · 10 flexions · 30″ de planxa lateral per costat"
+      ],
+      "test": false
+     }
+    },
+    {
+     "data": "2027-03-12",
+     "nom": "Divendres",
+     "mati": {
+      "tipus": "cursa",
+      "dur": false,
+      "titol": "Z2 30′ + acceleracions",
+      "detall": "Suau, per arribar fresc al simulacre",
+      "passos": [
+       "Part principal · 30′ a 130-145 ppm",
+       "4 acceleracions de 15″",
+       "Estiraments suaus"
+      ],
+      "test": false
+     },
+     "tarda": {
+      "tipus": "descans",
+      "dur": false,
+      "titol": "Descans",
+      "detall": "",
+      "passos": [],
+      "test": false
+     }
+    },
+    {
+     "data": "2027-03-13",
+     "nom": "Dissabte",
+     "mati": {
+      "tipus": "prova",
+      "dur": true,
+      "titol": "Simulacre complet",
+      "detall": "Els 3 exercicis encadenats, 15′ entre cadascun",
+      "passos": [
+       "Escalfament · 15′",
+       "Exercici 1 → 15′ → exercici 2 (circuit) → 15′ → exercici 3. Apunta els tres temps"
+      ],
+      "test": true
+     },
+     "tarda": {
+      "tipus": "descans",
+      "dur": false,
+      "titol": "Descans",
+      "detall": "",
+      "passos": [],
+      "test": false
+     }
+    },
+    {
+     "data": "2027-03-14",
+     "nom": "Diumenge",
+     "mati": {
+      "tipus": "descans",
+      "dur": false,
+      "titol": "Descans",
+      "detall": "",
+      "passos": [],
+      "test": false
+     },
+     "tarda": {
+      "tipus": "descans",
+      "dur": false,
+      "titol": "Descans",
+      "detall": "",
+      "passos": [],
+      "test": false
+     }
+    }
+   ]
+  },
+  {
+   "num": 12,
+   "inici": "2027-03-15",
+   "fase": "Afinament",
+   "descarrega": false,
+   "dies": [
+    {
+     "data": "2027-03-15",
+     "nom": "Dilluns",
+     "mati": {
+      "tipus": "cursa",
+      "dur": true,
+      "titol": "VO2 llarg",
+      "detall": "3 × 2′ a ritme de prova a 170-180 ppm, rec. 2-3′ de trot",
+      "passos": [
+       "Escalfament · 15′: trot suau en Z1 i 4 acceleracions de 15″",
+       "Part principal · 3 × 2′ a ritme de prova a 170-180 ppm (Z4 alta-Z5), 2-3′ de trot entre sèries",
+       "Tornada a la calma · 10′ suau i estiraments"
+      ],
+      "test": false
+     },
+     "tarda": {
+      "tipus": "mobilitat",
+      "dur": false,
+      "titol": "Mobilitat i core",
+      "detall": "20′",
+      "passos": [
+       "Mobilitat de malucs, turmells i espatlles · 10′",
+       "Core: planxa frontal i lateral, bird-dog · 10′"
+      ],
+      "test": false
+     }
+    },
+    {
+     "data": "2027-03-16",
+     "nom": "Dimarts",
+     "mati": {
+      "tipus": "piscina",
+      "dur": false,
+      "titol": "Z2 + tècnica",
+      "detall": "1.000 m · tocar paret, salvament, surar",
+      "passos": [
+       "Escalfament · 400 m suaus",
+       "6 × 100 m crol còmode, 20″ de descans, tocant la paret amb la mà (sense tombarella)",
+       "4 × 25 m de crol de salvament amb el cap fora",
+       "4 × 30-45″ surant amb el cap i les mans fora (batedora) · + 4 × 25 m de remolc",
+       "Tornada a la calma · 200 m suaus"
+      ],
+      "test": false
+     },
+     "tarda": {
+      "tipus": "descans",
+      "dur": false,
+      "titol": "Descans",
+      "detall": "",
+      "passos": [],
+      "test": false
+     }
+    },
+    {
+     "data": "2027-03-17",
+     "nom": "Dimecres",
+     "mati": {
+      "tipus": "cursa",
+      "dur": false,
+      "titol": "Z2 30′",
+      "detall": "130-145 ppm, mai per sobre de 150",
+      "passos": [
+       "Escalfament · 10′ en Z1 i mobilitat",
+       "Part principal · 30′ a 130-145 ppm",
+       "Tornada a la calma · 5′ caminant"
+      ],
+      "test": false
+     },
+     "tarda": {
+      "tipus": "descans",
+      "dur": false,
+      "titol": "Descans",
+      "detall": "",
+      "passos": [],
+      "test": false
+     }
+    },
+    {
+     "data": "2027-03-18",
+     "nom": "Dijous",
+     "mati": {
+      "tipus": "piscina",
+      "dur": true,
+      "titol": "Intensitat",
+      "detall": "4 × 50 m ràpids + apnea + remolc",
+      "passos": [
+       "Escalfament · 400 m suaus",
+       "4 × 50 m ràpids, 1′ de descans (objectiu: de 70″ a 60″)",
+       "4-6 × 12-15 m d'apnea, 1′ de descans. Sempre amb algú vigilant i sense hiperventilar",
+       "4 × 25 m de remolc amb una ampolla plena o un pes petit",
+       "Tornada a la calma · 200 m suaus"
+      ],
+      "test": false
+     },
+     "tarda": {
+      "tipus": "descans",
+      "dur": false,
+      "titol": "Descans",
+      "detall": "",
+      "passos": [],
+      "test": false
+     }
+    },
+    {
+     "data": "2027-03-19",
+     "nom": "Divendres",
+     "mati": {
+      "tipus": "descans",
+      "dur": false,
+      "titol": "Descans",
+      "detall": "",
+      "passos": [],
+      "test": false
+     },
+     "tarda": {
+      "tipus": "descans",
+      "dur": false,
+      "titol": "Descans",
+      "detall": "",
+      "passos": [],
+      "test": false
+     }
+    },
+    {
+     "data": "2027-03-20",
+     "nom": "Dissabte",
+     "mati": {
+      "tipus": "prova",
+      "dur": true,
+      "titol": "PROVA FÍSICA",
+      "detall": "Escalfa bé, menja 3 h abans i porta banyador i casquet",
+      "passos": [],
+      "test": false
+     },
+     "tarda": {
+      "tipus": "descans",
+      "dur": false,
+      "titol": "Descans",
+      "detall": "",
+      "passos": [],
+      "test": false
+     }
+    },
+    {
+     "data": "2027-03-21",
+     "nom": "Diumenge",
+     "mati": {
+      "tipus": "descans",
+      "dur": false,
+      "titol": "Descans",
+      "detall": "",
+      "passos": [],
+      "test": false
+     },
+     "tarda": {
+      "tipus": "descans",
+      "dur": false,
+      "titol": "Descans",
+      "detall": "",
+      "passos": [],
+      "test": false
+     }
+    }
+   ]
+  }
+ ]
+}
