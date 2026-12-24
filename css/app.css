@@ -86,7 +86,7 @@ code { background: var(--fons-gris); padding: 1px 5px; border-radius: 4px; }
 .sessio-titol:hover { text-decoration: underline; }
 .sessio-detall { margin: 0; font-size: 13px; color: var(--text-2); line-height: 1.35; }
 .canviada { margin: 0; font-size: 12px; font-weight: 600; color: var(--piscina); }
-.sessio-peu { margin-top: auto; padding-top: 4px; display: flex; justify-content: space-between; align-items: center; gap: 6px; min-height: 34px; }
+.sessio-peu { margin-top: auto; padding-top: 4px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 6px; min-height: 34px; }
 .estat { font-size: 12.5px; font-weight: 600; color: var(--text-3); }
 .estat.ok { color: var(--ok); } .estat.avui { color: var(--accent); } .estat.falta { color: #8A5A00; }
 .opcions { display: flex; flex-direction: column; gap: 6px; padding-top: 8px; border-top: 1px dashed var(--vora-forta); }
@@ -177,7 +177,31 @@ td { padding: 10px 8px; border-bottom: 1px solid var(--fons-gris); }
   .dia h2 { grid-column: 1 / -1; }
 }
 @media (max-width: 600px) {
-  .contingut { padding: 16px; }
+  .barra-sup { padding: 8px 12px calc(8px) 12px; padding-top: max(8px, env(safe-area-inset-top)); gap: 6px 10px; }
+  .logo span { display: none; }
+  .logo { font-size: 16px; }
+  .menu { order: 3; width: 100%; justify-content: space-between; }
+  .menu a { flex: 1; text-align: center; padding: 10px 6px; }
+  .contingut { padding: 14px 12px calc(24px + env(safe-area-inset-bottom)); gap: 14px; }
+  .cap { align-items: stretch; }
+  .cap-dreta { width: 100%; justify-content: space-between; }
+  .compte { align-items: flex-start; flex: 1 1 100%; }
+  .compte strong { font-size: 16px; }
+  .nav-setmana { flex: 1; justify-content: space-between; }
+  .nav-setmana .btn:not(.icona) { flex: 1; }
+  .setmana { gap: 12px; }
+  .dia.abans { padding: 8px 10px; }
+  .dia.abans .sessio { display: none; }
+  .dia.abans h2::after { content: 'abans de començar'; font: 500 12px Inter, sans-serif; color: #8A877F; margin-left: auto; padding-left: 8px; }
+  .dia.abans h2 span { order: 2; margin-left: 8px; }
+  .dia { padding: 10px; }
+  .sessio { padding: 12px; }
+  .sessio-titol { font-size: 16px; }
+  .btn.petit { min-height: 40px; padding: 0 14px; font-size: 14px; }
+  .bloc { padding: 16px; }
+  .fitxa { padding: 16px; }
+  .fitxa h1 { font-size: 24px; }
+  .botons .btn { flex: 1 1 140px; }
   .dia { grid-template-columns: 1fr; }
   .cap h1 { font-size: 28px; }
   .sensacions { grid-template-columns: repeat(3, minmax(0, 1fr)); }
@@ -192,7 +216,18 @@ td { padding: 10px 8px; border-bottom: 1px solid var(--fons-gris); }
 .sessio.abans { background: transparent; border: 1px dashed var(--vora-forta); border-top-width: 1px; color: #8A877F; }
 .sessio.abans .sessio-cap, .sessio.abans .sessio-detall { color: #8A877F; }
 .dia.festiu { background: repeating-linear-gradient(135deg, #ECE9E2 0 10px, #E5E2DA 10px 20px); }
-.dia.festiu .sessio { opacity: 0.65; }
+.dia.festiu .sessio:not(.anulada) { opacity: 0.65; }
 .festiu-barra { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 6px; font-size: 12.5px; font-weight: 600; color: var(--text-2); }
 .festiu-boto { align-self: flex-start; background: transparent; }
 @media (max-width: 1100px) { .festiu-barra, .festiu-boto { grid-column: 1 / -1; } }
+
+/* sessions anul·lades: creu vermella */
+.sessio.anulada { position: relative; background: #FBF3F1; border-color: #E9C3B8; border-top-color: #C62D1F; }
+.sessio.anulada .sessio-titol { color: var(--text-3); }
+.sessio.anulada .creu { position: absolute; top: 8px; right: 8px; width: 34px; height: 34px; }
+.creu path { stroke: #C62D1F; stroke-width: 3.2; stroke-linecap: round; fill: none; }
+.estat.anul, .creu-txt { color: #C62D1F; font-weight: 700; }
+.avis.anul { background: #FBF3F1; border-color: #E9C3B8; color: #7A1D12; }
+.anula-dia { display: flex; flex-direction: column; gap: 6px; }
+.anula-menu { display: flex; flex-direction: column; gap: 6px; }
+@media (max-width: 1100px) { .anula-dia { grid-column: 1 / -1; } }
