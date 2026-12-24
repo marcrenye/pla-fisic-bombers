@@ -15,6 +15,7 @@
   --mobilitat: #6B5B95;
   --prova: #B3361A;
   --descans: #8A877F;
+  --apnea: #0E7470;
   --radi: 14px;
   font-family: Inter, system-ui, sans-serif;
   color: var(--text);
@@ -237,3 +238,31 @@ td { padding: 10px 8px; border-bottom: 1px solid var(--fons-gris); }
 .btn.strava:hover { background: #E04800; }
 .avis.ok { background: #E3F1E5; border-color: #B9DCBF; color: #1E4A27; }
 .titol-bloc { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; }
+
+/* apnea */
+.xip-apnea { display: flex; flex-wrap: wrap; gap: 2px 6px; align-items: center; padding: 8px 10px; border-radius: 10px; background: #E1F0EF; color: #0B4F4C;
+  font-size: 13px; font-weight: 600; text-decoration: none; border: 1px solid #B9DAD8; }
+.xip-apnea span { font-size: 11px; font-weight: 700; letter-spacing: 0.06em; color: var(--apnea); }
+.xip-apnea.ok { background: #E3F1E5; border-color: #B9DCBF; color: #1E4A27; }
+.xip-apnea.anul { background: #FBF3F1; border-color: #E9C3B8; color: #7A1D12; text-decoration: line-through; }
+a.sessio.apnea { text-decoration: none; color: inherit; }
+a.sessio.apnea:hover { border-color: var(--apnea); }
+.buit.petit { font-size: 13px; padding: 6px 2px; }
+.avis.seguretat { background: #E1F0EF; border-color: #B9DAD8; color: #0B4F4C; display: block; line-height: 1.45; }
+.temporitzador { align-items: center; text-align: center; gap: 8px; transition: background 0.3s; }
+.temporitzador.fase-aguanta, .temporitzador.fase-lliure { background: #FFF1E8; border-color: #F2C2A4; }
+.temporitzador.fase-respira, .temporitzador.fase-descans { background: #E8F2FB; border-color: #B7CDEA; }
+.temporitzador.fase-activa { background: #F3E6C4; border-color: #E2CD8F; }
+.ap-ronda { margin: 0; font-size: 14px; font-weight: 600; color: var(--text-3); }
+.ap-fase { margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 30px; font-weight: 700; }
+.ap-temps { margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 88px; font-weight: 700; line-height: 1; font-variant-numeric: tabular-nums; }
+.ap-text { margin: 0; color: var(--text-2); max-width: 520px; min-height: 2.6em; }
+.ap-barra { width: 100%; max-width: 520px; height: 10px; border-radius: 5px; background: rgba(0,0,0,0.08); overflow: hidden; }
+.ap-barra i { display: block; height: 100%; width: 0; background: var(--apnea); transition: width 0.2s linear; }
+.temporitzador .botons { width: 100%; max-width: 520px; }
+.btn.perill { background: #C2410C; border-color: #C2410C; color: #fff; }
+.ap-llista { margin: 0; padding-left: 22px; display: flex; flex-direction: column; gap: 6px; font-size: 15px; }
+.ap-llista .ok { color: var(--ok); } .ap-llista .ko { color: #C62D1F; }
+.ap-consells { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 6px; font-size: 14px; color: var(--text-2); line-height: 1.45; }
+@media (max-width: 1100px) { .xip-apnea { grid-column: 1 / -1; } .apnea-setmana .dia { grid-template-columns: 1fr; } }
+@media (max-width: 600px) { .menu a { padding: 10px 4px; font-size: 14px; } .ap-temps { font-size: 72px; } }

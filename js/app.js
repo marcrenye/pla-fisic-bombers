@@ -1,8 +1,9 @@
 import { store } from './store.js';
 import { drive } from './drive.js';
 import { strava } from './strava.js';
+import { creaApnea } from './apnea.js';
 
-const VERSIO = '1.10';
+const VERSIO = '1.11';
 const $app = document.getElementById('app');
 let pla = null;
 let obert = null;            // sessió amb el panell «Canviar» obert (clau data|franja)
@@ -294,6 +295,7 @@ function vistaSetmana(n) {
       ${botoFestiu(d)}
       ${targetaSessio(d, 'mati')}
       ${targetaSessio(d, 'tarda')}
+      ${apnea.xip(d.data)}
     </section>`).join('')}
   </div>
   <div class="resum">
@@ -380,6 +382,7 @@ const MARQUES = [
   { id: 'crol100', nom: '100 m crol sense impuls', unitat: 'temps', millor: 'min' },
   { id: 'cinquanta', nom: 'Millor 50 m (sèries)', unitat: 'temps', millor: 'min' },
   { id: 'calaix', nom: 'Volta del circuit de calaix', unitat: 'temps', millor: 'min' },
+  { id: 'apnea', nom: 'Apnea en sec (màxim, segons)', unitat: '', millor: 'max' },
 ];
 
 function vistaEvolucio() {
@@ -501,6 +504,11 @@ function render() {
   if (vista === 'dia' && a) html = vistaDia(a, b === 'tarda' ? 'tarda' : 'mati');
   else if (vista === 'evolucio') html = vistaEvolucio();
   else if (vista === 'dades') html = vistaDades();
+  else if (vista === 'apnea' && a) html = apnea.vistaSessio(a);
+  else if (vista === 'apnea-setmana' || vista === 'apnea') {
+    const n = Math.min(Math.max(Number(a) || setmanaDe(avui()), 1), pla.setmanes.length);
+    html = apnea.vistaSetmana(n);
+  }
   else {
     const n = Math.min(Math.max(Number(a) || setmanaDe(avui()), 1), pla.setmanes.length);
     html = vistaSetmana(n);
@@ -512,7 +520,8 @@ function render() {
     if (elAvui && window.innerWidth <= 600 && !obert && !intercanvi && !render.fet) { elAvui.scrollIntoView({ block: 'start' }); window.scrollBy(0, -100); }
     render.fet = true;
   }
-  document.querySelectorAll('.menu a').forEach((el) => el.classList.toggle('actiu', el.dataset.vista === (vista || 'setmana')));
+  const actiu = !vista || vista === 'dia' ? 'setmana' : vista.startsWith('apnea') ? 'apnea' : vista;
+  document.querySelectorAll('.menu a').forEach((el) => el.classList.toggle('actiu', el.dataset.vista === actiu));
   pintaEstatDrive();
 }
 
@@ -525,6 +534,8 @@ function pintaEstatDrive() {
   el.className = 'pastilla ' + (e.classe || '');
 }
 
+const apnea = creaApnea({ store, esc, dataTxt, avui, pla: () => pla, render });
+
 // ---------- esdeveniments ----------
 document.addEventListener('click', async (ev) => {
   const el = ev.target.closest('[data-accio]');
@@ -533,6 +544,7 @@ document.addEventListener('click', async (ev) => {
   }
   if (!el || el.tagName === 'INPUT') return;
   const { accio, clau, id } = el.dataset;
+  if (accio.startsWith('apnea-') && apnea.accio(accio, el)) return;
   if (accio === 'obre') { obert = obert === clau ? null : clau; render(); }
   else if (accio === 'opcio') { const [d, f] = clau.split('|'); aplicaOpcio(d, f, id); render(); }
   else if (accio === 'opcio-dia') {
@@ -600,7 +612,7 @@ document.addEventListener('submit', (ev) => {
   render();
 });
 
-window.addEventListener('hashchange', () => { obert = null; menuAnula = null; missatgeStrava = null; render.fet = false; window.scrollTo(0, 0); render(); });
+window.addEventListener('hashchange', () => { apnea.atura(); obert = null; menuAnula = null; missatgeStrava = null; render.fet = false; window.scrollTo(0, 0); render(); });
 store.enCanvi((origen) => { if (origen === 'fusio') render(); });
 drive.enEstat(pintaEstatDrive);
 
