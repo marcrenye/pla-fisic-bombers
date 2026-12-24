@@ -3,13 +3,15 @@ import { drive } from './drive.js';
 import { strava } from './strava.js';
 import { creaApnea } from './apnea.js';
 import { exercicisDelPas, dibuixos } from './exercicis.js';
+import { iniciaArrossegar } from './arrossega.js';
 
-const VERSIO = '1.16';
+const VERSIO = '1.17';
 const $app = document.getElementById('app');
 let pla = null;
 let obert = null;            // sessió amb el panell «Canviar» obert (clau data|franja)
 let intercanvi = null;       // sessió que s'està intercanviant
-let menuAnula = null;        // dia amb el menú «Anul·lar» obert
+let menuAnula = null;
+let missatgeMou = null;      // avís després d'arrossegar una sessió        // dia amb el menú «Anul·lar» obert
 
 // ---------- utilitats ----------
 const MESOS = ['gen', 'feb', 'març', 'abr', 'maig', 'juny', 'jul', 'ag', 'set', 'oct', 'nov', 'des'];
@@ -177,8 +179,9 @@ function targetaSessio(d, franja) {
     </article>`;
   }
   if (d.abans) return `<article class="sessio abans"><div class="sessio-cos"><div class="sessio-cap"><span>${FRANGES[franja]}</span></div><p class="sessio-detall">Abans de començar el pla</p></div></article>`;
+  const mobil = !feta(d.data, franja) && s.tipus !== 'descans' && !intercanvi;
   return `
-  <article class="sessio ${s.tipus}" style="--c:${t.color}">
+  <article class="sessio ${s.tipus}" style="--c:${t.color}" data-desti="${clau}" ${mobil ? `data-arrossega="${clau}"` : ''}>
     ${capcal(s.tipus, franja, s)}
     <div class="sessio-cos">
     <a class="sessio-titol" href="#/dia/${d.data}/${franja}">${esc(s.titol)}</a>
@@ -317,13 +320,15 @@ function vistaSetmana(n) {
       </nav>
     </div>
   </header>
+  <p class="ajuda pista-arrossega">Per moure una sessió, mantén-la premuda i arrossega-la a un altre dia. Si la portes a «Setmana següent», canvia de setmana.</p>
   ${intercanvi ? `<div class="avis info">Tria a quina sessió vols posar «${esc(sessio(...intercanvi.split('|')).titol)}» i prem <strong>Posar aquí</strong>. <button class="btn petit" data-accio="cancela">Cancel·lar</button></div>` : ''}
   ${av.map((a) => `<div class="avis">${esc(a)}</div>`).join('')}
   ${avisStrava()}
+  ${missatgeMou ? `<div class="avis ${missatgeMou.cls}">${esc(missatgeMou.text)}</div>` : ''}
   ${strava.configurat() && strava.connectat() && s.inici <= avui() ? `<div class="botons"><button class="btn strava" data-accio="strava-setmana" data-setmana="${s.num}">Importar la setmana de l'Strava</button></div>` : ''}
   <div class="setmana">
     ${s.dies.map((d) => `
-    <section class="dia ${d.data === avui() ? 'es-avui' : ''} ${d.abans ? 'abans' : ''} ${esFestiu(d.data) ? 'festiu' : ''}">
+    <section class="dia ${d.data === avui() ? 'es-avui' : ''} ${d.abans ? 'abans' : ''} ${esFestiu(d.data) ? 'festiu' : ''}" ${d.abans ? '' : `data-dia="${d.data}"`}>
       <h2>${d.nom} <span>${dataTxt(d.data)}</span></h2>
       ${botoFestiu(d)}
       ${targetaSessio(d, 'mati')}
@@ -590,6 +595,29 @@ function pintaEstatDrive() {
 
 const apnea = creaApnea({ store, esc, dataTxt, avui, pla: () => pla, render });
 
+// Arrossegar sessions entre dies i setmanes
+const nomDia = (data) => { const d = dia(data); return d ? `${d.nom.toLowerCase()} ${dataTxt(data)}` : dataTxt(data); };
+const arrossegar = iniciaArrossegar({
+  setmanaActual: () => { const [, v, a] = (location.hash || '').split('/'); return v === 'setmana' && Number(a) ? Number(a) : setmanaDe(avui()); },
+  canviaSetmana: (n) => { if (n >= 1 && n <= pla.setmanes.length) location.hash = `#/setmana/${n}`; },
+  enDeixar(origen, desti) {
+    if (origen.startsWith('apnea|')) {
+      const [, d1] = origen.split('|'); const [, d2] = desti.split('|');
+      missatgeMou = apnea.mou(d1, d2) ? { text: `Apnea moguda al ${nomDia(d2)}.`, cls: 'ok' } : { text: 'Aquesta apnea ja està feta i no es pot moure.', cls: '' };
+    } else {
+      const [d2, f2] = desti.split('|');
+      if (feta(d2, f2)) { missatgeMou = { text: 'Allà hi ha una sessió ja feta: no s\'hi pot posar res.', cls: '' }; }
+      else if (anulada(d2, f2)) { missatgeMou = { text: 'Aquell lloc està anul·lat: recupera\'l abans de moure-hi una sessió.', cls: '' }; }
+      else {
+        const hiHavia = sessio(d2, f2);
+        intercanvi = origen; fesIntercanvi(desti);
+        missatgeMou = { text: `Sessió moguda al ${nomDia(d2)} (${FRANGES[f2].toLowerCase()})${hiHavia.tipus !== 'descans' ? `; «${hiHavia.titol}» passa al seu lloc` : ''}.`, cls: 'ok' };
+      }
+    }
+    render();
+  },
+});
+
 // ---------- esdeveniments ----------
 document.addEventListener('click', async (ev) => {
   const el = ev.target.closest('[data-accio]');
@@ -673,7 +701,7 @@ document.addEventListener('submit', (ev) => {
   render();
 });
 
-window.addEventListener('hashchange', () => { apnea.atura(); obert = null; menuAnula = null; missatgeStrava = null; render.fet = false; window.scrollTo(0, 0); render(); });
+window.addEventListener('hashchange', () => { if (!arrossegar?.arrossegant()) missatgeMou = null; apnea.atura(); obert = null; menuAnula = null; missatgeStrava = null; render.fet = false; window.scrollTo(0, 0); render(); });
 store.enCanvi((origen) => { if (origen === 'fusio') render(); });
 drive.enEstat(pintaEstatDrive);
 

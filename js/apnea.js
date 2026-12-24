@@ -15,7 +15,21 @@ export function creaApnea(ctx) {
   const { store, esc, dataTxt, avui, pla, render } = ctx;
 
   // ---------- calendari ----------
+  // Si l'has moguda d'un dia a un altre, mana el canvi
   function definicio(data) {
+    const o = store.llegeix('apneamou', data);
+    if (o) return o.def || null;
+    return definicioBase(data);
+  }
+  function mou(origen, desti) {
+    if (registre(origen)?.feta || registre(desti)?.feta) return false;
+    const d1 = definicio(origen), d2 = definicio(desti);
+    store.posa('apneamou', desti, { def: d1 });
+    store.posa('apneamou', origen, { def: d2 || null });
+    return true;
+  }
+
+  function definicioBase(data) {
     const p = pla();
     const set = p.setmanes.find((s) => s.dies.some((d) => d.data === data));
     if (!set) return null;
@@ -129,7 +143,8 @@ export function creaApnea(ctx) {
     if (!def) return '';
     const e = estat(data);
     const max = maxActual(data);
-    return `<a class="sessio-apnea ${e.cls}" href="#/apnea/${data}">
+    const mobil = e.cls !== 'ok' && e.cls !== 'anul';
+    return `<a class="sessio-apnea ${e.cls}" href="#/apnea/${data}" ${mobil ? `data-arrossega="apnea|${data}"` : ''}>
       <span class="apnea-cap"><span>APNEA · NIT</span>${e.cls === 'anul' ? '<span aria-hidden="true">✕</span>' : e.cls === 'ok' ? '<span>✓</span>' : ''}</span>
       <span class="apnea-cos">
         <strong>${e.cls === 'anul' ? `<s>${esc(NOMS[def.tipus])}</s>` : esc(NOMS[def.tipus])}</strong>
@@ -325,5 +340,5 @@ export function creaApnea(ctx) {
   const enMarxa = () => Boolean(t);
   const atura = () => { if (t) acaba(true); };
 
-  return { vistaSessio, xip, accio, enMarxa, atura, definicio, maxActual };
+  return { vistaSessio, xip, accio, enMarxa, atura, definicio, maxActual, mou };
 }

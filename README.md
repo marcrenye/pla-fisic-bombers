@@ -7,7 +7,7 @@ Calendari d'entrenament per a la prova física de l'oposició de Bombers de la G
 ## Què fa
 
 - **Setmana:** el pla de 13 setmanes (del 21/12/2026 al 20/03/2027; comença el 24/12, els dies d'abans surten en gris), amb el matí (cursa o piscina) i la tarda (força) de cada dia.
-  Cada sessió es pot **canviar** (fa sol → cursa, plou → piscina), **intercanviar** amb una altra de la setmana o saltar. Es pot anul·lar tot un dia, només el matí o només la tarda (queda amb una creu vermella) i recuperar-ho després.
+  Cada sessió es pot **canviar** (fa sol → cursa, plou → piscina), **intercanviar** amb una altra de la setmana o saltar. També es poden **arrossegar**: mantenint premuda una sessió (o l'apnea) es mou a un altre dia o, deixant-la un moment sobre «Setmana següent/anterior», a una altra setmana. Es pot anul·lar tot un dia, només el matí o només la tarda (queda amb una creu vermella) i recuperar-ho després.
   L'app avisa si queden dues sessions dures de cames en dies seguits.
 - **Sessió del dia:** els passos per marcar, el registre (durada, distància, FC mitjana, sensacions, notes) i la FC en repòs.
 - **Apnea:** pla d'apnea en sec per fer a casa (taules de CO₂ i d'O₂, apnea caminant i després d'esforç), dins del mateix calendari (franja «Apnea · nit», amb capçalera verda) i temporitzador guiat amb so i vibració. Els tests de les setmanes 1, 4, 7 i 10 ajusten els temps de les taules.
@@ -24,6 +24,7 @@ Calendari d'entrenament per a la prova física de l'oposició de Bombers de la G
 | `js/store.js` | Dades de l'usuari (navegador) i fusió entre dispositius |
 | `js/drive.js` | Sincronització amb Google Drive |
 | `js/exercicis.js` | Dibuixos (figura de pals, inici → final) i consells de cada exercici de força |
+| `js/arrossega.js` | Arrossegar sessions entre dies i setmanes (tàctil i ratolí) |
 | `js/apnea.js` | Pla d'apnea en sec i temporitzador |
 | `js/strava.js` | Connexió amb l'Strava (a través de `worker/strava-worker.js`) |
 | `js/config.js` | Client de Google i nom del fitxer de Drive |
