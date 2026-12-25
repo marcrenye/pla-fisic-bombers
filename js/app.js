@@ -5,7 +5,7 @@ import { creaApnea } from './apnea.js';
 import { exercicisDelPas, dibuixos } from './exercicis.js';
 import { iniciaArrossegar } from './arrossega.js';
 
-const VERSIO = '1.17';
+const VERSIO = '1.18';
 const $app = document.getElementById('app');
 let pla = null;
 let obert = null;            // sessió amb el panell «Canviar» obert (clau data|franja)
@@ -181,9 +181,10 @@ function targetaSessio(d, franja) {
   if (d.abans) return `<article class="sessio abans"><div class="sessio-cos"><div class="sessio-cap"><span>${FRANGES[franja]}</span></div><p class="sessio-detall">Abans de començar el pla</p></div></article>`;
   const mobil = !feta(d.data, franja) && s.tipus !== 'descans' && !intercanvi;
   return `
-  <article class="sessio ${s.tipus}" style="--c:${t.color}" data-desti="${clau}" ${mobil ? `data-arrossega="${clau}"` : ''}>
+  <article class="sessio ${s.tipus} ${feta(d.data, franja) ? 'feta' : ''}" style="--c:${t.color}" data-desti="${clau}" ${mobil ? `data-arrossega="${clau}"` : ''}>
     ${capcal(s.tipus, franja, s)}
     <div class="sessio-cos">
+    ${feta(d.data, franja) && s.tipus !== 'descans' ? '<svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5L9.5 18L20 6"/></svg>' : ''}
     <a class="sessio-titol" href="#/dia/${d.data}/${franja}">${esc(s.titol)}</a>
     ${s.detall ? `<p class="sessio-detall">${esc(s.detall)}</p>` : ''}
     ${s.canviada ? `<p class="canviada">Canviada · abans: ${esc(s.original.titol)}</p>` : ''}

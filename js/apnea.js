@@ -147,6 +147,7 @@ export function creaApnea(ctx) {
     return `<a class="sessio-apnea ${e.cls}" href="#/apnea/${data}" ${mobil ? `data-arrossega="apnea|${data}"` : ''}>
       <span class="apnea-cap"><span>APNEA · NIT</span>${e.cls === 'anul' ? '<span aria-hidden="true">✕</span>' : e.cls === 'ok' ? '<span>✓</span>' : ''}</span>
       <span class="apnea-cos">
+        ${e.cls === 'ok' ? '<svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5L9.5 18L20 6"/></svg>' : e.cls === 'anul' ? '<svg class="creu" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5L19 19M19 5L5 19"/></svg>' : ''}
         <strong>${e.cls === 'anul' ? `<s>${esc(NOMS[def.tipus])}</s>` : esc(NOMS[def.tipus])}</strong>
         <span class="sessio-detall">${esc(resum(def, max))}</span>
         <span class="estat ${e.cls}">${e.txt}</span>

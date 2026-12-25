@@ -351,3 +351,14 @@ body.arrossegant, body.arrossegant * { cursor: grabbing !important; -webkit-user
 .zona-setmana.anterior { top: 0; } .zona-setmana.seguent { bottom: 0; }
 .zona-setmana.activa { background: var(--piscina); }
 .pista-arrossega { margin-top: -6px; }
+
+/* sessions fetes: tic verd gran */
+.sessio-cos, .apnea-cos { position: relative; }
+.tick { position: absolute; top: 8px; right: 8px; width: 38px; height: 38px; }
+.tick path { stroke: #2F8A3E; stroke-width: 3.4; stroke-linecap: round; stroke-linejoin: round; fill: none; }
+.sessio.feta { border-color: #9FCFA8; }
+.sessio.feta .sessio-cos { background: #F2F9F3; }
+.sessio.feta .sessio-titol, .sessio.feta .sessio-detall { padding-right: 40px; }
+.sessio-apnea .creu { position: absolute; top: 8px; right: 8px; width: 34px; height: 34px; }
+.sessio-apnea.ok strong, .sessio-apnea.anul strong { padding-right: 40px; }
+.sessio.anulada .creu { top: 8px; }
