@@ -5,7 +5,7 @@ import { creaApnea } from './apnea.js';
 import { exercicisDelPas, dibuixos } from './exercicis.js';
 import { iniciaArrossegar } from './arrossega.js';
 
-const VERSIO = '1.22';
+const VERSIO = '1.23';
 const $app = document.getElementById('app');
 let pla = null;
 let obert = null;            // sessió amb el panell «Canviar» obert (clau data|franja)
@@ -306,14 +306,35 @@ function creatina(data) {
   const dosi = data <= CREATINA_CARREGA_FINS ? { g: '5 g', txt: 'un cacet i mig' } : { g: '3,5 g', txt: 'un cacet' };
   return { ...dosi, presa: !!store.llegeix('creatina', data) };
 }
+const BETA_INICI = '2027-01-01';
+const BETA_FI = '2027-03-31';
+const COMPRA_BETA = '2027-01-15';
+function xipSuplement({ accio, data, presa, titol, detall, cls = '' }) {
+  const pot = data <= avui();
+  return `<button class="xip-sup ${cls} ${presa ? 'presa' : ''}" type="button" data-accio="${accio}" data-data="${data}" ${pot ? '' : 'disabled'} aria-pressed="${presa}">
+    <span class="caixa" aria-hidden="true">${presa ? '✓' : ''}</span>
+    <span><strong>${titol}</strong> <small>${detall}</small></span>
+  </button>`;
+}
 function xipCreatina(data) {
   const c = creatina(data);
-  if (!c) return '';
-  const pot = data <= avui();
-  return `<button class="xip-creatina ${c.presa ? 'presa' : ''}" type="button" data-accio="creatina" data-data="${data}" ${pot ? '' : 'disabled'} aria-pressed="${c.presa}">
-    <span class="caixa" aria-hidden="true">${c.presa ? '✓' : ''}</span>
-    <span><strong>Creatina ${c.g}</strong> <small>${c.txt}</small></span>
-  </button>`;
+  const xips = [];
+  if (c) xips.push(xipSuplement({ accio: 'creatina', data, presa: c.presa, titol: `Creatina ${c.g}`, detall: c.txt }));
+  if (data >= BETA_INICI && data <= BETA_FI) {
+    ['esmorzar', 'sopar'].forEach((m) => xips.push(xipSuplement({ accio: `beta-${m}`, data, presa: !!store.llegeix('betaalanina', `${data}|${m}`),
+      titol: 'Beta-alanina', detall: `${m} · 2`, cls: 'beta' })));
+  }
+  if (data === COMPRA_BETA) {
+    const fet = !!store.llegeix('recordatoris', 'compra-beta');
+    xips.push(`<button class="xip-sup compra ${fet ? 'presa' : ''}" type="button" data-accio="compra-beta" aria-pressed="${fet}">
+      <span class="caixa" aria-hidden="true">${fet ? '✓' : ''}</span><span><strong>Comprar 2 pots de beta-alanina</strong> <small>el primer s'acaba el 30 de gener</small></span></button>`);
+  }
+  return xips.length ? `<div class="suplements">${xips.join('')}</div>` : '';
+}
+function avisCompra() {
+  if (avui() < COMPRA_BETA || avui() > '2027-01-30' || store.llegeix('recordatoris', 'compra-beta')) return '';
+  return `<div class="avis"><span>🛒 <strong>Recordatori:</strong> compra 2 pots més de beta-alanina (Crown Slow Absorption, 120 pastilles). El primer s'acaba el 30 de gener.</span>
+    <button class="btn petit" data-accio="compra-beta">Ja els he comprat</button></div>`;
 }
 
 function vistaSetmana(n) {
@@ -341,6 +362,7 @@ function vistaSetmana(n) {
   </header>
   <p class="ajuda pista-arrossega">Per moure una sessió, mantén-la premuda i arrossega-la a un altre dia. Si la portes a «Setmana següent», canvia de setmana.</p>
   ${intercanvi ? `<div class="avis info">Tria a quina sessió vols posar «${esc(sessio(...intercanvi.split('|')).titol)}» i prem <strong>Posar aquí</strong>. <button class="btn petit" data-accio="cancela">Cancel·lar</button></div>` : ''}
+  ${avisCompra()}
   ${av.map((a) => `<div class="avis">${esc(a)}</div>`).join('')}
   ${avisStrava()}
   ${missatgeMou ? `<div class="avis ${missatgeMou.cls}">${esc(missatgeMou.text)}</div>` : ''}
@@ -362,7 +384,10 @@ function vistaSetmana(n) {
     <div class="xifra"><span>Millor apnea en sec</span><strong>${apnea.maxActual() ? `${apnea.maxActual()}″` : '—'}</strong><small>Els tests d'apnea ajusten les taules soles.</small></div>
     ${(() => { const dies = s.dies.filter((d) => creatina(d.data) && d.data <= avui()); if (!dies.length) return '';
       const preses = dies.filter((d) => creatina(d.data).presa).length;
-      return `<div class="xifra"><span>Creatina</span><strong>${preses} / ${dies.length} dies</strong><small>${avui() <= CREATINA_CARREGA_FINS ? `Fins al ${dataTxt(CREATINA_CARREGA_FINS)}, 5 g al dia. Després, 3,5 g.` : '3,5 g al dia (un cacet), també el dia de la prova.'}</small></div>`; })()}
+      const betaDies = dies.filter((d) => d.data >= BETA_INICI);
+      const betaPreses = betaDies.reduce((a, d) => a + ['esmorzar', 'sopar'].filter((m) => store.llegeix('betaalanina', `${d.data}|${m}`)).length, 0);
+      const betaTxt = betaDies.length ? ` · Beta-alanina ${betaPreses} / ${betaDies.length * 2} preses` : '';
+      return `<div class="xifra"><span>Suplements</span><strong>Creatina ${preses} / ${dies.length} dies</strong><small>${betaTxt ? betaTxt.slice(3) + '. ' : ''}${avui() <= CREATINA_CARREGA_FINS ? `Fins al ${dataTxt(CREATINA_CARREGA_FINS)}, 5 g al dia. Després, 3,5 g.` : '3,5 g al dia (un cacet), també el dia de la prova.'}</small></div>`; })()}
     <div class="xifra"><span>FC en repòs avui</span><strong>${store.llegeix('repos', avui())?.valor ?? '—'} ppm</strong><small><a href="#/dia/${avui()}/mati">Apunta-la a la sessió del matí</a></small></div>
   </div>`;
 }
@@ -740,6 +765,15 @@ document.addEventListener('click', async (ev) => {
   else if (accio === 'creatina') {
     const dd = el.dataset.data;
     if (store.llegeix('creatina', dd)) store.esborra('creatina', dd); else store.posa('creatina', dd, { presa: true });
+    render();
+  }
+  else if (accio === 'beta-esmorzar' || accio === 'beta-sopar') {
+    const k = `${el.dataset.data}|${accio.slice(5)}`;
+    if (store.llegeix('betaalanina', k)) store.esborra('betaalanina', k); else store.posa('betaalanina', k, { presa: true });
+    render();
+  }
+  else if (accio === 'compra-beta') {
+    if (store.llegeix('recordatoris', 'compra-beta')) store.esborra('recordatoris', 'compra-beta'); else store.posa('recordatoris', 'compra-beta', { fet: true });
     render();
   }
   else if (accio === 'esborra-pes') { if (confirm('Vols esborrar aquesta pesada?')) { store.esborra('pes', el.dataset.data); render(); } }
