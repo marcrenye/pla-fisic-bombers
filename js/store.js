@@ -6,7 +6,7 @@
 const CLAU = 'pfb-dades-v1';
 
 function buit() {
-  return { v: 1, canvis: {}, registre: {}, repos: {}, tests: {}, marques: {}, festius: {}, apnea: {}, apneamou: {}, pes: {}, creatina: {}, betaalanina: {}, recordatoris: {}, actualitzat: 0 };
+  return { v: 1, canvis: {}, registre: {}, repos: {}, tests: {}, marques: {}, festius: {}, apnea: {}, apneamou: {}, pes: {}, creatina: {}, betaalanina: {}, recordatoris: {}, descansos: {}, actualitzat: 0 };
 }
 
 let dades = carrega();
@@ -32,23 +32,23 @@ export const store = {
 
   // Posa una entrada en un mapa de primer nivell (o de segon, per a `marques`).
   posa(mapa, clau, valor, submapa) {
-    const desti = submapa ? (dades[mapa][submapa] ||= {}) : dades[mapa];
+    const desti = submapa ? ((dades[mapa] ||= {})[submapa] ||= {}) : (dades[mapa] ||= {});
     desti[clau] = { ...valor, ts: Date.now() };
     desa('local');
   },
   esborra(mapa, clau, submapa) {
-    const desti = submapa ? (dades[mapa][submapa] ||= {}) : dades[mapa];
+    const desti = submapa ? ((dades[mapa] ||= {})[submapa] ||= {}) : (dades[mapa] ||= {});
     desti[clau] = { esborrat: true, ts: Date.now() };
     desa('local');
   },
   // Llegeix una entrada (null si no hi és o està esborrada).
   llegeix(mapa, clau, submapa) {
-    const font = submapa ? (dades[mapa][submapa] || {}) : dades[mapa];
+    const font = submapa ? ((dades[mapa] || {})[submapa] || {}) : (dades[mapa] || {});
     const e = font[clau];
     return e && !e.esborrat ? e : null;
   },
   entrades(mapa, submapa) {
-    const font = submapa ? (dades[mapa][submapa] || {}) : dades[mapa];
+    const font = submapa ? ((dades[mapa] || {})[submapa] || {}) : (dades[mapa] || {});
     return Object.entries(font).filter(([, e]) => e && !e.esborrat);
   },
 

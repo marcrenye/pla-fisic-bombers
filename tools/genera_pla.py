@@ -39,6 +39,43 @@ def sessio(tipus, dur, titol, detall, passos=None, test=False):
             "passos": passos or [], "test": test}
 
 
+def ex(id, nom, series, objectiu, pas, unitat="reps", costat=None, tipus="principal", pes=True, segons=None):
+    """Un exercici de força per al comptador guiat de l'app."""
+    d = {"id": id, "nom": nom, "series": series, "objectiu": objectiu, "pas": pas,
+         "unitat": unitat, "tipus": tipus, "pes": pes}
+    if costat:
+        d["costat"] = costat
+    if segons:
+        d["segons"] = segons
+    return d
+
+
+def series(*exs):
+    return {"mode": "series", "exercicis": list(exs)}
+
+
+def circuit(voltes, descans, *exs, cronometra=False, nota=""):
+    return {"mode": "circuit", "voltes": int(voltes), "descansVolta": descans, "cronometra": cronometra,
+            "nota": nota, "exercicis": list(exs)}
+
+
+def amb(s, estructura):
+    s["forca"] = estructura
+    return s
+
+
+def circuit_calaix(voltes, descans, pas_unic=False):
+    p = (lambda n: 0) if pas_unic else (lambda n: n)
+    return circuit(voltes, descans,
+                   ex("discos", "Transport de 2 discos de 10 kg", 1, "40 m", p(1), unitat="dist", pes=False),
+                   ex("calaix", "Pujades al calaix", 1, "10", p(1), pes=False),
+                   ex("granger", "Transport de 2 manuelles a la mà", 1, "40 m", p(2), unitat="dist", pes=False),
+                   ex("calaix", "Pujades al calaix", 1, "10", p(2), pes=False),
+                   ex("gateig", "Gateig", 1, "10 m", p(3) if not pas_unic else 0, unitat="dist", pes=False),
+                   ex("esprint", "Esprint", 1, "9 m", p(3) if not pas_unic else 0, unitat="dist", pes=False),
+                   cronometra=True, nota="Amb l'armilla de 10 kg posada tota l'estona")
+
+
 ESC_CURSA = "Escalfament · 15′: trot suau en Z1 i 4 acceleracions de 15″"
 CALMA = "Tornada a la calma · 10′ suau i estiraments"
 ESC_PISCINA = "Escalfament · 400 m suaus"
@@ -105,49 +142,68 @@ def piscina_int(s):
 
 def forca(s, quina):
     if s <= 4:
-        reps = "3-4 × 8-10"
+        reps, sr = "3-4 × 8-10", (3 if s <= 2 else 4, "8-10")
     elif s <= 8:
-        reps = "4 × 5-6, més pes"
+        reps, sr = "4 × 5-6, més pes", (4, "5-6")
     elif s <= 10:
-        reps = "3 × 5"
+        reps, sr = "3 × 5", (3, "5")
     else:
-        reps = "lleugera, 2 × 5"
+        reps, sr = "lleugera, 2 × 5", (2, "5")
     if s in DESCARREGA:
-        reps = "2 × 8, pes moderat"
+        reps, sr = "2 × 8, pes moderat", (2, "8")
+    n, obj = sr
     if quina == "A":
-        return sessio("forca", True, "Força A · Calaix i cames", reps,
-                      ["Pujades al calaix amb armilla i 2 manuelles (de 2 × 10 a 2 × 12 kg) · 4 × 10 per cama",
-                       f"Esquat búlgar amb manuelles · {reps}",
-                       f"Pes mort romanès amb manuelles · {reps}",
-                       "Passeig del granger amb 2 manuelles pesades · 4 × 40 m",
-                       "Planxa · 3 × 45″"])
+        return amb(sessio("forca", True, "Força A · Calaix i cames", reps,
+                          ["Pujades al calaix amb armilla i 2 manuelles (de 2 × 10 a 2 × 12 kg) · 4 × 10 per cama",
+                           f"Esquat búlgar amb manuelles · {reps}",
+                           f"Pes mort romanès amb manuelles · {reps}",
+                           "Passeig del granger amb 2 manuelles pesades · 4 × 40 m",
+                           "Planxa · 3 × 45″"]),
+                   series(ex("calaix", "Pujades al calaix amb armilla i 2 manuelles", 4, "10 per cama", 0, costat="cama"),
+                          ex("bulgar", "Esquat búlgar amb manuelles", n, obj, 1, costat="cama"),
+                          ex("pesmort", "Pes mort romanès amb manuelles", n, obj, 2),
+                          ex("granger", "Passeig del granger amb 2 manuelles pesades", 4, "40 m", 3, unitat="dist"),
+                          ex("planxa", "Planxa", 3, "45″", 4, unitat="temps", segons=45, tipus="accessori", pes=False)))
     if quina == "B":
-        return sessio("forca", False, "Força B · Braços", reps,
-                      ["Dominades · 4 sèries de 2 menys del màxim (o negatives de 5″)",
-                       f"Jaló al pit a la politja · {reps}",
-                       f"Rem amb manuella · {reps} per braç",
-                       f"Press banca amb manuelles o fons · {reps}",
-                       "Rotació externa d'espatlla a la politja · 2 × 15"])
+        return amb(sessio("forca", False, "Força B · Braços", reps,
+                          ["Dominades · 4 sèries de 2 menys del màxim (o negatives de 5″)",
+                           f"Jaló al pit a la politja · {reps}",
+                           f"Rem amb manuella · {reps} per braç",
+                           f"Press banca amb manuelles o fons · {reps}",
+                           "Rotació externa d'espatlla a la politja · 2 × 15"]),
+                   series(ex("dominades", "Dominades", 4, "2 menys del màxim (o negatives de 5″)", 0, pes=False),
+                          ex("jalo", "Jaló al pit a la politja", n, obj, 1),
+                          ex("rem", "Rem amb manuella", n, obj, 2, costat="braç"),
+                          ex("press", "Press banca amb manuelles", n, obj, 3),
+                          ex("rotacio", "Rotació externa d'espatlla a la politja", 2, "15", 4, costat="braç", tipus="accessori")))
     if quina == "B2":
         voltes = "2" if s in DESCARREGA or s >= 11 else "3"
-        return sessio("forca", False, "Força B2 · Braços (resistència)", f"Circuit, {voltes} voltes",
-                      [f"Circuit {voltes} voltes, 2′ entre voltes:",
-                       "12 jalons amb braços estirats a la politja (gest de la braçada)",
-                       "15 extensions de tríceps a la politja",
-                       "12 rems amb manuella · 10 flexions · 30″ de planxa lateral per costat"])
+        return amb(sessio("forca", False, "Força B2 · Braços (resistència)", f"Circuit, {voltes} voltes",
+                          [f"Circuit {voltes} voltes, 2′ entre voltes:",
+                           "12 jalons amb braços estirats a la politja (gest de la braçada)",
+                           "15 extensions de tríceps a la politja",
+                           "12 rems amb manuella · 10 flexions · 30″ de planxa lateral per costat"]),
+                   circuit(voltes, 120,
+                           ex("jalobracos", "Jalons amb els braços estirats a la politja", 1, "12", 1),
+                           ex("triceps", "Extensions de tríceps a la politja", 1, "15", 2),
+                           ex("rem", "Rems amb manuella", 1, "12 per braç", 3, costat="braç"),
+                           ex("flexions", "Flexions", 1, "10", 3, pes=False),
+                           ex("planxalat", "Planxa lateral", 1, "30″ per costat", 3, unitat="temps", segons=30, costat="costat", pes=False)))
     # C: circuit de calaix
     if s in (9, 10):
-        return sessio("forca", True, "Força C · Circuit sencer", "Exercici 2 sense trineu, 2 cops cronometrat",
-                      ["Amb l'armilla de 10 kg: 40 m discos + 10 calaix + 40 m manuelles + 10 calaix + 10 m gateig + esprint 9 m",
-                       "2 cops, 4′ de descans. Apunta el temps de cada volta"])
+        return amb(sessio("forca", True, "Força C · Circuit sencer", "Exercici 2 sense trineu, 2 cops cronometrat",
+                          ["Amb l'armilla de 10 kg: 40 m discos + 10 calaix + 40 m manuelles + 10 calaix + 10 m gateig + esprint 9 m",
+                           "2 cops, 4′ de descans. Apunta el temps de cada volta"]),
+                   circuit_calaix(2, 240, pas_unic=True))
     voltes = {4: "3", 8: "3", 11: "2", 12: "0"}.get(s, "4")
     if voltes == "0":
         return sessio("descans", False, "Descans", "Afinament: res dur")
-    return sessio("forca", True, "Força C · Circuit calaix", f"Exercici 2 sense trineu, {voltes} voltes",
-                  [f"Amb l'armilla de 10 kg, {voltes} voltes amb 3′ de descans:",
-                   "40 m amb 2 discos de 10 kg sota les aixelles · 10 pujades al calaix",
-                   "40 m amb 2 manuelles a la mà · 10 pujades al calaix",
-                   "10 m de gateig · esprint de 9 m. Cronometra cada volta"])
+    return amb(sessio("forca", True, "Força C · Circuit calaix", f"Exercici 2 sense trineu, {voltes} voltes",
+                      [f"Amb l'armilla de 10 kg, {voltes} voltes amb 3′ de descans:",
+                       "40 m amb 2 discos de 10 kg sota les aixelles · 10 pujades al calaix",
+                       "40 m amb 2 manuelles a la mà · 10 pujades al calaix",
+                       "10 m de gateig · esprint de 9 m. Cronometra cada volta"]),
+               circuit_calaix(voltes, 180))
 
 
 def mobilitat():
@@ -198,18 +254,29 @@ def nomes_crol(s):
 def forca_casa(s):
     """Força B i B2 només amb manuelles i banc (sense estació de dominades ni politja)."""
     if s["titol"].startswith("Força B2"):
-        return sessio("forca", False, "Força B2 · Braços (resistència)", "Circuit, 3 voltes · només manuelles",
-                      ["Circuit 3 voltes, 2′ entre voltes:",
-                       "12 pullovers amb manuella al banc (gest de la braçada)",
-                       "12 extensions de tríceps per sobre del cap amb manuella",
-                       "12 rems amb manuella · 10 flexions · 30″ de planxa lateral per costat"])
+        return amb(sessio("forca", False, "Força B2 · Braços (resistència)", "Circuit, 3 voltes · només manuelles",
+                          ["Circuit 3 voltes, 2′ entre voltes:",
+                           "12 pullovers amb manuella al banc (gest de la braçada)",
+                           "12 extensions de tríceps per sobre del cap amb manuella",
+                           "12 rems amb manuella · 10 flexions · 30″ de planxa lateral per costat"]),
+                   circuit(3, 120,
+                           ex("pullover", "Pullovers amb manuella al banc", 1, "12", 1),
+                           ex("tricepscap", "Extensions de tríceps per sobre del cap", 1, "12", 2),
+                           ex("rem", "Rems amb manuella", 1, "12 per braç", 3, costat="braç"),
+                           ex("flexions", "Flexions", 1, "10", 3, pes=False),
+                           ex("planxalat", "Planxa lateral", 1, "30″ per costat", 3, unitat="temps", segons=30, costat="costat", pes=False)))
     if s["titol"].startswith("Força B"):
-        return sessio("forca", False, "Força B · Braços", "3-4 × 8-10 · només manuelles",
-                      ["Rem inclinat amb dues manuelles · 4 × 8-10",
-                       "Pullover amb manuella al banc · 3 × 10",
-                       "Rem amb manuella recolzat al banc · 3 × 8-10 per braç",
-                       "Press banca amb manuelles · 3 × 8-10",
-                       "Ocells inclinat amb manuelles, pes lleuger · 2 × 15"])
+        return amb(sessio("forca", False, "Força B · Braços", "3-4 × 8-10 · només manuelles",
+                          ["Rem inclinat amb dues manuelles · 4 × 8-10",
+                           "Pullover amb manuella al banc · 3 × 10",
+                           "Rem amb manuella recolzat al banc · 3 × 8-10 per braç",
+                           "Press banca amb manuelles · 3 × 8-10",
+                           "Ocells inclinat amb manuelles, pes lleuger · 2 × 15"]),
+                   series(ex("reminclinat", "Rem inclinat amb dues manuelles", 4, "8-10", 0),
+                          ex("pullover", "Pullover amb manuella al banc", 3, "10", 1),
+                          ex("rem", "Rem amb manuella recolzat al banc", 3, "8-10", 2, costat="braç"),
+                          ex("press", "Press banca amb manuelles", 3, "8-10", 3),
+                          ex("ocells", "Ocells inclinat amb manuelles", 2, "15", 4, tipus="accessori")))
     return s
 
 

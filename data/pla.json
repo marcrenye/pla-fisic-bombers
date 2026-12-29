@@ -433,7 +433,63 @@
        "Press banca amb manuelles · 3 × 8-10",
        "Ocells inclinat amb manuelles, pes lleuger · 2 × 15"
       ],
-      "test": false
+      "test": false,
+      "forca": {
+       "mode": "series",
+       "exercicis": [
+        {
+         "id": "reminclinat",
+         "nom": "Rem inclinat amb dues manuelles",
+         "series": 4,
+         "objectiu": "8-10",
+         "pas": 0,
+         "unitat": "reps",
+         "tipus": "principal",
+         "pes": true
+        },
+        {
+         "id": "pullover",
+         "nom": "Pullover amb manuella al banc",
+         "series": 3,
+         "objectiu": "10",
+         "pas": 1,
+         "unitat": "reps",
+         "tipus": "principal",
+         "pes": true
+        },
+        {
+         "id": "rem",
+         "nom": "Rem amb manuella recolzat al banc",
+         "series": 3,
+         "objectiu": "8-10",
+         "pas": 2,
+         "unitat": "reps",
+         "tipus": "principal",
+         "pes": true,
+         "costat": "braç"
+        },
+        {
+         "id": "press",
+         "nom": "Press banca amb manuelles",
+         "series": 3,
+         "objectiu": "8-10",
+         "pas": 3,
+         "unitat": "reps",
+         "tipus": "principal",
+         "pes": true
+        },
+        {
+         "id": "ocells",
+         "nom": "Ocells inclinat amb manuelles",
+         "series": 2,
+         "objectiu": "15",
+         "pas": 4,
+         "unitat": "reps",
+         "tipus": "accessori",
+         "pes": true
+        }
+       ]
+      }
      },
      "abans": false
     },
@@ -546,7 +602,65 @@
        "Passeig del granger amb 2 manuelles pesades · 4 × 40 m",
        "Planxa · 3 × 45″"
       ],
-      "test": false
+      "test": false,
+      "forca": {
+       "mode": "series",
+       "exercicis": [
+        {
+         "id": "calaix",
+         "nom": "Pujades al calaix amb armilla i 2 manuelles",
+         "series": 4,
+         "objectiu": "10 per cama",
+         "pas": 0,
+         "unitat": "reps",
+         "tipus": "principal",
+         "pes": true,
+         "costat": "cama"
+        },
+        {
+         "id": "bulgar",
+         "nom": "Esquat búlgar amb manuelles",
+         "series": 3,
+         "objectiu": "8-10",
+         "pas": 1,
+         "unitat": "reps",
+         "tipus": "principal",
+         "pes": true,
+         "costat": "cama"
+        },
+        {
+         "id": "pesmort",
+         "nom": "Pes mort romanès amb manuelles",
+         "series": 3,
+         "objectiu": "8-10",
+         "pas": 2,
+         "unitat": "reps",
+         "tipus": "principal",
+         "pes": true
+        },
+        {
+         "id": "granger",
+         "nom": "Passeig del granger amb 2 manuelles pesades",
+         "series": 4,
+         "objectiu": "40 m",
+         "pas": 3,
+         "unitat": "dist",
+         "tipus": "principal",
+         "pes": true
+        },
+        {
+         "id": "planxa",
+         "nom": "Planxa",
+         "series": 3,
+         "objectiu": "45″",
+         "pas": 4,
+         "unitat": "temps",
+         "tipus": "accessori",
+         "pes": false,
+         "segons": 45
+        }
+       ]
+      }
      },
      "abans": false
     },
@@ -575,7 +689,63 @@
        "Press banca amb manuelles · 3 × 8-10",
        "Ocells inclinat amb manuelles, pes lleuger · 2 × 15"
       ],
-      "test": false
+      "test": false,
+      "forca": {
+       "mode": "series",
+       "exercicis": [
+        {
+         "id": "reminclinat",
+         "nom": "Rem inclinat amb dues manuelles",
+         "series": 4,
+         "objectiu": "8-10",
+         "pas": 0,
+         "unitat": "reps",
+         "tipus": "principal",
+         "pes": true
+        },
+        {
+         "id": "pullover",
+         "nom": "Pullover amb manuella al banc",
+         "series": 3,
+         "objectiu": "10",
+         "pas": 1,
+         "unitat": "reps",
+         "tipus": "principal",
+         "pes": true
+        },
+        {
+         "id": "rem",
+         "nom": "Rem amb manuella recolzat al banc",
+         "series": 3,
+         "objectiu": "8-10",
+         "pas": 2,
+         "unitat": "reps",
+         "tipus": "principal",
+         "pes": true,
+         "costat": "braç"
+        },
+        {
+         "id": "press",
+         "nom": "Press banca amb manuelles",
+         "series": 3,
+         "objectiu": "8-10",
+         "pas": 3,
+         "unitat": "reps",
+         "tipus": "principal",
+         "pes": true
+        },
+        {
+         "id": "ocells",
+         "nom": "Ocells inclinat amb manuelles",
+         "series": 2,
+         "objectiu": "15",
+         "pas": 4,
+         "unitat": "reps",
+         "tipus": "accessori",
+         "pes": true
+        }
+       ]
+      }
      },
      "abans": false
     },
@@ -631,7 +801,69 @@
        "12 extensions de tríceps per sobre del cap amb manuella",
        "12 rems amb manuella · 10 flexions · 30″ de planxa lateral per costat"
       ],
-      "test": false
+      "test": false,
+      "forca": {
+       "mode": "circuit",
+       "voltes": 3,
+       "descansVolta": 120,
+       "cronometra": false,
+       "nota": "",
+       "exercicis": [
+        {
+         "id": "pullover",
+         "nom": "Pullovers amb manuella al banc",
+         "series": 1,
+         "objectiu": "12",
+         "pas": 1,
+         "unitat": "reps",
+         "tipus": "principal",
+         "pes": true
+        },
+        {
+         "id": "tricepscap",
+         "nom": "Extensions de tríceps per sobre del cap",
+         "series": 1,
+         "objectiu": "12",
+         "pas": 2,
+         "unitat": "reps",
+         "tipus": "principal",
+         "pes": true
+        },
+        {
+         "id": "rem",
+         "nom": "Rems amb manuella",
+         "series": 1,
+         "objectiu": "12 per braç",
+         "pas": 3,
+         "unitat": "reps",
+         "tipus": "principal",
+         "pes": true,
+         "costat": "braç"
+        },
+        {
+         "id": "flexions",
+         "nom": "Flexions",
+         "series": 1,
+         "objectiu": "10",
+         "pas": 3,
+         "unitat": "reps",
+         "tipus": "principal",
+         "pes": false
+        },
+        {
+         "id": "planxalat",
+         "nom": "Planxa lateral",
+         "series": 1,
+         "objectiu": "30″ per costat",
+         "pas": 3,
+         "unitat": "temps",
+         "tipus": "principal",
+         "pes": false,
+         "costat": "costat",
+         "segons": 30
+        }
+       ]
+      }
      },
      "abans": false
     },
@@ -661,7 +893,76 @@
        "40 m amb 2 manuelles a la mà · 10 pujades al calaix",
        "10 m de gateig · esprint de 9 m. Cronometra cada volta"
       ],
-      "test": false
+      "test": false,
+      "forca": {
+       "mode": "circuit",
+       "voltes": 4,
+       "descansVolta": 180,
+       "cronometra": true,
+       "nota": "Amb l'armilla de 10 kg posada tota l'estona",
+       "exercicis": [
+        {
+         "id": "discos",
+         "nom": "Transport de 2 discos de 10 kg",
+         "series": 1,
+         "objectiu": "40 m",
+         "pas": 1,
+         "unitat": "dist",
+         "tipus": "principal",
+         "pes": false
+        },
+        {
+         "id": "calaix",
+         "nom": "Pujades al calaix",
+         "series": 1,
+         "objectiu": "10",
+         "pas": 1,
+         "unitat": "reps",
+         "tipus": "principal",
+         "pes": false
+        },
+        {
+         "id": "granger",
+         "nom": "Transport de 2 manuelles a la mà",
+         "series": 1,
+         "objectiu": "40 m",
+         "pas": 2,
+         "unitat": "dist",
+         "tipus": "principal",
+         "pes": false
+        },
+        {
+         "id": "calaix",
+         "nom": "Pujades al calaix",
+         "series": 1,
+         "objectiu": "10",
+         "pas": 2,
+         "unitat": "reps",
+         "tipus": "principal",
+         "pes": false
+        },
+        {
+         "id": "gateig",
+         "nom": "Gateig",
+         "series": 1,
+         "objectiu": "10 m",
+         "pas": 3,
+         "unitat": "dist",
+         "tipus": "principal",
+         "pes": false
+        },
+        {
+         "id": "esprint",
+         "nom": "Esprint",
+         "series": 1,
+         "objectiu": "9 m",
+         "pas": 3,
+         "unitat": "dist",
+         "tipus": "principal",
+         "pes": false
+        }
+       ]
+      }
      },
      "abans": false
     },
@@ -746,7 +1047,65 @@
        "Passeig del granger amb 2 manuelles pesades · 4 × 40 m",
        "Planxa · 3 × 45″"
       ],
-      "test": false
+      "test": false,
+      "forca": {
+       "mode": "series",
+       "exercicis": [
+        {
+         "id": "calaix",
+         "nom": "Pujades al calaix amb armilla i 2 manuelles",
+         "series": 4,
+         "objectiu": "10 per cama",
+         "pas": 0,
+         "unitat": "reps",
+         "tipus": "principal",
+         "pes": true,
+         "costat": "cama"
+        },
+        {
+         "id": "bulgar",
+         "nom": "Esquat búlgar amb manuelles",
+         "series": 3,
+         "objectiu": "8-10",
+         "pas": 1,
+         "unitat": "reps",
+         "tipus": "principal",
+         "pes": true,
+         "costat": "cama"
+        },
+        {
+         "id": "pesmort",
+         "nom": "Pes mort romanès amb manuelles",
+         "series": 3,
+         "objectiu": "8-10",
+         "pas": 2,
+         "unitat": "reps",
+         "tipus": "principal",
+         "pes": true
+        },
+        {
+         "id": "granger",
+         "nom": "Passeig del granger amb 2 manuelles pesades",
+         "series": 4,
+         "objectiu": "40 m",
+         "pas": 3,
+         "unitat": "dist",
+         "tipus": "principal",
+         "pes": true
+        },
+        {
+         "id": "planxa",
+         "nom": "Planxa",
+         "series": 3,
+         "objectiu": "45″",
+         "pas": 4,
+         "unitat": "temps",
+         "tipus": "accessori",
+         "pes": false,
+         "segons": 45
+        }
+       ]
+      }
      },
      "abans": false
     },
@@ -780,7 +1139,64 @@
        "Press banca amb manuelles o fons · 3-4 × 8-10",
        "Rotació externa d'espatlla a la politja · 2 × 15"
       ],
-      "test": false
+      "test": false,
+      "forca": {
+       "mode": "series",
+       "exercicis": [
+        {
+         "id": "dominades",
+         "nom": "Dominades",
+         "series": 4,
+         "objectiu": "2 menys del màxim (o negatives de 5″)",
+         "pas": 0,
+         "unitat": "reps",
+         "tipus": "principal",
+         "pes": false
+        },
+        {
+         "id": "jalo",
+         "nom": "Jaló al pit a la politja",
+         "series": 3,
+         "objectiu": "8-10",
+         "pas": 1,
+         "unitat": "reps",
+         "tipus": "principal",
+         "pes": true
+        },
+        {
+         "id": "rem",
+         "nom": "Rem amb manuella",
+         "series": 3,
+         "objectiu": "8-10",
+         "pas": 2,
+         "unitat": "reps",
+         "tipus": "principal",
+         "pes": true,
+         "costat": "braç"
+        },
+        {
+         "id": "press",
+         "nom": "Press banca amb manuelles",
+         "series": 3,
+         "objectiu": "8-10",
+         "pas": 3,
+         "unitat": "reps",
+         "tipus": "principal",
+         "pes": true
+        },
+        {
+         "id": "rotacio",
+         "nom": "Rotació externa d'espatlla a la politja",
+         "series": 2,
+         "objectiu": "15",
+         "pas": 4,
+         "unitat": "reps",
+         "tipus": "accessori",
+         "pes": true,
+         "costat": "braç"
+        }
+       ]
+      }
      },
      "abans": false
     },
@@ -840,7 +1256,69 @@
        "15 extensions de tríceps a la politja",
        "12 rems amb manuella · 10 flexions · 30″ de planxa lateral per costat"
       ],
-      "test": false
+      "test": false,
+      "forca": {
+       "mode": "circuit",
+       "voltes": 3,
+       "descansVolta": 120,
+       "cronometra": false,
+       "nota": "",
+       "exercicis": [
+        {
+         "id": "jalobracos",
+         "nom": "Jalons amb els braços estirats a la politja",
+         "series": 1,
+         "objectiu": "12",
+         "pas": 1,
+         "unitat": "reps",
+         "tipus": "principal",
+         "pes": true
+        },
+        {
+         "id": "triceps",
+         "nom": "Extensions de tríceps a la politja",
+         "series": 1,
+         "objectiu": "15",
+         "pas": 2,
+         "unitat": "reps",
+         "tipus": "principal",
+         "pes": true
+        },
+        {
+         "id": "rem",
+         "nom": "Rems amb manuella",
+         "series": 1,
+         "objectiu": "12 per braç",
+         "pas": 3,
+         "unitat": "reps",
+         "tipus": "principal",
+         "pes": true,
+         "costat": "braç"
+        },
+        {
+         "id": "flexions",
+         "nom": "Flexions",
+         "series": 1,
+         "objectiu": "10",
+         "pas": 3,
+         "unitat": "reps",
+         "tipus": "principal",
+         "pes": false
+        },
+        {
+         "id": "planxalat",
+         "nom": "Planxa lateral",
+         "series": 1,
+         "objectiu": "30″ per costat",
+         "pas": 3,
+         "unitat": "temps",
+         "tipus": "principal",
+         "pes": false,
+         "costat": "costat",
+         "segons": 30
+        }
+       ]
+      }
      },
      "abans": false
     },
@@ -870,7 +1348,76 @@
        "40 m amb 2 manuelles a la mà · 10 pujades al calaix",
        "10 m de gateig · esprint de 9 m. Cronometra cada volta"
       ],
-      "test": false
+      "test": false,
+      "forca": {
+       "mode": "circuit",
+       "voltes": 4,
+       "descansVolta": 180,
+       "cronometra": true,
+       "nota": "Amb l'armilla de 10 kg posada tota l'estona",
+       "exercicis": [
+        {
+         "id": "discos",
+         "nom": "Transport de 2 discos de 10 kg",
+         "series": 1,
+         "objectiu": "40 m",
+         "pas": 1,
+         "unitat": "dist",
+         "tipus": "principal",
+         "pes": false
+        },
+        {
+         "id": "calaix",
+         "nom": "Pujades al calaix",
+         "series": 1,
+         "objectiu": "10",
+         "pas": 1,
+         "unitat": "reps",
+         "tipus": "principal",
+         "pes": false
+        },
+        {
+         "id": "granger",
+         "nom": "Transport de 2 manuelles a la mà",
+         "series": 1,
+         "objectiu": "40 m",
+         "pas": 2,
+         "unitat": "dist",
+         "tipus": "principal",
+         "pes": false
+        },
+        {
+         "id": "calaix",
+         "nom": "Pujades al calaix",
+         "series": 1,
+         "objectiu": "10",
+         "pas": 2,
+         "unitat": "reps",
+         "tipus": "principal",
+         "pes": false
+        },
+        {
+         "id": "gateig",
+         "nom": "Gateig",
+         "series": 1,
+         "objectiu": "10 m",
+         "pas": 3,
+         "unitat": "dist",
+         "tipus": "principal",
+         "pes": false
+        },
+        {
+         "id": "esprint",
+         "nom": "Esprint",
+         "series": 1,
+         "objectiu": "9 m",
+         "pas": 3,
+         "unitat": "dist",
+         "tipus": "principal",
+         "pes": false
+        }
+       ]
+      }
      },
      "abans": false
     },
@@ -955,7 +1502,65 @@
        "Passeig del granger amb 2 manuelles pesades · 4 × 40 m",
        "Planxa · 3 × 45″"
       ],
-      "test": false
+      "test": false,
+      "forca": {
+       "mode": "series",
+       "exercicis": [
+        {
+         "id": "calaix",
+         "nom": "Pujades al calaix amb armilla i 2 manuelles",
+         "series": 4,
+         "objectiu": "10 per cama",
+         "pas": 0,
+         "unitat": "reps",
+         "tipus": "principal",
+         "pes": true,
+         "costat": "cama"
+        },
+        {
+         "id": "bulgar",
+         "nom": "Esquat búlgar amb manuelles",
+         "series": 4,
+         "objectiu": "8-10",
+         "pas": 1,
+         "unitat": "reps",
+         "tipus": "principal",
+         "pes": true,
+         "costat": "cama"
+        },
+        {
+         "id": "pesmort",
+         "nom": "Pes mort romanès amb manuelles",
+         "series": 4,
+         "objectiu": "8-10",
+         "pas": 2,
+         "unitat": "reps",
+         "tipus": "principal",
+         "pes": true
+        },
+        {
+         "id": "granger",
+         "nom": "Passeig del granger amb 2 manuelles pesades",
+         "series": 4,
+         "objectiu": "40 m",
+         "pas": 3,
+         "unitat": "dist",
+         "tipus": "principal",
+         "pes": true
+        },
+        {
+         "id": "planxa",
+         "nom": "Planxa",
+         "series": 3,
+         "objectiu": "45″",
+         "pas": 4,
+         "unitat": "temps",
+         "tipus": "accessori",
+         "pes": false,
+         "segons": 45
+        }
+       ]
+      }
      },
      "abans": false
     },
@@ -988,7 +1593,64 @@
        "Press banca amb manuelles o fons · 3-4 × 8-10",
        "Rotació externa d'espatlla a la politja · 2 × 15"
       ],
-      "test": false
+      "test": false,
+      "forca": {
+       "mode": "series",
+       "exercicis": [
+        {
+         "id": "dominades",
+         "nom": "Dominades",
+         "series": 4,
+         "objectiu": "2 menys del màxim (o negatives de 5″)",
+         "pas": 0,
+         "unitat": "reps",
+         "tipus": "principal",
+         "pes": false
+        },
+        {
+         "id": "jalo",
+         "nom": "Jaló al pit a la politja",
+         "series": 4,
+         "objectiu": "8-10",
+         "pas": 1,
+         "unitat": "reps",
+         "tipus": "principal",
+         "pes": true
+        },
+        {
+         "id": "rem",
+         "nom": "Rem amb manuella",
+         "series": 4,
+         "objectiu": "8-10",
+         "pas": 2,
+         "unitat": "reps",
+         "tipus": "principal",
+         "pes": true,
+         "costat": "braç"
+        },
+        {
+         "id": "press",
+         "nom": "Press banca amb manuelles",
+         "series": 4,
+         "objectiu": "8-10",
+         "pas": 3,
+         "unitat": "reps",
+         "tipus": "principal",
+         "pes": true
+        },
+        {
+         "id": "rotacio",
+         "nom": "Rotació externa d'espatlla a la politja",
+         "series": 2,
+         "objectiu": "15",
+         "pas": 4,
+         "unitat": "reps",
+         "tipus": "accessori",
+         "pes": true,
+         "costat": "braç"
+        }
+       ]
+      }
      },
      "abans": false
     },
@@ -1048,7 +1710,69 @@
        "15 extensions de tríceps a la politja",
        "12 rems amb manuella · 10 flexions · 30″ de planxa lateral per costat"
       ],
-      "test": false
+      "test": false,
+      "forca": {
+       "mode": "circuit",
+       "voltes": 3,
+       "descansVolta": 120,
+       "cronometra": false,
+       "nota": "",
+       "exercicis": [
+        {
+         "id": "jalobracos",
+         "nom": "Jalons amb els braços estirats a la politja",
+         "series": 1,
+         "objectiu": "12",
+         "pas": 1,
+         "unitat": "reps",
+         "tipus": "principal",
+         "pes": true
+        },
+        {
+         "id": "triceps",
+         "nom": "Extensions de tríceps a la politja",
+         "series": 1,
+         "objectiu": "15",
+         "pas": 2,
+         "unitat": "reps",
+         "tipus": "principal",
+         "pes": true
+        },
+        {
+         "id": "rem",
+         "nom": "Rems amb manuella",
+         "series": 1,
+         "objectiu": "12 per braç",
+         "pas": 3,
+         "unitat": "reps",
+         "tipus": "principal",
+         "pes": true,
+         "costat": "braç"
+        },
+        {
+         "id": "flexions",
+         "nom": "Flexions",
+         "series": 1,
+         "objectiu": "10",
+         "pas": 3,
+         "unitat": "reps",
+         "tipus": "principal",
+         "pes": false
+        },
+        {
+         "id": "planxalat",
+         "nom": "Planxa lateral",
+         "series": 1,
+         "objectiu": "30″ per costat",
+         "pas": 3,
+         "unitat": "temps",
+         "tipus": "principal",
+         "pes": false,
+         "costat": "costat",
+         "segons": 30
+        }
+       ]
+      }
      },
      "abans": false
     },
@@ -1078,7 +1802,76 @@
        "40 m amb 2 manuelles a la mà · 10 pujades al calaix",
        "10 m de gateig · esprint de 9 m. Cronometra cada volta"
       ],
-      "test": false
+      "test": false,
+      "forca": {
+       "mode": "circuit",
+       "voltes": 4,
+       "descansVolta": 180,
+       "cronometra": true,
+       "nota": "Amb l'armilla de 10 kg posada tota l'estona",
+       "exercicis": [
+        {
+         "id": "discos",
+         "nom": "Transport de 2 discos de 10 kg",
+         "series": 1,
+         "objectiu": "40 m",
+         "pas": 1,
+         "unitat": "dist",
+         "tipus": "principal",
+         "pes": false
+        },
+        {
+         "id": "calaix",
+         "nom": "Pujades al calaix",
+         "series": 1,
+         "objectiu": "10",
+         "pas": 1,
+         "unitat": "reps",
+         "tipus": "principal",
+         "pes": false
+        },
+        {
+         "id": "granger",
+         "nom": "Transport de 2 manuelles a la mà",
+         "series": 1,
+         "objectiu": "40 m",
+         "pas": 2,
+         "unitat": "dist",
+         "tipus": "principal",
+         "pes": false
+        },
+        {
+         "id": "calaix",
+         "nom": "Pujades al calaix",
+         "series": 1,
+         "objectiu": "10",
+         "pas": 2,
+         "unitat": "reps",
+         "tipus": "principal",
+         "pes": false
+        },
+        {
+         "id": "gateig",
+         "nom": "Gateig",
+         "series": 1,
+         "objectiu": "10 m",
+         "pas": 3,
+         "unitat": "dist",
+         "tipus": "principal",
+         "pes": false
+        },
+        {
+         "id": "esprint",
+         "nom": "Esprint",
+         "series": 1,
+         "objectiu": "9 m",
+         "pas": 3,
+         "unitat": "dist",
+         "tipus": "principal",
+         "pes": false
+        }
+       ]
+      }
      },
      "abans": false
     },
@@ -1163,7 +1956,65 @@
        "Passeig del granger amb 2 manuelles pesades · 4 × 40 m",
        "Planxa · 3 × 45″"
       ],
-      "test": false
+      "test": false,
+      "forca": {
+       "mode": "series",
+       "exercicis": [
+        {
+         "id": "calaix",
+         "nom": "Pujades al calaix amb armilla i 2 manuelles",
+         "series": 4,
+         "objectiu": "10 per cama",
+         "pas": 0,
+         "unitat": "reps",
+         "tipus": "principal",
+         "pes": true,
+         "costat": "cama"
+        },
+        {
+         "id": "bulgar",
+         "nom": "Esquat búlgar amb manuelles",
+         "series": 2,
+         "objectiu": "8",
+         "pas": 1,
+         "unitat": "reps",
+         "tipus": "principal",
+         "pes": true,
+         "costat": "cama"
+        },
+        {
+         "id": "pesmort",
+         "nom": "Pes mort romanès amb manuelles",
+         "series": 2,
+         "objectiu": "8",
+         "pas": 2,
+         "unitat": "reps",
+         "tipus": "principal",
+         "pes": true
+        },
+        {
+         "id": "granger",
+         "nom": "Passeig del granger amb 2 manuelles pesades",
+         "series": 4,
+         "objectiu": "40 m",
+         "pas": 3,
+         "unitat": "dist",
+         "tipus": "principal",
+         "pes": true
+        },
+        {
+         "id": "planxa",
+         "nom": "Planxa",
+         "series": 3,
+         "objectiu": "45″",
+         "pas": 4,
+         "unitat": "temps",
+         "tipus": "accessori",
+         "pes": false,
+         "segons": 45
+        }
+       ]
+      }
      },
      "abans": false
     },
@@ -1196,7 +2047,64 @@
        "Press banca amb manuelles o fons · 2 × 8, pes moderat",
        "Rotació externa d'espatlla a la politja · 2 × 15"
       ],
-      "test": false
+      "test": false,
+      "forca": {
+       "mode": "series",
+       "exercicis": [
+        {
+         "id": "dominades",
+         "nom": "Dominades",
+         "series": 4,
+         "objectiu": "2 menys del màxim (o negatives de 5″)",
+         "pas": 0,
+         "unitat": "reps",
+         "tipus": "principal",
+         "pes": false
+        },
+        {
+         "id": "jalo",
+         "nom": "Jaló al pit a la politja",
+         "series": 2,
+         "objectiu": "8",
+         "pas": 1,
+         "unitat": "reps",
+         "tipus": "principal",
+         "pes": true
+        },
+        {
+         "id": "rem",
+         "nom": "Rem amb manuella",
+         "series": 2,
+         "objectiu": "8",
+         "pas": 2,
+         "unitat": "reps",
+         "tipus": "principal",
+         "pes": true,
+         "costat": "braç"
+        },
+        {
+         "id": "press",
+         "nom": "Press banca amb manuelles",
+         "series": 2,
+         "objectiu": "8",
+         "pas": 3,
+         "unitat": "reps",
+         "tipus": "principal",
+         "pes": true
+        },
+        {
+         "id": "rotacio",
+         "nom": "Rotació externa d'espatlla a la politja",
+         "series": 2,
+         "objectiu": "15",
+         "pas": 4,
+         "unitat": "reps",
+         "tipus": "accessori",
+         "pes": true,
+         "costat": "braç"
+        }
+       ]
+      }
      },
      "abans": false
     },
@@ -1256,7 +2164,69 @@
        "15 extensions de tríceps a la politja",
        "12 rems amb manuella · 10 flexions · 30″ de planxa lateral per costat"
       ],
-      "test": false
+      "test": false,
+      "forca": {
+       "mode": "circuit",
+       "voltes": 2,
+       "descansVolta": 120,
+       "cronometra": false,
+       "nota": "",
+       "exercicis": [
+        {
+         "id": "jalobracos",
+         "nom": "Jalons amb els braços estirats a la politja",
+         "series": 1,
+         "objectiu": "12",
+         "pas": 1,
+         "unitat": "reps",
+         "tipus": "principal",
+         "pes": true
+        },
+        {
+         "id": "triceps",
+         "nom": "Extensions de tríceps a la politja",
+         "series": 1,
+         "objectiu": "15",
+         "pas": 2,
+         "unitat": "reps",
+         "tipus": "principal",
+         "pes": true
+        },
+        {
+         "id": "rem",
+         "nom": "Rems amb manuella",
+         "series": 1,
+         "objectiu": "12 per braç",
+         "pas": 3,
+         "unitat": "reps",
+         "tipus": "principal",
+         "pes": true,
+         "costat": "braç"
+        },
+        {
+         "id": "flexions",
+         "nom": "Flexions",
+         "series": 1,
+         "objectiu": "10",
+         "pas": 3,
+         "unitat": "reps",
+         "tipus": "principal",
+         "pes": false
+        },
+        {
+         "id": "planxalat",
+         "nom": "Planxa lateral",
+         "series": 1,
+         "objectiu": "30″ per costat",
+         "pas": 3,
+         "unitat": "temps",
+         "tipus": "principal",
+         "pes": false,
+         "costat": "costat",
+         "segons": 30
+        }
+       ]
+      }
      },
      "abans": false
     },
@@ -1286,7 +2256,76 @@
        "40 m amb 2 manuelles a la mà · 10 pujades al calaix",
        "10 m de gateig · esprint de 9 m. Cronometra cada volta"
       ],
-      "test": false
+      "test": false,
+      "forca": {
+       "mode": "circuit",
+       "voltes": 3,
+       "descansVolta": 180,
+       "cronometra": true,
+       "nota": "Amb l'armilla de 10 kg posada tota l'estona",
+       "exercicis": [
+        {
+         "id": "discos",
+         "nom": "Transport de 2 discos de 10 kg",
+         "series": 1,
+         "objectiu": "40 m",
+         "pas": 1,
+         "unitat": "dist",
+         "tipus": "principal",
+         "pes": false
+        },
+        {
+         "id": "calaix",
+         "nom": "Pujades al calaix",
+         "series": 1,
+         "objectiu": "10",
+         "pas": 1,
+         "unitat": "reps",
+         "tipus": "principal",
+         "pes": false
+        },
+        {
+         "id": "granger",
+         "nom": "Transport de 2 manuelles a la mà",
+         "series": 1,
+         "objectiu": "40 m",
+         "pas": 2,
+         "unitat": "dist",
+         "tipus": "principal",
+         "pes": false
+        },
+        {
+         "id": "calaix",
+         "nom": "Pujades al calaix",
+         "series": 1,
+         "objectiu": "10",
+         "pas": 2,
+         "unitat": "reps",
+         "tipus": "principal",
+         "pes": false
+        },
+        {
+         "id": "gateig",
+         "nom": "Gateig",
+         "series": 1,
+         "objectiu": "10 m",
+         "pas": 3,
+         "unitat": "dist",
+         "tipus": "principal",
+         "pes": false
+        },
+        {
+         "id": "esprint",
+         "nom": "Esprint",
+         "series": 1,
+         "objectiu": "9 m",
+         "pas": 3,
+         "unitat": "dist",
+         "tipus": "principal",
+         "pes": false
+        }
+       ]
+      }
      },
      "abans": false
     },
@@ -1371,7 +2410,65 @@
        "Passeig del granger amb 2 manuelles pesades · 4 × 40 m",
        "Planxa · 3 × 45″"
       ],
-      "test": false
+      "test": false,
+      "forca": {
+       "mode": "series",
+       "exercicis": [
+        {
+         "id": "calaix",
+         "nom": "Pujades al calaix amb armilla i 2 manuelles",
+         "series": 4,
+         "objectiu": "10 per cama",
+         "pas": 0,
+         "unitat": "reps",
+         "tipus": "principal",
+         "pes": true,
+         "costat": "cama"
+        },
+        {
+         "id": "bulgar",
+         "nom": "Esquat búlgar amb manuelles",
+         "series": 4,
+         "objectiu": "5-6",
+         "pas": 1,
+         "unitat": "reps",
+         "tipus": "principal",
+         "pes": true,
+         "costat": "cama"
+        },
+        {
+         "id": "pesmort",
+         "nom": "Pes mort romanès amb manuelles",
+         "series": 4,
+         "objectiu": "5-6",
+         "pas": 2,
+         "unitat": "reps",
+         "tipus": "principal",
+         "pes": true
+        },
+        {
+         "id": "granger",
+         "nom": "Passeig del granger amb 2 manuelles pesades",
+         "series": 4,
+         "objectiu": "40 m",
+         "pas": 3,
+         "unitat": "dist",
+         "tipus": "principal",
+         "pes": true
+        },
+        {
+         "id": "planxa",
+         "nom": "Planxa",
+         "series": 3,
+         "objectiu": "45″",
+         "pas": 4,
+         "unitat": "temps",
+         "tipus": "accessori",
+         "pes": false,
+         "segons": 45
+        }
+       ]
+      }
      },
      "abans": false
     },
@@ -1404,7 +2501,64 @@
        "Press banca amb manuelles o fons · 4 × 5-6, més pes",
        "Rotació externa d'espatlla a la politja · 2 × 15"
       ],
-      "test": false
+      "test": false,
+      "forca": {
+       "mode": "series",
+       "exercicis": [
+        {
+         "id": "dominades",
+         "nom": "Dominades",
+         "series": 4,
+         "objectiu": "2 menys del màxim (o negatives de 5″)",
+         "pas": 0,
+         "unitat": "reps",
+         "tipus": "principal",
+         "pes": false
+        },
+        {
+         "id": "jalo",
+         "nom": "Jaló al pit a la politja",
+         "series": 4,
+         "objectiu": "5-6",
+         "pas": 1,
+         "unitat": "reps",
+         "tipus": "principal",
+         "pes": true
+        },
+        {
+         "id": "rem",
+         "nom": "Rem amb manuella",
+         "series": 4,
+         "objectiu": "5-6",
+         "pas": 2,
+         "unitat": "reps",
+         "tipus": "principal",
+         "pes": true,
+         "costat": "braç"
+        },
+        {
+         "id": "press",
+         "nom": "Press banca amb manuelles",
+         "series": 4,
+         "objectiu": "5-6",
+         "pas": 3,
+         "unitat": "reps",
+         "tipus": "principal",
+         "pes": true
+        },
+        {
+         "id": "rotacio",
+         "nom": "Rotació externa d'espatlla a la politja",
+         "series": 2,
+         "objectiu": "15",
+         "pas": 4,
+         "unitat": "reps",
+         "tipus": "accessori",
+         "pes": true,
+         "costat": "braç"
+        }
+       ]
+      }
      },
      "abans": false
     },
@@ -1464,7 +2618,69 @@
        "15 extensions de tríceps a la politja",
        "12 rems amb manuella · 10 flexions · 30″ de planxa lateral per costat"
       ],
-      "test": false
+      "test": false,
+      "forca": {
+       "mode": "circuit",
+       "voltes": 3,
+       "descansVolta": 120,
+       "cronometra": false,
+       "nota": "",
+       "exercicis": [
+        {
+         "id": "jalobracos",
+         "nom": "Jalons amb els braços estirats a la politja",
+         "series": 1,
+         "objectiu": "12",
+         "pas": 1,
+         "unitat": "reps",
+         "tipus": "principal",
+         "pes": true
+        },
+        {
+         "id": "triceps",
+         "nom": "Extensions de tríceps a la politja",
+         "series": 1,
+         "objectiu": "15",
+         "pas": 2,
+         "unitat": "reps",
+         "tipus": "principal",
+         "pes": true
+        },
+        {
+         "id": "rem",
+         "nom": "Rems amb manuella",
+         "series": 1,
+         "objectiu": "12 per braç",
+         "pas": 3,
+         "unitat": "reps",
+         "tipus": "principal",
+         "pes": true,
+         "costat": "braç"
+        },
+        {
+         "id": "flexions",
+         "nom": "Flexions",
+         "series": 1,
+         "objectiu": "10",
+         "pas": 3,
+         "unitat": "reps",
+         "tipus": "principal",
+         "pes": false
+        },
+        {
+         "id": "planxalat",
+         "nom": "Planxa lateral",
+         "series": 1,
+         "objectiu": "30″ per costat",
+         "pas": 3,
+         "unitat": "temps",
+         "tipus": "principal",
+         "pes": false,
+         "costat": "costat",
+         "segons": 30
+        }
+       ]
+      }
      },
      "abans": false
     },
@@ -1494,7 +2710,76 @@
        "40 m amb 2 manuelles a la mà · 10 pujades al calaix",
        "10 m de gateig · esprint de 9 m. Cronometra cada volta"
       ],
-      "test": false
+      "test": false,
+      "forca": {
+       "mode": "circuit",
+       "voltes": 4,
+       "descansVolta": 180,
+       "cronometra": true,
+       "nota": "Amb l'armilla de 10 kg posada tota l'estona",
+       "exercicis": [
+        {
+         "id": "discos",
+         "nom": "Transport de 2 discos de 10 kg",
+         "series": 1,
+         "objectiu": "40 m",
+         "pas": 1,
+         "unitat": "dist",
+         "tipus": "principal",
+         "pes": false
+        },
+        {
+         "id": "calaix",
+         "nom": "Pujades al calaix",
+         "series": 1,
+         "objectiu": "10",
+         "pas": 1,
+         "unitat": "reps",
+         "tipus": "principal",
+         "pes": false
+        },
+        {
+         "id": "granger",
+         "nom": "Transport de 2 manuelles a la mà",
+         "series": 1,
+         "objectiu": "40 m",
+         "pas": 2,
+         "unitat": "dist",
+         "tipus": "principal",
+         "pes": false
+        },
+        {
+         "id": "calaix",
+         "nom": "Pujades al calaix",
+         "series": 1,
+         "objectiu": "10",
+         "pas": 2,
+         "unitat": "reps",
+         "tipus": "principal",
+         "pes": false
+        },
+        {
+         "id": "gateig",
+         "nom": "Gateig",
+         "series": 1,
+         "objectiu": "10 m",
+         "pas": 3,
+         "unitat": "dist",
+         "tipus": "principal",
+         "pes": false
+        },
+        {
+         "id": "esprint",
+         "nom": "Esprint",
+         "series": 1,
+         "objectiu": "9 m",
+         "pas": 3,
+         "unitat": "dist",
+         "tipus": "principal",
+         "pes": false
+        }
+       ]
+      }
      },
      "abans": false
     },
@@ -1579,7 +2864,65 @@
        "Passeig del granger amb 2 manuelles pesades · 4 × 40 m",
        "Planxa · 3 × 45″"
       ],
-      "test": false
+      "test": false,
+      "forca": {
+       "mode": "series",
+       "exercicis": [
+        {
+         "id": "calaix",
+         "nom": "Pujades al calaix amb armilla i 2 manuelles",
+         "series": 4,
+         "objectiu": "10 per cama",
+         "pas": 0,
+         "unitat": "reps",
+         "tipus": "principal",
+         "pes": true,
+         "costat": "cama"
+        },
+        {
+         "id": "bulgar",
+         "nom": "Esquat búlgar amb manuelles",
+         "series": 4,
+         "objectiu": "5-6",
+         "pas": 1,
+         "unitat": "reps",
+         "tipus": "principal",
+         "pes": true,
+         "costat": "cama"
+        },
+        {
+         "id": "pesmort",
+         "nom": "Pes mort romanès amb manuelles",
+         "series": 4,
+         "objectiu": "5-6",
+         "pas": 2,
+         "unitat": "reps",
+         "tipus": "principal",
+         "pes": true
+        },
+        {
+         "id": "granger",
+         "nom": "Passeig del granger amb 2 manuelles pesades",
+         "series": 4,
+         "objectiu": "40 m",
+         "pas": 3,
+         "unitat": "dist",
+         "tipus": "principal",
+         "pes": true
+        },
+        {
+         "id": "planxa",
+         "nom": "Planxa",
+         "series": 3,
+         "objectiu": "45″",
+         "pas": 4,
+         "unitat": "temps",
+         "tipus": "accessori",
+         "pes": false,
+         "segons": 45
+        }
+       ]
+      }
      },
      "abans": false
     },
@@ -1612,7 +2955,64 @@
        "Press banca amb manuelles o fons · 4 × 5-6, més pes",
        "Rotació externa d'espatlla a la politja · 2 × 15"
       ],
-      "test": false
+      "test": false,
+      "forca": {
+       "mode": "series",
+       "exercicis": [
+        {
+         "id": "dominades",
+         "nom": "Dominades",
+         "series": 4,
+         "objectiu": "2 menys del màxim (o negatives de 5″)",
+         "pas": 0,
+         "unitat": "reps",
+         "tipus": "principal",
+         "pes": false
+        },
+        {
+         "id": "jalo",
+         "nom": "Jaló al pit a la politja",
+         "series": 4,
+         "objectiu": "5-6",
+         "pas": 1,
+         "unitat": "reps",
+         "tipus": "principal",
+         "pes": true
+        },
+        {
+         "id": "rem",
+         "nom": "Rem amb manuella",
+         "series": 4,
+         "objectiu": "5-6",
+         "pas": 2,
+         "unitat": "reps",
+         "tipus": "principal",
+         "pes": true,
+         "costat": "braç"
+        },
+        {
+         "id": "press",
+         "nom": "Press banca amb manuelles",
+         "series": 4,
+         "objectiu": "5-6",
+         "pas": 3,
+         "unitat": "reps",
+         "tipus": "principal",
+         "pes": true
+        },
+        {
+         "id": "rotacio",
+         "nom": "Rotació externa d'espatlla a la politja",
+         "series": 2,
+         "objectiu": "15",
+         "pas": 4,
+         "unitat": "reps",
+         "tipus": "accessori",
+         "pes": true,
+         "costat": "braç"
+        }
+       ]
+      }
      },
      "abans": false
     },
@@ -1672,7 +3072,69 @@
        "15 extensions de tríceps a la politja",
        "12 rems amb manuella · 10 flexions · 30″ de planxa lateral per costat"
       ],
-      "test": false
+      "test": false,
+      "forca": {
+       "mode": "circuit",
+       "voltes": 3,
+       "descansVolta": 120,
+       "cronometra": false,
+       "nota": "",
+       "exercicis": [
+        {
+         "id": "jalobracos",
+         "nom": "Jalons amb els braços estirats a la politja",
+         "series": 1,
+         "objectiu": "12",
+         "pas": 1,
+         "unitat": "reps",
+         "tipus": "principal",
+         "pes": true
+        },
+        {
+         "id": "triceps",
+         "nom": "Extensions de tríceps a la politja",
+         "series": 1,
+         "objectiu": "15",
+         "pas": 2,
+         "unitat": "reps",
+         "tipus": "principal",
+         "pes": true
+        },
+        {
+         "id": "rem",
+         "nom": "Rems amb manuella",
+         "series": 1,
+         "objectiu": "12 per braç",
+         "pas": 3,
+         "unitat": "reps",
+         "tipus": "principal",
+         "pes": true,
+         "costat": "braç"
+        },
+        {
+         "id": "flexions",
+         "nom": "Flexions",
+         "series": 1,
+         "objectiu": "10",
+         "pas": 3,
+         "unitat": "reps",
+         "tipus": "principal",
+         "pes": false
+        },
+        {
+         "id": "planxalat",
+         "nom": "Planxa lateral",
+         "series": 1,
+         "objectiu": "30″ per costat",
+         "pas": 3,
+         "unitat": "temps",
+         "tipus": "principal",
+         "pes": false,
+         "costat": "costat",
+         "segons": 30
+        }
+       ]
+      }
      },
      "abans": false
     },
@@ -1702,7 +3164,76 @@
        "40 m amb 2 manuelles a la mà · 10 pujades al calaix",
        "10 m de gateig · esprint de 9 m. Cronometra cada volta"
       ],
-      "test": false
+      "test": false,
+      "forca": {
+       "mode": "circuit",
+       "voltes": 4,
+       "descansVolta": 180,
+       "cronometra": true,
+       "nota": "Amb l'armilla de 10 kg posada tota l'estona",
+       "exercicis": [
+        {
+         "id": "discos",
+         "nom": "Transport de 2 discos de 10 kg",
+         "series": 1,
+         "objectiu": "40 m",
+         "pas": 1,
+         "unitat": "dist",
+         "tipus": "principal",
+         "pes": false
+        },
+        {
+         "id": "calaix",
+         "nom": "Pujades al calaix",
+         "series": 1,
+         "objectiu": "10",
+         "pas": 1,
+         "unitat": "reps",
+         "tipus": "principal",
+         "pes": false
+        },
+        {
+         "id": "granger",
+         "nom": "Transport de 2 manuelles a la mà",
+         "series": 1,
+         "objectiu": "40 m",
+         "pas": 2,
+         "unitat": "dist",
+         "tipus": "principal",
+         "pes": false
+        },
+        {
+         "id": "calaix",
+         "nom": "Pujades al calaix",
+         "series": 1,
+         "objectiu": "10",
+         "pas": 2,
+         "unitat": "reps",
+         "tipus": "principal",
+         "pes": false
+        },
+        {
+         "id": "gateig",
+         "nom": "Gateig",
+         "series": 1,
+         "objectiu": "10 m",
+         "pas": 3,
+         "unitat": "dist",
+         "tipus": "principal",
+         "pes": false
+        },
+        {
+         "id": "esprint",
+         "nom": "Esprint",
+         "series": 1,
+         "objectiu": "9 m",
+         "pas": 3,
+         "unitat": "dist",
+         "tipus": "principal",
+         "pes": false
+        }
+       ]
+      }
      },
      "abans": false
     },
@@ -1787,7 +3318,65 @@
        "Passeig del granger amb 2 manuelles pesades · 4 × 40 m",
        "Planxa · 3 × 45″"
       ],
-      "test": false
+      "test": false,
+      "forca": {
+       "mode": "series",
+       "exercicis": [
+        {
+         "id": "calaix",
+         "nom": "Pujades al calaix amb armilla i 2 manuelles",
+         "series": 4,
+         "objectiu": "10 per cama",
+         "pas": 0,
+         "unitat": "reps",
+         "tipus": "principal",
+         "pes": true,
+         "costat": "cama"
+        },
+        {
+         "id": "bulgar",
+         "nom": "Esquat búlgar amb manuelles",
+         "series": 4,
+         "objectiu": "5-6",
+         "pas": 1,
+         "unitat": "reps",
+         "tipus": "principal",
+         "pes": true,
+         "costat": "cama"
+        },
+        {
+         "id": "pesmort",
+         "nom": "Pes mort romanès amb manuelles",
+         "series": 4,
+         "objectiu": "5-6",
+         "pas": 2,
+         "unitat": "reps",
+         "tipus": "principal",
+         "pes": true
+        },
+        {
+         "id": "granger",
+         "nom": "Passeig del granger amb 2 manuelles pesades",
+         "series": 4,
+         "objectiu": "40 m",
+         "pas": 3,
+         "unitat": "dist",
+         "tipus": "principal",
+         "pes": true
+        },
+        {
+         "id": "planxa",
+         "nom": "Planxa",
+         "series": 3,
+         "objectiu": "45″",
+         "pas": 4,
+         "unitat": "temps",
+         "tipus": "accessori",
+         "pes": false,
+         "segons": 45
+        }
+       ]
+      }
      },
      "abans": false
     },
@@ -1820,7 +3409,64 @@
        "Press banca amb manuelles o fons · 4 × 5-6, més pes",
        "Rotació externa d'espatlla a la politja · 2 × 15"
       ],
-      "test": false
+      "test": false,
+      "forca": {
+       "mode": "series",
+       "exercicis": [
+        {
+         "id": "dominades",
+         "nom": "Dominades",
+         "series": 4,
+         "objectiu": "2 menys del màxim (o negatives de 5″)",
+         "pas": 0,
+         "unitat": "reps",
+         "tipus": "principal",
+         "pes": false
+        },
+        {
+         "id": "jalo",
+         "nom": "Jaló al pit a la politja",
+         "series": 4,
+         "objectiu": "5-6",
+         "pas": 1,
+         "unitat": "reps",
+         "tipus": "principal",
+         "pes": true
+        },
+        {
+         "id": "rem",
+         "nom": "Rem amb manuella",
+         "series": 4,
+         "objectiu": "5-6",
+         "pas": 2,
+         "unitat": "reps",
+         "tipus": "principal",
+         "pes": true,
+         "costat": "braç"
+        },
+        {
+         "id": "press",
+         "nom": "Press banca amb manuelles",
+         "series": 4,
+         "objectiu": "5-6",
+         "pas": 3,
+         "unitat": "reps",
+         "tipus": "principal",
+         "pes": true
+        },
+        {
+         "id": "rotacio",
+         "nom": "Rotació externa d'espatlla a la politja",
+         "series": 2,
+         "objectiu": "15",
+         "pas": 4,
+         "unitat": "reps",
+         "tipus": "accessori",
+         "pes": true,
+         "costat": "braç"
+        }
+       ]
+      }
      },
      "abans": false
     },
@@ -1880,7 +3526,69 @@
        "15 extensions de tríceps a la politja",
        "12 rems amb manuella · 10 flexions · 30″ de planxa lateral per costat"
       ],
-      "test": false
+      "test": false,
+      "forca": {
+       "mode": "circuit",
+       "voltes": 3,
+       "descansVolta": 120,
+       "cronometra": false,
+       "nota": "",
+       "exercicis": [
+        {
+         "id": "jalobracos",
+         "nom": "Jalons amb els braços estirats a la politja",
+         "series": 1,
+         "objectiu": "12",
+         "pas": 1,
+         "unitat": "reps",
+         "tipus": "principal",
+         "pes": true
+        },
+        {
+         "id": "triceps",
+         "nom": "Extensions de tríceps a la politja",
+         "series": 1,
+         "objectiu": "15",
+         "pas": 2,
+         "unitat": "reps",
+         "tipus": "principal",
+         "pes": true
+        },
+        {
+         "id": "rem",
+         "nom": "Rems amb manuella",
+         "series": 1,
+         "objectiu": "12 per braç",
+         "pas": 3,
+         "unitat": "reps",
+         "tipus": "principal",
+         "pes": true,
+         "costat": "braç"
+        },
+        {
+         "id": "flexions",
+         "nom": "Flexions",
+         "series": 1,
+         "objectiu": "10",
+         "pas": 3,
+         "unitat": "reps",
+         "tipus": "principal",
+         "pes": false
+        },
+        {
+         "id": "planxalat",
+         "nom": "Planxa lateral",
+         "series": 1,
+         "objectiu": "30″ per costat",
+         "pas": 3,
+         "unitat": "temps",
+         "tipus": "principal",
+         "pes": false,
+         "costat": "costat",
+         "segons": 30
+        }
+       ]
+      }
      },
      "abans": false
     },
@@ -1910,7 +3618,76 @@
        "40 m amb 2 manuelles a la mà · 10 pujades al calaix",
        "10 m de gateig · esprint de 9 m. Cronometra cada volta"
       ],
-      "test": false
+      "test": false,
+      "forca": {
+       "mode": "circuit",
+       "voltes": 4,
+       "descansVolta": 180,
+       "cronometra": true,
+       "nota": "Amb l'armilla de 10 kg posada tota l'estona",
+       "exercicis": [
+        {
+         "id": "discos",
+         "nom": "Transport de 2 discos de 10 kg",
+         "series": 1,
+         "objectiu": "40 m",
+         "pas": 1,
+         "unitat": "dist",
+         "tipus": "principal",
+         "pes": false
+        },
+        {
+         "id": "calaix",
+         "nom": "Pujades al calaix",
+         "series": 1,
+         "objectiu": "10",
+         "pas": 1,
+         "unitat": "reps",
+         "tipus": "principal",
+         "pes": false
+        },
+        {
+         "id": "granger",
+         "nom": "Transport de 2 manuelles a la mà",
+         "series": 1,
+         "objectiu": "40 m",
+         "pas": 2,
+         "unitat": "dist",
+         "tipus": "principal",
+         "pes": false
+        },
+        {
+         "id": "calaix",
+         "nom": "Pujades al calaix",
+         "series": 1,
+         "objectiu": "10",
+         "pas": 2,
+         "unitat": "reps",
+         "tipus": "principal",
+         "pes": false
+        },
+        {
+         "id": "gateig",
+         "nom": "Gateig",
+         "series": 1,
+         "objectiu": "10 m",
+         "pas": 3,
+         "unitat": "dist",
+         "tipus": "principal",
+         "pes": false
+        },
+        {
+         "id": "esprint",
+         "nom": "Esprint",
+         "series": 1,
+         "objectiu": "9 m",
+         "pas": 3,
+         "unitat": "dist",
+         "tipus": "principal",
+         "pes": false
+        }
+       ]
+      }
      },
      "abans": false
     },
@@ -1995,7 +3772,65 @@
        "Passeig del granger amb 2 manuelles pesades · 4 × 40 m",
        "Planxa · 3 × 45″"
       ],
-      "test": false
+      "test": false,
+      "forca": {
+       "mode": "series",
+       "exercicis": [
+        {
+         "id": "calaix",
+         "nom": "Pujades al calaix amb armilla i 2 manuelles",
+         "series": 4,
+         "objectiu": "10 per cama",
+         "pas": 0,
+         "unitat": "reps",
+         "tipus": "principal",
+         "pes": true,
+         "costat": "cama"
+        },
+        {
+         "id": "bulgar",
+         "nom": "Esquat búlgar amb manuelles",
+         "series": 2,
+         "objectiu": "8",
+         "pas": 1,
+         "unitat": "reps",
+         "tipus": "principal",
+         "pes": true,
+         "costat": "cama"
+        },
+        {
+         "id": "pesmort",
+         "nom": "Pes mort romanès amb manuelles",
+         "series": 2,
+         "objectiu": "8",
+         "pas": 2,
+         "unitat": "reps",
+         "tipus": "principal",
+         "pes": true
+        },
+        {
+         "id": "granger",
+         "nom": "Passeig del granger amb 2 manuelles pesades",
+         "series": 4,
+         "objectiu": "40 m",
+         "pas": 3,
+         "unitat": "dist",
+         "tipus": "principal",
+         "pes": true
+        },
+        {
+         "id": "planxa",
+         "nom": "Planxa",
+         "series": 3,
+         "objectiu": "45″",
+         "pas": 4,
+         "unitat": "temps",
+         "tipus": "accessori",
+         "pes": false,
+         "segons": 45
+        }
+       ]
+      }
      },
      "abans": false
     },
@@ -2028,7 +3863,64 @@
        "Press banca amb manuelles o fons · 2 × 8, pes moderat",
        "Rotació externa d'espatlla a la politja · 2 × 15"
       ],
-      "test": false
+      "test": false,
+      "forca": {
+       "mode": "series",
+       "exercicis": [
+        {
+         "id": "dominades",
+         "nom": "Dominades",
+         "series": 4,
+         "objectiu": "2 menys del màxim (o negatives de 5″)",
+         "pas": 0,
+         "unitat": "reps",
+         "tipus": "principal",
+         "pes": false
+        },
+        {
+         "id": "jalo",
+         "nom": "Jaló al pit a la politja",
+         "series": 2,
+         "objectiu": "8",
+         "pas": 1,
+         "unitat": "reps",
+         "tipus": "principal",
+         "pes": true
+        },
+        {
+         "id": "rem",
+         "nom": "Rem amb manuella",
+         "series": 2,
+         "objectiu": "8",
+         "pas": 2,
+         "unitat": "reps",
+         "tipus": "principal",
+         "pes": true,
+         "costat": "braç"
+        },
+        {
+         "id": "press",
+         "nom": "Press banca amb manuelles",
+         "series": 2,
+         "objectiu": "8",
+         "pas": 3,
+         "unitat": "reps",
+         "tipus": "principal",
+         "pes": true
+        },
+        {
+         "id": "rotacio",
+         "nom": "Rotació externa d'espatlla a la politja",
+         "series": 2,
+         "objectiu": "15",
+         "pas": 4,
+         "unitat": "reps",
+         "tipus": "accessori",
+         "pes": true,
+         "costat": "braç"
+        }
+       ]
+      }
      },
      "abans": false
     },
@@ -2088,7 +3980,69 @@
        "15 extensions de tríceps a la politja",
        "12 rems amb manuella · 10 flexions · 30″ de planxa lateral per costat"
       ],
-      "test": false
+      "test": false,
+      "forca": {
+       "mode": "circuit",
+       "voltes": 2,
+       "descansVolta": 120,
+       "cronometra": false,
+       "nota": "",
+       "exercicis": [
+        {
+         "id": "jalobracos",
+         "nom": "Jalons amb els braços estirats a la politja",
+         "series": 1,
+         "objectiu": "12",
+         "pas": 1,
+         "unitat": "reps",
+         "tipus": "principal",
+         "pes": true
+        },
+        {
+         "id": "triceps",
+         "nom": "Extensions de tríceps a la politja",
+         "series": 1,
+         "objectiu": "15",
+         "pas": 2,
+         "unitat": "reps",
+         "tipus": "principal",
+         "pes": true
+        },
+        {
+         "id": "rem",
+         "nom": "Rems amb manuella",
+         "series": 1,
+         "objectiu": "12 per braç",
+         "pas": 3,
+         "unitat": "reps",
+         "tipus": "principal",
+         "pes": true,
+         "costat": "braç"
+        },
+        {
+         "id": "flexions",
+         "nom": "Flexions",
+         "series": 1,
+         "objectiu": "10",
+         "pas": 3,
+         "unitat": "reps",
+         "tipus": "principal",
+         "pes": false
+        },
+        {
+         "id": "planxalat",
+         "nom": "Planxa lateral",
+         "series": 1,
+         "objectiu": "30″ per costat",
+         "pas": 3,
+         "unitat": "temps",
+         "tipus": "principal",
+         "pes": false,
+         "costat": "costat",
+         "segons": 30
+        }
+       ]
+      }
      },
      "abans": false
     },
@@ -2118,7 +4072,76 @@
        "40 m amb 2 manuelles a la mà · 10 pujades al calaix",
        "10 m de gateig · esprint de 9 m. Cronometra cada volta"
       ],
-      "test": false
+      "test": false,
+      "forca": {
+       "mode": "circuit",
+       "voltes": 3,
+       "descansVolta": 180,
+       "cronometra": true,
+       "nota": "Amb l'armilla de 10 kg posada tota l'estona",
+       "exercicis": [
+        {
+         "id": "discos",
+         "nom": "Transport de 2 discos de 10 kg",
+         "series": 1,
+         "objectiu": "40 m",
+         "pas": 1,
+         "unitat": "dist",
+         "tipus": "principal",
+         "pes": false
+        },
+        {
+         "id": "calaix",
+         "nom": "Pujades al calaix",
+         "series": 1,
+         "objectiu": "10",
+         "pas": 1,
+         "unitat": "reps",
+         "tipus": "principal",
+         "pes": false
+        },
+        {
+         "id": "granger",
+         "nom": "Transport de 2 manuelles a la mà",
+         "series": 1,
+         "objectiu": "40 m",
+         "pas": 2,
+         "unitat": "dist",
+         "tipus": "principal",
+         "pes": false
+        },
+        {
+         "id": "calaix",
+         "nom": "Pujades al calaix",
+         "series": 1,
+         "objectiu": "10",
+         "pas": 2,
+         "unitat": "reps",
+         "tipus": "principal",
+         "pes": false
+        },
+        {
+         "id": "gateig",
+         "nom": "Gateig",
+         "series": 1,
+         "objectiu": "10 m",
+         "pas": 3,
+         "unitat": "dist",
+         "tipus": "principal",
+         "pes": false
+        },
+        {
+         "id": "esprint",
+         "nom": "Esprint",
+         "series": 1,
+         "objectiu": "9 m",
+         "pas": 3,
+         "unitat": "dist",
+         "tipus": "principal",
+         "pes": false
+        }
+       ]
+      }
      },
      "abans": false
     },
@@ -2203,7 +4226,65 @@
        "Passeig del granger amb 2 manuelles pesades · 4 × 40 m",
        "Planxa · 3 × 45″"
       ],
-      "test": false
+      "test": false,
+      "forca": {
+       "mode": "series",
+       "exercicis": [
+        {
+         "id": "calaix",
+         "nom": "Pujades al calaix amb armilla i 2 manuelles",
+         "series": 4,
+         "objectiu": "10 per cama",
+         "pas": 0,
+         "unitat": "reps",
+         "tipus": "principal",
+         "pes": true,
+         "costat": "cama"
+        },
+        {
+         "id": "bulgar",
+         "nom": "Esquat búlgar amb manuelles",
+         "series": 3,
+         "objectiu": "5",
+         "pas": 1,
+         "unitat": "reps",
+         "tipus": "principal",
+         "pes": true,
+         "costat": "cama"
+        },
+        {
+         "id": "pesmort",
+         "nom": "Pes mort romanès amb manuelles",
+         "series": 3,
+         "objectiu": "5",
+         "pas": 2,
+         "unitat": "reps",
+         "tipus": "principal",
+         "pes": true
+        },
+        {
+         "id": "granger",
+         "nom": "Passeig del granger amb 2 manuelles pesades",
+         "series": 4,
+         "objectiu": "40 m",
+         "pas": 3,
+         "unitat": "dist",
+         "tipus": "principal",
+         "pes": true
+        },
+        {
+         "id": "planxa",
+         "nom": "Planxa",
+         "series": 3,
+         "objectiu": "45″",
+         "pas": 4,
+         "unitat": "temps",
+         "tipus": "accessori",
+         "pes": false,
+         "segons": 45
+        }
+       ]
+      }
      },
      "abans": false
     },
@@ -2236,7 +4317,64 @@
        "Press banca amb manuelles o fons · 3 × 5",
        "Rotació externa d'espatlla a la politja · 2 × 15"
       ],
-      "test": false
+      "test": false,
+      "forca": {
+       "mode": "series",
+       "exercicis": [
+        {
+         "id": "dominades",
+         "nom": "Dominades",
+         "series": 4,
+         "objectiu": "2 menys del màxim (o negatives de 5″)",
+         "pas": 0,
+         "unitat": "reps",
+         "tipus": "principal",
+         "pes": false
+        },
+        {
+         "id": "jalo",
+         "nom": "Jaló al pit a la politja",
+         "series": 3,
+         "objectiu": "5",
+         "pas": 1,
+         "unitat": "reps",
+         "tipus": "principal",
+         "pes": true
+        },
+        {
+         "id": "rem",
+         "nom": "Rem amb manuella",
+         "series": 3,
+         "objectiu": "5",
+         "pas": 2,
+         "unitat": "reps",
+         "tipus": "principal",
+         "pes": true,
+         "costat": "braç"
+        },
+        {
+         "id": "press",
+         "nom": "Press banca amb manuelles",
+         "series": 3,
+         "objectiu": "5",
+         "pas": 3,
+         "unitat": "reps",
+         "tipus": "principal",
+         "pes": true
+        },
+        {
+         "id": "rotacio",
+         "nom": "Rotació externa d'espatlla a la politja",
+         "series": 2,
+         "objectiu": "15",
+         "pas": 4,
+         "unitat": "reps",
+         "tipus": "accessori",
+         "pes": true,
+         "costat": "braç"
+        }
+       ]
+      }
      },
      "abans": false
     },
@@ -2296,7 +4434,69 @@
        "15 extensions de tríceps a la politja",
        "12 rems amb manuella · 10 flexions · 30″ de planxa lateral per costat"
       ],
-      "test": false
+      "test": false,
+      "forca": {
+       "mode": "circuit",
+       "voltes": 3,
+       "descansVolta": 120,
+       "cronometra": false,
+       "nota": "",
+       "exercicis": [
+        {
+         "id": "jalobracos",
+         "nom": "Jalons amb els braços estirats a la politja",
+         "series": 1,
+         "objectiu": "12",
+         "pas": 1,
+         "unitat": "reps",
+         "tipus": "principal",
+         "pes": true
+        },
+        {
+         "id": "triceps",
+         "nom": "Extensions de tríceps a la politja",
+         "series": 1,
+         "objectiu": "15",
+         "pas": 2,
+         "unitat": "reps",
+         "tipus": "principal",
+         "pes": true
+        },
+        {
+         "id": "rem",
+         "nom": "Rems amb manuella",
+         "series": 1,
+         "objectiu": "12 per braç",
+         "pas": 3,
+         "unitat": "reps",
+         "tipus": "principal",
+         "pes": true,
+         "costat": "braç"
+        },
+        {
+         "id": "flexions",
+         "nom": "Flexions",
+         "series": 1,
+         "objectiu": "10",
+         "pas": 3,
+         "unitat": "reps",
+         "tipus": "principal",
+         "pes": false
+        },
+        {
+         "id": "planxalat",
+         "nom": "Planxa lateral",
+         "series": 1,
+         "objectiu": "30″ per costat",
+         "pas": 3,
+         "unitat": "temps",
+         "tipus": "principal",
+         "pes": false,
+         "costat": "costat",
+         "segons": 30
+        }
+       ]
+      }
      },
      "abans": false
     },
@@ -2405,7 +4605,65 @@
        "Passeig del granger amb 2 manuelles pesades · 4 × 40 m",
        "Planxa · 3 × 45″"
       ],
-      "test": false
+      "test": false,
+      "forca": {
+       "mode": "series",
+       "exercicis": [
+        {
+         "id": "calaix",
+         "nom": "Pujades al calaix amb armilla i 2 manuelles",
+         "series": 4,
+         "objectiu": "10 per cama",
+         "pas": 0,
+         "unitat": "reps",
+         "tipus": "principal",
+         "pes": true,
+         "costat": "cama"
+        },
+        {
+         "id": "bulgar",
+         "nom": "Esquat búlgar amb manuelles",
+         "series": 3,
+         "objectiu": "5",
+         "pas": 1,
+         "unitat": "reps",
+         "tipus": "principal",
+         "pes": true,
+         "costat": "cama"
+        },
+        {
+         "id": "pesmort",
+         "nom": "Pes mort romanès amb manuelles",
+         "series": 3,
+         "objectiu": "5",
+         "pas": 2,
+         "unitat": "reps",
+         "tipus": "principal",
+         "pes": true
+        },
+        {
+         "id": "granger",
+         "nom": "Passeig del granger amb 2 manuelles pesades",
+         "series": 4,
+         "objectiu": "40 m",
+         "pas": 3,
+         "unitat": "dist",
+         "tipus": "principal",
+         "pes": true
+        },
+        {
+         "id": "planxa",
+         "nom": "Planxa",
+         "series": 3,
+         "objectiu": "45″",
+         "pas": 4,
+         "unitat": "temps",
+         "tipus": "accessori",
+         "pes": false,
+         "segons": 45
+        }
+       ]
+      }
      },
      "abans": false
     },
@@ -2438,7 +4696,64 @@
        "Press banca amb manuelles o fons · 3 × 5",
        "Rotació externa d'espatlla a la politja · 2 × 15"
       ],
-      "test": false
+      "test": false,
+      "forca": {
+       "mode": "series",
+       "exercicis": [
+        {
+         "id": "dominades",
+         "nom": "Dominades",
+         "series": 4,
+         "objectiu": "2 menys del màxim (o negatives de 5″)",
+         "pas": 0,
+         "unitat": "reps",
+         "tipus": "principal",
+         "pes": false
+        },
+        {
+         "id": "jalo",
+         "nom": "Jaló al pit a la politja",
+         "series": 3,
+         "objectiu": "5",
+         "pas": 1,
+         "unitat": "reps",
+         "tipus": "principal",
+         "pes": true
+        },
+        {
+         "id": "rem",
+         "nom": "Rem amb manuella",
+         "series": 3,
+         "objectiu": "5",
+         "pas": 2,
+         "unitat": "reps",
+         "tipus": "principal",
+         "pes": true,
+         "costat": "braç"
+        },
+        {
+         "id": "press",
+         "nom": "Press banca amb manuelles",
+         "series": 3,
+         "objectiu": "5",
+         "pas": 3,
+         "unitat": "reps",
+         "tipus": "principal",
+         "pes": true
+        },
+        {
+         "id": "rotacio",
+         "nom": "Rotació externa d'espatlla a la politja",
+         "series": 2,
+         "objectiu": "15",
+         "pas": 4,
+         "unitat": "reps",
+         "tipus": "accessori",
+         "pes": true,
+         "costat": "braç"
+        }
+       ]
+      }
      },
      "abans": false
     },
@@ -2497,7 +4812,69 @@
        "15 extensions de tríceps a la politja",
        "12 rems amb manuella · 10 flexions · 30″ de planxa lateral per costat"
       ],
-      "test": false
+      "test": false,
+      "forca": {
+       "mode": "circuit",
+       "voltes": 3,
+       "descansVolta": 120,
+       "cronometra": false,
+       "nota": "",
+       "exercicis": [
+        {
+         "id": "jalobracos",
+         "nom": "Jalons amb els braços estirats a la politja",
+         "series": 1,
+         "objectiu": "12",
+         "pas": 1,
+         "unitat": "reps",
+         "tipus": "principal",
+         "pes": true
+        },
+        {
+         "id": "triceps",
+         "nom": "Extensions de tríceps a la politja",
+         "series": 1,
+         "objectiu": "15",
+         "pas": 2,
+         "unitat": "reps",
+         "tipus": "principal",
+         "pes": true
+        },
+        {
+         "id": "rem",
+         "nom": "Rems amb manuella",
+         "series": 1,
+         "objectiu": "12 per braç",
+         "pas": 3,
+         "unitat": "reps",
+         "tipus": "principal",
+         "pes": true,
+         "costat": "braç"
+        },
+        {
+         "id": "flexions",
+         "nom": "Flexions",
+         "series": 1,
+         "objectiu": "10",
+         "pas": 3,
+         "unitat": "reps",
+         "tipus": "principal",
+         "pes": false
+        },
+        {
+         "id": "planxalat",
+         "nom": "Planxa lateral",
+         "series": 1,
+         "objectiu": "30″ per costat",
+         "pas": 3,
+         "unitat": "temps",
+         "tipus": "principal",
+         "pes": false,
+         "costat": "costat",
+         "segons": 30
+        }
+       ]
+      }
      },
      "abans": false
     },
@@ -2525,7 +4902,76 @@
        "Amb l'armilla de 10 kg: 40 m discos + 10 calaix + 40 m manuelles + 10 calaix + 10 m gateig + esprint 9 m",
        "2 cops, 4′ de descans. Apunta el temps de cada volta"
       ],
-      "test": false
+      "test": false,
+      "forca": {
+       "mode": "circuit",
+       "voltes": 2,
+       "descansVolta": 240,
+       "cronometra": true,
+       "nota": "Amb l'armilla de 10 kg posada tota l'estona",
+       "exercicis": [
+        {
+         "id": "discos",
+         "nom": "Transport de 2 discos de 10 kg",
+         "series": 1,
+         "objectiu": "40 m",
+         "pas": 0,
+         "unitat": "dist",
+         "tipus": "principal",
+         "pes": false
+        },
+        {
+         "id": "calaix",
+         "nom": "Pujades al calaix",
+         "series": 1,
+         "objectiu": "10",
+         "pas": 0,
+         "unitat": "reps",
+         "tipus": "principal",
+         "pes": false
+        },
+        {
+         "id": "granger",
+         "nom": "Transport de 2 manuelles a la mà",
+         "series": 1,
+         "objectiu": "40 m",
+         "pas": 0,
+         "unitat": "dist",
+         "tipus": "principal",
+         "pes": false
+        },
+        {
+         "id": "calaix",
+         "nom": "Pujades al calaix",
+         "series": 1,
+         "objectiu": "10",
+         "pas": 0,
+         "unitat": "reps",
+         "tipus": "principal",
+         "pes": false
+        },
+        {
+         "id": "gateig",
+         "nom": "Gateig",
+         "series": 1,
+         "objectiu": "10 m",
+         "pas": 0,
+         "unitat": "dist",
+         "tipus": "principal",
+         "pes": false
+        },
+        {
+         "id": "esprint",
+         "nom": "Esprint",
+         "series": 1,
+         "objectiu": "9 m",
+         "pas": 0,
+         "unitat": "dist",
+         "tipus": "principal",
+         "pes": false
+        }
+       ]
+      }
      },
      "abans": false
     },
@@ -2610,7 +5056,65 @@
        "Passeig del granger amb 2 manuelles pesades · 4 × 40 m",
        "Planxa · 3 × 45″"
       ],
-      "test": false
+      "test": false,
+      "forca": {
+       "mode": "series",
+       "exercicis": [
+        {
+         "id": "calaix",
+         "nom": "Pujades al calaix amb armilla i 2 manuelles",
+         "series": 4,
+         "objectiu": "10 per cama",
+         "pas": 0,
+         "unitat": "reps",
+         "tipus": "principal",
+         "pes": true,
+         "costat": "cama"
+        },
+        {
+         "id": "bulgar",
+         "nom": "Esquat búlgar amb manuelles",
+         "series": 2,
+         "objectiu": "5",
+         "pas": 1,
+         "unitat": "reps",
+         "tipus": "principal",
+         "pes": true,
+         "costat": "cama"
+        },
+        {
+         "id": "pesmort",
+         "nom": "Pes mort romanès amb manuelles",
+         "series": 2,
+         "objectiu": "5",
+         "pas": 2,
+         "unitat": "reps",
+         "tipus": "principal",
+         "pes": true
+        },
+        {
+         "id": "granger",
+         "nom": "Passeig del granger amb 2 manuelles pesades",
+         "series": 4,
+         "objectiu": "40 m",
+         "pas": 3,
+         "unitat": "dist",
+         "tipus": "principal",
+         "pes": true
+        },
+        {
+         "id": "planxa",
+         "nom": "Planxa",
+         "series": 3,
+         "objectiu": "45″",
+         "pas": 4,
+         "unitat": "temps",
+         "tipus": "accessori",
+         "pes": false,
+         "segons": 45
+        }
+       ]
+      }
      },
      "abans": false
     },
@@ -2643,7 +5147,64 @@
        "Press banca amb manuelles o fons · lleugera, 2 × 5",
        "Rotació externa d'espatlla a la politja · 2 × 15"
       ],
-      "test": false
+      "test": false,
+      "forca": {
+       "mode": "series",
+       "exercicis": [
+        {
+         "id": "dominades",
+         "nom": "Dominades",
+         "series": 4,
+         "objectiu": "2 menys del màxim (o negatives de 5″)",
+         "pas": 0,
+         "unitat": "reps",
+         "tipus": "principal",
+         "pes": false
+        },
+        {
+         "id": "jalo",
+         "nom": "Jaló al pit a la politja",
+         "series": 2,
+         "objectiu": "5",
+         "pas": 1,
+         "unitat": "reps",
+         "tipus": "principal",
+         "pes": true
+        },
+        {
+         "id": "rem",
+         "nom": "Rem amb manuella",
+         "series": 2,
+         "objectiu": "5",
+         "pas": 2,
+         "unitat": "reps",
+         "tipus": "principal",
+         "pes": true,
+         "costat": "braç"
+        },
+        {
+         "id": "press",
+         "nom": "Press banca amb manuelles",
+         "series": 2,
+         "objectiu": "5",
+         "pas": 3,
+         "unitat": "reps",
+         "tipus": "principal",
+         "pes": true
+        },
+        {
+         "id": "rotacio",
+         "nom": "Rotació externa d'espatlla a la politja",
+         "series": 2,
+         "objectiu": "15",
+         "pas": 4,
+         "unitat": "reps",
+         "tipus": "accessori",
+         "pes": true,
+         "costat": "braç"
+        }
+       ]
+      }
      },
      "abans": false
     },
@@ -2703,7 +5264,69 @@
        "15 extensions de tríceps a la politja",
        "12 rems amb manuella · 10 flexions · 30″ de planxa lateral per costat"
       ],
-      "test": false
+      "test": false,
+      "forca": {
+       "mode": "circuit",
+       "voltes": 2,
+       "descansVolta": 120,
+       "cronometra": false,
+       "nota": "",
+       "exercicis": [
+        {
+         "id": "jalobracos",
+         "nom": "Jalons amb els braços estirats a la politja",
+         "series": 1,
+         "objectiu": "12",
+         "pas": 1,
+         "unitat": "reps",
+         "tipus": "principal",
+         "pes": true
+        },
+        {
+         "id": "triceps",
+         "nom": "Extensions de tríceps a la politja",
+         "series": 1,
+         "objectiu": "15",
+         "pas": 2,
+         "unitat": "reps",
+         "tipus": "principal",
+         "pes": true
+        },
+        {
+         "id": "rem",
+         "nom": "Rems amb manuella",
+         "series": 1,
+         "objectiu": "12 per braç",
+         "pas": 3,
+         "unitat": "reps",
+         "tipus": "principal",
+         "pes": true,
+         "costat": "braç"
+        },
+        {
+         "id": "flexions",
+         "nom": "Flexions",
+         "series": 1,
+         "objectiu": "10",
+         "pas": 3,
+         "unitat": "reps",
+         "tipus": "principal",
+         "pes": false
+        },
+        {
+         "id": "planxalat",
+         "nom": "Planxa lateral",
+         "series": 1,
+         "objectiu": "30″ per costat",
+         "pas": 3,
+         "unitat": "temps",
+         "tipus": "principal",
+         "pes": false,
+         "costat": "costat",
+         "segons": 30
+        }
+       ]
+      }
      },
      "abans": false
     },

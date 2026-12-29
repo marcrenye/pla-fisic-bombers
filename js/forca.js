@@ -1,0 +1,359 @@
+// Comptador guiat de les sessions de força: sèries, descansos entre sèries i entre exercicis, voltes dels circuits.
+// L'estat en marxa es desa a localStorage perquè, si surts de l'app, en tornar continuï on eres.
+
+const CLAU_LOCAL = 'pfb-forca-en-marxa';
+const DESC = { principal: 90, accessori: 60, exercici: 120, circuitEx: 0 };
+
+export function creaForca({ store, esc, render, dibuixos, darrerPes, estructura }) {
+  // ---------- descansos desats (es recorden per a les properes sessions) ----------
+  const llegeixDesc = (clau, defecte) => { const v = store.llegeix('descansos', clau); return v && Number.isFinite(v.s) ? v.s : defecte; };
+  const desaDesc = (clau, s) => store.posa('descansos', clau, { s });
+  const descSerie = (e) => llegeixDesc(`serie:${e.id}`, e.tipus === 'accessori' ? DESC.accessori : DESC.principal);
+  const descExercici = () => llegeixDesc('exercici', DESC.exercici);
+  const descCircuitEx = () => llegeixDesc('circuit-exercici', DESC.circuitEx);
+  const clauVolta = (titol) => `volta:${titol.split('·')[0].trim()}`;
+  const descVolta = (est, titol) => llegeixDesc(clauVolta(titol), est.descansVolta || 120);
+
+  // Canvis de sèries o voltes abans de començar (només per a aquesta sessió)
+  const ajustos = {};
+  const seriesDe = (clau, ei, e) => ajustos[clau]?.series?.[ei] ?? e.series;
+  const voltesDe = (clau, est) => ajustos[clau]?.voltes ?? est.voltes;
+
+  // ---------- format ----------
+  const mmss = (s) => { s = Math.max(0, Math.round(s)); const h = Math.floor(s / 3600), m = Math.floor((s % 3600) / 60), x = s % 60;
+    return h ? `${h}:${String(m).padStart(2, '0')}:${String(x).padStart(2, '0')}` : `${m}:${String(x).padStart(2, '0')}`; };
+  const durTxt = (s) => (s >= 60 ? `${Math.floor(s / 60)}′${s % 60 ? `${String(s % 60).padStart(2, '0')}″` : ''}` : `${s}″`);
+  function objectiuTxt(e) {
+    if (e.unitat === 'temps') return `${e.segons}″${e.costat ? ' per costat' : ''}`;
+    if (e.unitat === 'dist') return e.objectiu;
+    const m = e.objectiu.match(/^(\d+(?:-\d+)?)( per (?:cama|braç))?$/);
+    return m ? `${m[1]} repeticions${m[2] || ''}` : e.objectiu;
+  }
+  function notaCostat(e) {
+    if (!e.costat || e.unitat === 'temps') return '';
+    if (e.id === 'calaix') return 'Alterna les cames: la meitat de les pujades amb cada una.';
+    return e.costat === 'cama' ? 'Fes-les totes amb una cama i després amb l\'altra.' : 'Fes-les totes amb un braç i després amb l\'altre.';
+  }
+
+  // ---------- passos de la sessió ----------
+  function passos(clau, est, titol) {
+    const ps = [];
+    const exs = est.exercicis;
+    const serie = (ei, e, extra) => {
+      if (e.unitat === 'temps' && e.costat) {
+        ps.push({ t: 'serie', ei, ...extra, costatTxt: 'Costat dret', primer: true });
+        ps.push({ t: 'serie', ei, ...extra, costatTxt: 'Costat esquerre' });
+      } else ps.push({ t: 'serie', ei, ...extra });
+    };
+    if (est.mode === 'circuit') {
+      const V = voltesDe(clau, est);
+      for (let v = 1; v <= V; v++) {
+        exs.forEach((e, ei) => {
+          serie(ei, e, { volta: v, V });
+          if (ei < exs.length - 1 && descCircuitEx() > 0) ps.push({ t: 'descans', dur: descCircuitEx(), motiu: 'exercici', seg: ei + 1 });
+        });
+        if (v < V) ps.push({ t: 'descans', dur: descVolta(est, titol), motiu: 'volta', seg: 0 });
+      }
+    } else {
+      exs.forEach((e, ei) => {
+        const n = seriesDe(clau, ei, e);
+        for (let k = 1; k <= n; k++) {
+          serie(ei, e, { k, n });
+          if (k < n) ps.push({ t: 'descans', dur: descSerie(e), motiu: 'serie', seg: ei });
+        }
+        if (ei < exs.length - 1) ps.push({ t: 'descans', dur: descExercici(), motiu: 'exercici', seg: ei + 1 });
+      });
+    }
+    return ps;
+  }
+
+  // ---------- estat en marxa ----------
+  let st = null;
+  try { st = JSON.parse(localStorage.getItem(CLAU_LOCAL) || 'null'); } catch (e) { st = null; }
+  const desa = () => { try { if (st) localStorage.setItem(CLAU_LOCAL, JSON.stringify(st)); else localStorage.removeItem(CLAU_LOCAL); } catch (e) { /* res */ } };
+  let interval = null;
+  let wakeLock = null;
+
+  function so(freq = 880, ms = 180) {
+    try {
+      const ac = so.ac || (so.ac = new (window.AudioContext || window.webkitAudioContext)());
+      if (ac.state === 'suspended') ac.resume();
+      const o = ac.createOscillator(); const g = ac.createGain();
+      o.frequency.value = freq; o.connect(g); g.connect(ac.destination);
+      g.gain.setValueAtTime(0.25, ac.currentTime); g.gain.exponentialRampToValueAtTime(0.001, ac.currentTime + ms / 1000);
+      o.start(); o.stop(ac.currentTime + ms / 1000);
+    } catch (e) { /* sense so */ }
+    try { navigator.vibrate?.(ms > 200 ? [300, 100, 300] : 120); } catch (e) { /* sense vibració */ }
+  }
+  const demanaPantalla = () => { try { navigator.wakeLock?.request('screen').then((w) => { wakeLock = w; }).catch(() => {}); } catch (e) { /* res */ } };
+  const arrenca = () => { clearInterval(interval); interval = setInterval(tic, 250); demanaPantalla(); };
+  document.addEventListener('visibilitychange', () => { if (st && document.visibilityState === 'visible') { demanaPantalla(); tic(); } });
+
+  function comenca(data, franja, s) {
+    const clau = `${data}|${franja}`;
+    const est = estructura(s);
+    if (!est) return;
+    const ara = Date.now();
+    st = { clau, data, franja, titol: s.titol, est, np: (s.passos || []).length, ps: passos(clau, est, s.titol), idx: 0, inici: ara, fase: ara, compte: null, extra: 0,
+      voltaInici: ara, voltes: [], fetes: [] };
+    desa(); so(660); arrenca(); render();
+    document.getElementById('fc')?.scrollIntoView({ block: 'start' });
+  }
+
+  // Passa al pas següent; «quan» és el moment en què acaba el pas actual (per si l'app era tancada)
+  function seguent(quan = Date.now(), marcaFeta = false) {
+    const p = st.ps[st.idx];
+    if (marcaFeta && p.t === 'serie') st.fetes.push(st.idx);
+    // Final de volta d'un circuit: l'últim exercici de la volta
+    if (st.est.mode === 'circuit' && p.t === 'serie' && p.ei === st.est.exercicis.length - 1 && !p.primer) {
+      st.voltes.push(Math.round((quan - st.voltaInici) / 1000));
+    }
+    st.idx++;
+    st.fase = quan; st.compte = null; st.extra = 0; st.avis = null;
+    if (st.idx >= st.ps.length) return acaba(quan);
+    const n = st.ps[st.idx];
+    if (st.est.mode === 'circuit' && n.t === 'serie' && n.ei === 0 && (n.primer || !n.costatTxt)) st.voltaInici = quan;
+    if (n.t === 'serie' && n.costatTxt && !n.primer) st.compte = quan;   // el segon costat comença sol
+    so(n.t === 'serie' ? 990 : 660, n.t === 'serie' ? 320 : 180);
+    desa(); render();
+  }
+
+  function tic() {
+    if (!st) return;
+    const p = st.ps[st.idx];
+    const ara = Date.now();
+    if (p.t === 'descans') {
+      const fi = st.fase + (p.dur + st.extra) * 1000;
+      const queda = Math.ceil((fi - ara) / 1000);
+      if (queda <= 3 && queda > 0 && queda !== st.avis) { st.avis = queda; so(520, 90); }
+      if (ara >= fi) return seguent(fi);
+    } else if (p.t === 'serie' && st.compte) {
+      const e = st.est.exercicis[p.ei];
+      const fi = st.compte + e.segons * 1000;
+      const queda = Math.ceil((fi - ara) / 1000);
+      if (queda <= 3 && queda > 0 && queda !== st.avis) { st.avis = queda; so(520, 90); }
+      if (ara >= fi) return seguent(fi, true);
+    }
+    pinta();
+  }
+
+  function acaba(quan = Date.now(), parcial = false) {
+    clearInterval(interval); interval = null;
+    try { wakeLock?.release(); } catch (e) { /* res */ }
+    wakeLock = null;
+    if (!st) return;
+    const segons = Math.round((quan - st.inici) / 1000);
+    const series = st.fetes.filter((i) => !st.ps[i].primer).length;
+    const r = store.llegeix('registre', st.clau) || {};
+    store.posa('registre', st.clau, {
+      ...r, feta: true, durada: Math.max(1, Math.round(segons / 60)),
+      passos: parcial ? r.passos : Array.from({ length: st.np }, () => true),
+      forca: { inici: st.inici, fi: quan, segons, series, total: st.ps.filter((p) => p.t === 'serie' && !p.primer).length, voltes: st.voltes, parcial },
+    });
+    st = null; desa();
+    so(440, 400);
+    render();
+    document.querySelector('.fc-resum')?.scrollIntoView({ block: 'start' });
+  }
+
+  // ---------- vistes ----------
+  const comptador = (k, valor, etiqueta, pas = 15) => `<div class="fc-pas" role="group" aria-label="${esc(etiqueta)}">
+      <button type="button" class="btn petit" data-accio="fc-ajust" data-k="${k}" data-d="${-pas}" aria-label="Menys">−</button>
+      <span>${valor}</span>
+      <button type="button" class="btn petit" data-accio="fc-ajust" data-k="${k}" data-d="${pas}" aria-label="Més">+</button></div>`;
+
+  function preparacio(data, franja, s, est) {
+    const clau = `${data}|${franja}`;
+    const circuit = est.mode === 'circuit';
+    return `<section class="bloc fc-prep">
+      <div class="titol-bloc"><h2>Comptador guiat</h2></div>
+      <p class="ajuda">Revisa les sèries i els descansos abans de començar. Els descansos que canviïs es recordaran per a les properes sessions.</p>
+      ${est.nota ? `<p class="fc-nota">${esc(est.nota)}</p>` : ''}
+      <div class="fc-config">
+        ${circuit ? `
+          <div class="fc-fila"><div><strong>Voltes</strong><small>${est.exercicis.length} exercicis per volta</small></div>${comptador(`voltes|${clau}`, voltesDe(clau, est), 'Voltes', 1)}</div>
+          <div class="fc-fila"><div><strong>Descans entre voltes</strong></div>${comptador(`volta|${s.titol}|${est.descansVolta || 120}`, durTxt(descVolta(est, s.titol)), 'Descans entre voltes')}</div>
+          <div class="fc-fila"><div><strong>Descans entre exercicis</strong><small>${descCircuitEx() ? '' : 'Ara: seguits, sense descans'}</small></div>${comptador('circuit-exercici', durTxt(descCircuitEx()), 'Descans entre exercicis')}</div>
+          <ol class="fc-llista-ex">${est.exercicis.map((e) => `<li>${esc(e.nom)} · <strong>${esc(objectiuTxt(e))}</strong></li>`).join('')}</ol>`
+        : `${est.exercicis.map((e, ei) => `<div class="fc-ex">
+            <div class="fc-ex-nom"><strong>${ei + 1}. ${esc(e.nom)}</strong><small>${esc(objectiuTxt(e))}</small></div>
+            <div class="fc-fila"><span>Sèries</span>${comptador(`series|${clau}|${ei}`, seriesDe(clau, ei, e), 'Sèries', 1)}</div>
+            <div class="fc-fila"><span>Descans entre sèries</span>${comptador(`serie|${e.id}|${e.tipus}`, durTxt(descSerie(e)), 'Descans entre sèries')}</div>
+          </div>`).join('')}
+          <div class="fc-fila fc-global"><div><strong>Descans entre exercicis</strong></div>${comptador('exercici', durTxt(descExercici()), 'Descans entre exercicis')}</div>`}
+      </div>
+      <button class="btn gran primari fc-comenca" type="button" data-accio="fc-comenca" data-data="${data}" data-franja="${franja}">Començar la sessió</button>
+    </section>`;
+  }
+
+  function resum(r) {
+    const f = r.forca;
+    return `<section class="bloc fc-resum">
+      <h2>✓ Sessió feta${f.parcial ? ' (acabada abans d\'hora)' : ''}</h2>
+      <div class="fc-xifres">
+        <div><span>Temps total</span><strong>${mmss(f.segons)}</strong></div>
+        <div><span>Sèries fetes</span><strong>${f.series} / ${f.total}</strong></div>
+      </div>
+      ${f.voltes?.length ? `<p><strong>Temps de cada volta:</strong> ${f.voltes.map((v, i) => `${i + 1}a: ${mmss(v)}`).join(' · ')}</p>` : ''}
+    </section>`;
+  }
+
+  // Llista de la sessió: cada exercici amb les seves sèries (o cada volta)
+  function llista() {
+    const est = st.est;
+    const fet = new Set(st.fetes);
+    const actual = st.ps[st.idx];
+    const marca = (i) => (fet.has(i) ? 'fet' : i === st.idx || (actual.t === 'descans' && i === st.idx + 1) ? 'ara' : '');
+    if (est.mode === 'circuit') {
+      const V = st.ps.reduce((m, p) => Math.max(m, p.volta || 0), 0);
+      return `<ol class="fc-llista">${Array.from({ length: V }, (_, v) => `<li><span class="fc-li-nom">Volta ${v + 1}${st.voltes[v] != null ? ` · ${mmss(st.voltes[v])}` : ''}</span><span class="fc-punts">
+        ${st.ps.map((p, i) => (p.t === 'serie' && p.volta === v + 1 && !p.primer ? `<i class="${marca(i) || (p.costatTxt && marca(i - 1))}" title="${esc(est.exercicis[p.ei].nom)}"></i>` : '')).join('')}</span></li>`).join('')}</ol>`;
+    }
+    return `<ol class="fc-llista">${est.exercicis.map((e, ei) => `<li><span class="fc-li-nom">${esc(e.nom)}</span><span class="fc-punts">
+      ${st.ps.map((p, i) => (p.t === 'serie' && p.ei === ei && !p.primer ? `<i class="${marca(i) || (p.costatTxt && marca(i - 1))}"></i>` : '')).join('')}</span></li>`).join('')}</ol>`;
+  }
+
+  function pantalla() {
+    const p = st.ps[st.idx];
+    const est = st.est;
+    const total = `<div class="fc-sup"><span>Temps total <strong id="fc-total">${mmss((Date.now() - st.inici) / 1000)}</strong></span>
+      <button class="btn petit" type="button" data-accio="fc-atura">Acabar aquí</button></div>`;
+    if (p.t === 'descans') {
+      const seg = st.ps[st.idx + 1];
+      const e = est.exercicis[seg.ei];
+      const d = dibuixos(e.id);
+      const titol = p.motiu === 'serie' ? 'Descans entre sèries' : p.motiu === 'volta' ? 'Descans entre voltes' : 'Descans · canvi d\'exercici';
+      const quin = est.mode === 'circuit' ? `Volta ${seg.volta} de ${seg.V} · ${e.nom}` : `${e.nom} · sèrie ${seg.k} de ${seg.n}`;
+      return `<section class="bloc fc fc-descans" id="fc">
+        ${total}
+        <p class="fc-fase">${titol}</p>
+        <p class="fc-gran" id="fc-temps">${mmss(p.dur + st.extra - (Date.now() - st.fase) / 1000)}</p>
+        <div class="fc-barra"><i id="fc-barra"></i></div>
+        <p class="fc-seg">Següent: <strong>${esc(quin)}</strong> · ${esc(objectiuTxt(e))}</p>
+        ${d ? `<div class="fc-dibuixos petits">${d.svgs.join('')}</div>` : ''}
+        <div class="botons fc-botons">
+          <button class="btn gran primari" type="button" data-accio="fc-salta">Saltar el descans</button>
+          <button class="btn gran" type="button" data-accio="fc-mes30">+30″</button>
+        </div>
+        <button class="btn petit fc-desfes" type="button" data-accio="fc-desfes">‹ No l'he acabada: tornar a la sèrie</button>
+      </section>`;
+    }
+    const e = est.exercicis[p.ei];
+    const d = dibuixos(e.id);
+    const clauPes = `${e.pas}:${e.id}`;
+    const r = store.llegeix('registre', st.clau) || {};
+    const darrer = e.pes ? darrerPes(e.id, st.data) : null;
+    const on = est.mode === 'circuit'
+      ? `Volta ${p.volta} de ${p.V} · exercici ${p.ei + 1} de ${est.exercicis.length}`
+      : `Exercici ${p.ei + 1} de ${est.exercicis.length} · <strong>Sèrie ${p.k} de ${p.n}</strong>`;
+    const temps = e.unitat === 'temps';
+    return `<section class="bloc fc fc-serie" id="fc">
+      ${total}
+      <p class="fc-on">${on}</p>
+      <h2 class="fc-nom">${esc(e.nom)}</h2>
+      ${p.costatTxt ? `<p class="fc-costat">${p.costatTxt}</p>` : ''}
+      ${temps ? `<p class="fc-gran" id="fc-temps">${st.compte ? mmss(e.segons - (Date.now() - st.compte) / 1000) : mmss(e.segons)}</p>
+        <div class="fc-barra"><i id="fc-barra"></i></div>`
+        : `<p class="fc-obj">${esc(objectiuTxt(e))}</p>`}
+      ${notaCostat(e) ? `<p class="fc-nota">${notaCostat(e)}</p>` : ''}
+      ${d ? `<div class="fc-dibuixos">${d.svgs.map((x, k) => `${k ? '<span class="fletxa-pas" aria-hidden="true">→</span>' : ''}${x}`).join('')}</div>
+        <details class="fc-consells"><summary>Com es fa</summary><ul>${d.consells.map((c) => `<li>${esc(c)}</li>`).join('')}</ul></details>` : ''}
+      ${e.pes ? `<label class="pes-input fc-pes"><span>Pes per manuella</span>
+        <span class="pes-camp"><input inputmode="decimal" data-accio="pes" data-clau="${st.clau}" data-pes="${clauPes}" value="${esc(r.pesos?.[clauPes] ?? '')}" placeholder="${darrer ? darrer[1] : '—'}"> kg</span>
+        ${darrer ? `<small>La darrera vegada: ${darrer[1]} kg</small>` : ''}</label>` : ''}
+      <div class="botons fc-botons">
+        ${temps && !st.compte ? `<button class="btn gran primari" type="button" data-accio="fc-compte">Comença (${e.segons}″)</button>`
+          : `<button class="btn gran primari fc-acabat" type="button" data-accio="fc-acabat">Acabat ✓</button>`}
+      </div>
+      ${est.mode === 'series' && p.k < p.n ? `<button class="btn petit fc-desfes" type="button" data-accio="fc-salta-ex">Saltar la resta d'aquest exercici</button>` : ''}
+    </section>`;
+  }
+
+  function pinta() {
+    if (!st) return;
+    const $ = (id) => document.getElementById(id);
+    if (!$('fc')) return;
+    const ara = Date.now();
+    $('fc-total').textContent = mmss((ara - st.inici) / 1000);
+    const p = st.ps[st.idx];
+    if (p.t === 'descans') {
+      const dur = p.dur + st.extra; const passat = (ara - st.fase) / 1000;
+      $('fc-temps').textContent = mmss(dur - passat);
+      $('fc-barra').style.width = `${Math.min(100, (passat / dur) * 100)}%`;
+    } else if (st.compte) {
+      const e = st.est.exercicis[p.ei]; const passat = (ara - st.compte) / 1000;
+      $('fc-temps').textContent = mmss(e.segons - passat);
+      $('fc-barra').style.width = `${Math.min(100, (passat / e.segons) * 100)}%`;
+    }
+  }
+
+  // Bloc de la vista del dia
+  function bloc(data, franja, s) {
+    const clau = `${data}|${franja}`;
+    const r = store.llegeix('registre', clau) || {};
+    if (st && st.clau === clau) {
+      if (!interval) arrenca();
+      return `${pantalla()}<section class="bloc"><h2>Tota la sessió</h2>${llista()}</section>`;
+    }
+    if (r.feta && r.forca) return resum(r);
+    if (r.feta) return '';
+    const est = estructura(s);
+    if (!est) return '';
+    if (st) return `<div class="avis info"><span>Tens una altra sessió de força en marxa.</span><a class="btn petit" href="#/dia/${st.data}/${st.franja}">Tornar-hi</a></div>`;
+    return preparacio(data, franja, s, est);
+  }
+
+  // Avís per a la setmana si hi ha una sessió en marxa
+  const avisEnMarxa = () => (st ? `<div class="avis info"><span>🏋️ Tens la sessió <strong>${esc(st.titol)}</strong> en marxa.</span><a class="btn petit" href="#/dia/${st.data}/${st.franja}">Tornar-hi</a></div>` : '');
+
+  // ---------- accions ----------
+  function accio(nom, el, sessioDe) {
+    if (nom === 'fc-ajust') {
+      const [tipus, a, b, c] = el.dataset.k.split('|');
+      const d = Number(el.dataset.d);
+      if (tipus === 'series') { const [cl, ei] = [`${a}|${b}`, Number(c)]; const [data, franja] = [a, b];
+        const e = estructura(sessioDe(data, franja)).exercicis[ei];
+        ajustos[cl] = ajustos[cl] || { series: {} }; ajustos[cl].series = ajustos[cl].series || {};
+        ajustos[cl].series[ei] = Math.min(10, Math.max(1, seriesDe(cl, ei, e) + d)); }
+      else if (tipus === 'voltes') { const cl = `${a}|${b}`; const est = estructura(sessioDe(a, b));
+        ajustos[cl] = ajustos[cl] || {}; ajustos[cl].voltes = Math.min(10, Math.max(1, voltesDe(cl, est) + d)); }
+      else if (tipus === 'serie') desaDesc(`serie:${a}`, Math.min(600, Math.max(0, llegeixDesc(`serie:${a}`, b === 'accessori' ? DESC.accessori : DESC.principal) + d)));
+      else if (tipus === 'volta') desaDesc(clauVolta(a), Math.min(900, Math.max(0, llegeixDesc(clauVolta(a), Number(b)) + d)));
+      else if (tipus === 'exercici') desaDesc('exercici', Math.min(900, Math.max(0, descExercici() + d)));
+      else if (tipus === 'circuit-exercici') desaDesc('circuit-exercici', Math.min(300, Math.max(0, descCircuitEx() + d)));
+      render(); return true;
+    }
+    if (nom === 'fc-comenca') { const { data, franja } = el.dataset; comenca(data, franja, sessioDe(data, franja)); return true; }
+    if (!st) return false;
+    if (nom === 'fc-acabat') { seguent(Date.now(), true); return true; }
+    if (nom === 'fc-compte') { st.compte = Date.now(); st.avis = null; so(990, 200); desa(); render(); return true; }
+    if (nom === 'fc-salta') { seguent(Date.now()); return true; }
+    if (nom === 'fc-mes30') { st.extra += 30; desa(); pinta(); return true; }
+    if (nom === 'fc-desfes') {
+      // Torna a la sèrie anterior (desfà el darrer «Acabat»)
+      let i = st.idx - 1;
+      while (i >= 0 && st.ps[i].t !== 'serie') i--;
+      if (i < 0) return true;
+      st.fetes = st.fetes.filter((x) => x !== i);
+      if (st.ps[i].costatTxt && !st.ps[i].primer) { st.fetes = st.fetes.filter((x) => x !== i - 1); i--; }
+      st.idx = i; st.fase = Date.now(); st.compte = null; st.extra = 0;
+      desa(); render(); return true;
+    }
+    if (nom === 'fc-salta-ex') {
+      const ei = st.ps[st.idx].ei;
+      let i = st.idx;
+      while (i < st.ps.length && !(st.ps[i].t === 'serie' && st.ps[i].ei > ei)) i++;
+      if (i >= st.ps.length) { acaba(Date.now()); return true; }
+      st.idx = i; st.fase = Date.now(); st.compte = null; st.extra = 0;
+      so(990, 320); desa(); render(); return true;
+    }
+    if (nom === 'fc-atura') {
+      if (confirm('Vols acabar la sessió aquí? Es marcarà com a feta amb el temps que portes.')) acaba(Date.now(), true);
+      return true;
+    }
+    return false;
+  }
+  if (st) arrenca();
+  const enMarxa = () => Boolean(st);
+  return { bloc, accio, avisEnMarxa, enMarxa, pinta };
+}

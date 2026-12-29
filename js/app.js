@@ -2,10 +2,11 @@ import { store } from './store.js';
 import { drive } from './drive.js';
 import { strava } from './strava.js';
 import { creaApnea } from './apnea.js';
+import { creaForca } from './forca.js';
 import { exercicisDelPas, dibuixos } from './exercicis.js';
 import { iniciaArrossegar } from './arrossega.js';
 
-const VERSIO = '1.23';
+const VERSIO = '1.24';
 const $app = document.getElementById('app');
 let pla = null;
 let obert = null;            // sessió amb el panell «Canviar» obert (clau data|franja)
@@ -240,7 +241,7 @@ function botoFestiu(d) {
 }
 
 // ---------- pesos de força ----------
-const SENSE_PES = new Set(['planxa', 'planxalat', 'flexions', 'gateig', 'dominades']);
+const SENSE_PES = new Set(['planxa', 'planxalat', 'flexions', 'gateig', 'dominades', 'esprint']);
 const ambPes = (text) => exercicisDelPas(text).filter((id) => !SENSE_PES.has(id));
 // Historial: { id: [[data, kg], ...] } a partir dels registres
 function historialPesos() {
@@ -266,7 +267,7 @@ function darrerPes(id, abansDe) {
 let missatgeStrava = null;
 async function importaSessions(sessions, forca = false) {
   // sessions: [[data, franja], ...] → importa les que encara no estan fetes (o totes, si forca)
-  const pendents = sessions.filter(([d, f]) => (forca || !feta(d, f)) && sessio(d, f).tipus !== 'descans' && d <= avui());
+  const pendents = sessions.filter(([d, f]) => (forca || !feta(d, f)) && !['descans', 'forca'].includes(sessio(d, f).tipus) && d <= avui());
   if (!pendents.length) return { fetes: 0, cap: true };
   const dates = pendents.map(([d]) => d).sort();
   const acts = await strava.activitats(dates[0], dates[dates.length - 1]);
@@ -362,6 +363,7 @@ function vistaSetmana(n) {
   </header>
   <p class="ajuda pista-arrossega">Per moure una sessió, mantén-la premuda i arrossega-la a un altre dia. Si la portes a «Setmana següent», canvia de setmana.</p>
   ${intercanvi ? `<div class="avis info">Tria a quina sessió vols posar «${esc(sessio(...intercanvi.split('|')).titol)}» i prem <strong>Posar aquí</strong>. <button class="btn petit" data-accio="cancela">Cancel·lar</button></div>` : ''}
+  ${forca.avisEnMarxa()}
   ${avisCompra()}
   ${av.map((a) => `<div class="avis">${esc(a)}</div>`).join('')}
   ${avisStrava()}
@@ -418,7 +420,9 @@ function vistaDia(data, franja) {
     <a class="petit-enllac" href="#/dia/${data}/${altra}">Veure la sessió de la ${FRANGES[altra].toLowerCase()} ›</a>
   </header>
 
-  ${s.passos?.length ? `<section class="bloc">
+  ${s.tipus === 'forca' && !s.anulada ? forca.bloc(data, franja, s) : ''}
+
+  ${s.passos?.length && !(s.tipus === 'forca' && forca.enMarxa()) ? `<section class="bloc">
     <h2>Què has de fer</h2>
     ${s.passos.map((p, i) => `<div class="pas-caixa">
       <label class="pas"><input type="checkbox" data-accio="pas" data-clau="${clau}" data-i="${i}" ${passos[i] ? 'checked' : ''}><span>${esc(p)}</span></label>
@@ -437,8 +441,9 @@ function vistaDia(data, franja) {
 
   ${s.tipus !== 'descans' && !s.anulada ? `<section class="bloc">
     <div class="titol-bloc"><h2>Com ha anat</h2>
-      ${strava.configurat() && strava.connectat() && data <= avui() ? `<button class="btn strava" type="button" data-accio="strava-sessio" data-clau="${clau}">Importar de Strava</button>` : ''}</div>
-    ${avisStrava()}
+      ${s.tipus !== 'forca' && strava.configurat() && strava.connectat() && data <= avui() ? `<button class="btn strava" type="button" data-accio="strava-sessio" data-clau="${clau}">Importar de Strava</button>` : ''}</div>
+    ${s.tipus !== 'forca' ? avisStrava() : ''}
+    ${s.tipus === 'forca' ? `<p class="ajuda">La durada s'apunta sola amb el comptador guiat. També la pots escriure a mà.</p>` : ''}
     ${r.strava ? `<p class="ajuda">Dades de l'Strava (${esc(r.esport || '')}${r.fcmax ? ` · FC màx. ${r.fcmax}` : ''}) · <a href="https://www.strava.com/activities/${esc(r.strava)}" target="_blank" rel="noopener">obrir a l'Strava</a></p>` : ''}
     ${s.tipus === 'piscina' && r.strava && !r.fc ? `<p class="ajuda">L'Strava no té les pulsacions de la natació: si les vols, mira-les a Mi Fitness i escriu-les a FC mitjana.</p>` : ''}
     ${s.tipus === 'cursa' && !s.dur && Number(r.fc) > 150 ? `<div class="avis">FC mitjana ${esc(r.fc)} ppm: per sobre de la Z2 (fins a 150). La propera sessió suau, baixa el ritme fins a 130-145 ppm.</div>` : ''}
@@ -708,6 +713,16 @@ function pintaEstatDrive() {
 }
 
 const apnea = creaApnea({ store, esc, dataTxt, avui, pla: () => pla, render });
+// Estructura dels exercicis d'una sessió de força (les sessions canviades d'abans no la porten: la busquem al pla)
+function estructura(s) {
+  if (s?.forca) return s.forca;
+  for (const w of pla.setmanes) for (const d of w.dies) for (const f of ['mati', 'tarda']) {
+    const x = d[f];
+    if (x.forca && x.titol === s?.titol && x.detall === s?.detall) return x.forca;
+  }
+  return null;
+}
+const forca = creaForca({ store, esc, render, dibuixos, darrerPes, estructura });
 
 // Arrossegar sessions entre dies i setmanes
 const nomDia = (data) => { const d = dia(data); return d ? `${d.nom.toLowerCase()} ${dataTxt(data)}` : dataTxt(data); };
@@ -741,6 +756,7 @@ document.addEventListener('click', async (ev) => {
   if (!el || el.tagName === 'INPUT') return;
   const { accio, clau, id } = el.dataset;
   if (accio.startsWith('apnea-') && apnea.accio(accio, el)) return;
+  if (accio.startsWith('fc-') && forca.accio(accio, el, sessio)) return;
   if (accio === 'obre') { obert = obert === clau ? null : clau; render(); }
   else if (accio === 'opcio') { const [d, f] = clau.split('|'); aplicaOpcio(d, f, id); render(); }
   else if (accio === 'opcio-dia') {
@@ -848,7 +864,7 @@ fetch(`data/pla.json?v=${VERSIO}`)
     render();
     if (drive.configurat() && drive.connectat()) pintaEstatDrive();
   })
-  .catch(() => { $app.innerHTML = '<p class="avis">No s\'ha pogut carregar el pla. Torna-ho a provar.</p>'; });
+  .catch((e) => { console.error(e); $app.innerHTML = '<p class="avis">No s\'ha pogut carregar el pla. Torna-ho a provar.</p>'; });
 
 // App instal·lable i sense connexió
 if ('serviceWorker' in navigator) {
