@@ -514,10 +514,145 @@
       "titol": "Mobilitat i core",
       "detall": "20′",
       "passos": [
-       "Mobilitat de malucs, turmells i espatlles · 10′",
-       "Core: planxa frontal i lateral, bird-dog · 10′"
+       "Cercles de maluc · 20″ cada sentit",
+       "Balanceig de cama endavant i enrere · 30″ per cama",
+       "Estirament del flexor del maluc (genoll a terra) · 40″ per costat",
+       "Esquat profund aguantat · 45″",
+       "Turmell: genoll a la paret · 30″ per cama",
+       "Pont de glutis · 45″",
+       "Espatlles: pas del pal per sobre del cap · 45″",
+       "Planxa · 3 × 40″",
+       "Planxa lateral · 2 × 30″ per costat",
+       "Bird-dog · 2 × 40″"
       ],
-      "test": false
+      "test": false,
+      "forca": {
+       "mode": "series",
+       "auto": true,
+       "clauDesc": "mob",
+       "descansExercici": 15,
+       "nota": "Tot va per temps: cada exercici comença sol. Moviments lents i sense dolor.",
+       "exercicis": [
+        {
+         "id": "cerclesmaluc",
+         "nom": "Cercles de maluc",
+         "series": 1,
+         "objectiu": "20″",
+         "pas": 0,
+         "unitat": "temps",
+         "tipus": "mobilitat",
+         "pes": false,
+         "costat": "sentit",
+         "segons": 20
+        },
+        {
+         "id": "balanceig",
+         "nom": "Balanceig de cama endavant i enrere",
+         "series": 1,
+         "objectiu": "30″",
+         "pas": 1,
+         "unitat": "temps",
+         "tipus": "mobilitat",
+         "pes": false,
+         "costat": "cama",
+         "segons": 30
+        },
+        {
+         "id": "flexormaluc",
+         "nom": "Estirament del flexor del maluc",
+         "series": 1,
+         "objectiu": "40″",
+         "pas": 2,
+         "unitat": "temps",
+         "tipus": "mobilitat",
+         "pes": false,
+         "costat": "costat",
+         "segons": 40
+        },
+        {
+         "id": "esquatprofund",
+         "nom": "Esquat profund aguantat",
+         "series": 1,
+         "objectiu": "45″",
+         "pas": 3,
+         "unitat": "temps",
+         "tipus": "mobilitat",
+         "pes": false,
+         "segons": 45
+        },
+        {
+         "id": "turmell",
+         "nom": "Turmell: genoll a la paret",
+         "series": 1,
+         "objectiu": "30″",
+         "pas": 4,
+         "unitat": "temps",
+         "tipus": "mobilitat",
+         "pes": false,
+         "costat": "cama",
+         "segons": 30
+        },
+        {
+         "id": "pont",
+         "nom": "Pont de glutis",
+         "series": 1,
+         "objectiu": "45″",
+         "pas": 5,
+         "unitat": "temps",
+         "tipus": "mobilitat",
+         "pes": false,
+         "segons": 45
+        },
+        {
+         "id": "pal",
+         "nom": "Pas del pal per sobre del cap",
+         "series": 1,
+         "objectiu": "45″",
+         "pas": 6,
+         "unitat": "temps",
+         "tipus": "mobilitat",
+         "pes": false,
+         "segons": 45
+        },
+        {
+         "id": "planxa",
+         "nom": "Planxa",
+         "series": 3,
+         "objectiu": "40″",
+         "pas": 7,
+         "unitat": "temps",
+         "tipus": "mobilitat",
+         "pes": false,
+         "segons": 40,
+         "descans": 20
+        },
+        {
+         "id": "planxalat",
+         "nom": "Planxa lateral",
+         "series": 2,
+         "objectiu": "30″",
+         "pas": 8,
+         "unitat": "temps",
+         "tipus": "mobilitat",
+         "pes": false,
+         "costat": "costat",
+         "segons": 30,
+         "descans": 20
+        },
+        {
+         "id": "birddog",
+         "nom": "Bird-dog",
+         "series": 2,
+         "objectiu": "40″",
+         "pas": 9,
+         "unitat": "temps",
+         "tipus": "mobilitat",
+         "pes": false,
+         "segons": 40,
+         "descans": 20
+        }
+       ]
+      }
      },
      "abans": false
     },
@@ -770,10 +905,145 @@
       "titol": "Mobilitat i core",
       "detall": "20′",
       "passos": [
-       "Mobilitat de malucs, turmells i espatlles · 10′",
-       "Core: planxa frontal i lateral, bird-dog · 10′"
+       "Cercles de maluc · 20″ cada sentit",
+       "Balanceig de cama endavant i enrere · 30″ per cama",
+       "Estirament del flexor del maluc (genoll a terra) · 40″ per costat",
+       "Esquat profund aguantat · 45″",
+       "Turmell: genoll a la paret · 30″ per cama",
+       "Pont de glutis · 45″",
+       "Espatlles: pas del pal per sobre del cap · 45″",
+       "Planxa · 3 × 40″",
+       "Planxa lateral · 2 × 30″ per costat",
+       "Bird-dog · 2 × 40″"
       ],
-      "test": false
+      "test": false,
+      "forca": {
+       "mode": "series",
+       "auto": true,
+       "clauDesc": "mob",
+       "descansExercici": 15,
+       "nota": "Tot va per temps: cada exercici comença sol. Moviments lents i sense dolor.",
+       "exercicis": [
+        {
+         "id": "cerclesmaluc",
+         "nom": "Cercles de maluc",
+         "series": 1,
+         "objectiu": "20″",
+         "pas": 0,
+         "unitat": "temps",
+         "tipus": "mobilitat",
+         "pes": false,
+         "costat": "sentit",
+         "segons": 20
+        },
+        {
+         "id": "balanceig",
+         "nom": "Balanceig de cama endavant i enrere",
+         "series": 1,
+         "objectiu": "30″",
+         "pas": 1,
+         "unitat": "temps",
+         "tipus": "mobilitat",
+         "pes": false,
+         "costat": "cama",
+         "segons": 30
+        },
+        {
+         "id": "flexormaluc",
+         "nom": "Estirament del flexor del maluc",
+         "series": 1,
+         "objectiu": "40″",
+         "pas": 2,
+         "unitat": "temps",
+         "tipus": "mobilitat",
+         "pes": false,
+         "costat": "costat",
+         "segons": 40
+        },
+        {
+         "id": "esquatprofund",
+         "nom": "Esquat profund aguantat",
+         "series": 1,
+         "objectiu": "45″",
+         "pas": 3,
+         "unitat": "temps",
+         "tipus": "mobilitat",
+         "pes": false,
+         "segons": 45
+        },
+        {
+         "id": "turmell",
+         "nom": "Turmell: genoll a la paret",
+         "series": 1,
+         "objectiu": "30″",
+         "pas": 4,
+         "unitat": "temps",
+         "tipus": "mobilitat",
+         "pes": false,
+         "costat": "cama",
+         "segons": 30
+        },
+        {
+         "id": "pont",
+         "nom": "Pont de glutis",
+         "series": 1,
+         "objectiu": "45″",
+         "pas": 5,
+         "unitat": "temps",
+         "tipus": "mobilitat",
+         "pes": false,
+         "segons": 45
+        },
+        {
+         "id": "pal",
+         "nom": "Pas del pal per sobre del cap",
+         "series": 1,
+         "objectiu": "45″",
+         "pas": 6,
+         "unitat": "temps",
+         "tipus": "mobilitat",
+         "pes": false,
+         "segons": 45
+        },
+        {
+         "id": "planxa",
+         "nom": "Planxa",
+         "series": 3,
+         "objectiu": "40″",
+         "pas": 7,
+         "unitat": "temps",
+         "tipus": "mobilitat",
+         "pes": false,
+         "segons": 40,
+         "descans": 20
+        },
+        {
+         "id": "planxalat",
+         "nom": "Planxa lateral",
+         "series": 2,
+         "objectiu": "30″",
+         "pas": 8,
+         "unitat": "temps",
+         "tipus": "mobilitat",
+         "pes": false,
+         "costat": "costat",
+         "segons": 30,
+         "descans": 20
+        },
+        {
+         "id": "birddog",
+         "nom": "Bird-dog",
+         "series": 2,
+         "objectiu": "40″",
+         "pas": 9,
+         "unitat": "temps",
+         "tipus": "mobilitat",
+         "pes": false,
+         "segons": 40,
+         "descans": 20
+        }
+       ]
+      }
      },
      "abans": false
     },
@@ -1221,10 +1491,145 @@
       "titol": "Mobilitat i core",
       "detall": "20′",
       "passos": [
-       "Mobilitat de malucs, turmells i espatlles · 10′",
-       "Core: planxa frontal i lateral, bird-dog · 10′"
+       "Cercles de maluc · 20″ cada sentit",
+       "Balanceig de cama endavant i enrere · 30″ per cama",
+       "Estirament del flexor del maluc (genoll a terra) · 40″ per costat",
+       "Esquat profund aguantat · 45″",
+       "Turmell: genoll a la paret · 30″ per cama",
+       "Pont de glutis · 45″",
+       "Espatlles: pas del pal per sobre del cap · 45″",
+       "Planxa · 3 × 40″",
+       "Planxa lateral · 2 × 30″ per costat",
+       "Bird-dog · 2 × 40″"
       ],
-      "test": false
+      "test": false,
+      "forca": {
+       "mode": "series",
+       "auto": true,
+       "clauDesc": "mob",
+       "descansExercici": 15,
+       "nota": "Tot va per temps: cada exercici comença sol. Moviments lents i sense dolor.",
+       "exercicis": [
+        {
+         "id": "cerclesmaluc",
+         "nom": "Cercles de maluc",
+         "series": 1,
+         "objectiu": "20″",
+         "pas": 0,
+         "unitat": "temps",
+         "tipus": "mobilitat",
+         "pes": false,
+         "costat": "sentit",
+         "segons": 20
+        },
+        {
+         "id": "balanceig",
+         "nom": "Balanceig de cama endavant i enrere",
+         "series": 1,
+         "objectiu": "30″",
+         "pas": 1,
+         "unitat": "temps",
+         "tipus": "mobilitat",
+         "pes": false,
+         "costat": "cama",
+         "segons": 30
+        },
+        {
+         "id": "flexormaluc",
+         "nom": "Estirament del flexor del maluc",
+         "series": 1,
+         "objectiu": "40″",
+         "pas": 2,
+         "unitat": "temps",
+         "tipus": "mobilitat",
+         "pes": false,
+         "costat": "costat",
+         "segons": 40
+        },
+        {
+         "id": "esquatprofund",
+         "nom": "Esquat profund aguantat",
+         "series": 1,
+         "objectiu": "45″",
+         "pas": 3,
+         "unitat": "temps",
+         "tipus": "mobilitat",
+         "pes": false,
+         "segons": 45
+        },
+        {
+         "id": "turmell",
+         "nom": "Turmell: genoll a la paret",
+         "series": 1,
+         "objectiu": "30″",
+         "pas": 4,
+         "unitat": "temps",
+         "tipus": "mobilitat",
+         "pes": false,
+         "costat": "cama",
+         "segons": 30
+        },
+        {
+         "id": "pont",
+         "nom": "Pont de glutis",
+         "series": 1,
+         "objectiu": "45″",
+         "pas": 5,
+         "unitat": "temps",
+         "tipus": "mobilitat",
+         "pes": false,
+         "segons": 45
+        },
+        {
+         "id": "pal",
+         "nom": "Pas del pal per sobre del cap",
+         "series": 1,
+         "objectiu": "45″",
+         "pas": 6,
+         "unitat": "temps",
+         "tipus": "mobilitat",
+         "pes": false,
+         "segons": 45
+        },
+        {
+         "id": "planxa",
+         "nom": "Planxa",
+         "series": 3,
+         "objectiu": "40″",
+         "pas": 7,
+         "unitat": "temps",
+         "tipus": "mobilitat",
+         "pes": false,
+         "segons": 40,
+         "descans": 20
+        },
+        {
+         "id": "planxalat",
+         "nom": "Planxa lateral",
+         "series": 2,
+         "objectiu": "30″",
+         "pas": 8,
+         "unitat": "temps",
+         "tipus": "mobilitat",
+         "pes": false,
+         "costat": "costat",
+         "segons": 30,
+         "descans": 20
+        },
+        {
+         "id": "birddog",
+         "nom": "Bird-dog",
+         "series": 2,
+         "objectiu": "40″",
+         "pas": 9,
+         "unitat": "temps",
+         "tipus": "mobilitat",
+         "pes": false,
+         "segons": 40,
+         "descans": 20
+        }
+       ]
+      }
      },
      "abans": false
     },
@@ -1675,10 +2080,145 @@
       "titol": "Mobilitat i core",
       "detall": "20′",
       "passos": [
-       "Mobilitat de malucs, turmells i espatlles · 10′",
-       "Core: planxa frontal i lateral, bird-dog · 10′"
+       "Cercles de maluc · 20″ cada sentit",
+       "Balanceig de cama endavant i enrere · 30″ per cama",
+       "Estirament del flexor del maluc (genoll a terra) · 40″ per costat",
+       "Esquat profund aguantat · 45″",
+       "Turmell: genoll a la paret · 30″ per cama",
+       "Pont de glutis · 45″",
+       "Espatlles: pas del pal per sobre del cap · 45″",
+       "Planxa · 3 × 40″",
+       "Planxa lateral · 2 × 30″ per costat",
+       "Bird-dog · 2 × 40″"
       ],
-      "test": false
+      "test": false,
+      "forca": {
+       "mode": "series",
+       "auto": true,
+       "clauDesc": "mob",
+       "descansExercici": 15,
+       "nota": "Tot va per temps: cada exercici comença sol. Moviments lents i sense dolor.",
+       "exercicis": [
+        {
+         "id": "cerclesmaluc",
+         "nom": "Cercles de maluc",
+         "series": 1,
+         "objectiu": "20″",
+         "pas": 0,
+         "unitat": "temps",
+         "tipus": "mobilitat",
+         "pes": false,
+         "costat": "sentit",
+         "segons": 20
+        },
+        {
+         "id": "balanceig",
+         "nom": "Balanceig de cama endavant i enrere",
+         "series": 1,
+         "objectiu": "30″",
+         "pas": 1,
+         "unitat": "temps",
+         "tipus": "mobilitat",
+         "pes": false,
+         "costat": "cama",
+         "segons": 30
+        },
+        {
+         "id": "flexormaluc",
+         "nom": "Estirament del flexor del maluc",
+         "series": 1,
+         "objectiu": "40″",
+         "pas": 2,
+         "unitat": "temps",
+         "tipus": "mobilitat",
+         "pes": false,
+         "costat": "costat",
+         "segons": 40
+        },
+        {
+         "id": "esquatprofund",
+         "nom": "Esquat profund aguantat",
+         "series": 1,
+         "objectiu": "45″",
+         "pas": 3,
+         "unitat": "temps",
+         "tipus": "mobilitat",
+         "pes": false,
+         "segons": 45
+        },
+        {
+         "id": "turmell",
+         "nom": "Turmell: genoll a la paret",
+         "series": 1,
+         "objectiu": "30″",
+         "pas": 4,
+         "unitat": "temps",
+         "tipus": "mobilitat",
+         "pes": false,
+         "costat": "cama",
+         "segons": 30
+        },
+        {
+         "id": "pont",
+         "nom": "Pont de glutis",
+         "series": 1,
+         "objectiu": "45″",
+         "pas": 5,
+         "unitat": "temps",
+         "tipus": "mobilitat",
+         "pes": false,
+         "segons": 45
+        },
+        {
+         "id": "pal",
+         "nom": "Pas del pal per sobre del cap",
+         "series": 1,
+         "objectiu": "45″",
+         "pas": 6,
+         "unitat": "temps",
+         "tipus": "mobilitat",
+         "pes": false,
+         "segons": 45
+        },
+        {
+         "id": "planxa",
+         "nom": "Planxa",
+         "series": 3,
+         "objectiu": "40″",
+         "pas": 7,
+         "unitat": "temps",
+         "tipus": "mobilitat",
+         "pes": false,
+         "segons": 40,
+         "descans": 20
+        },
+        {
+         "id": "planxalat",
+         "nom": "Planxa lateral",
+         "series": 2,
+         "objectiu": "30″",
+         "pas": 8,
+         "unitat": "temps",
+         "tipus": "mobilitat",
+         "pes": false,
+         "costat": "costat",
+         "segons": 30,
+         "descans": 20
+        },
+        {
+         "id": "birddog",
+         "nom": "Bird-dog",
+         "series": 2,
+         "objectiu": "40″",
+         "pas": 9,
+         "unitat": "temps",
+         "tipus": "mobilitat",
+         "pes": false,
+         "segons": 40,
+         "descans": 20
+        }
+       ]
+      }
      },
      "abans": false
     },
@@ -2129,10 +2669,145 @@
       "titol": "Mobilitat i core",
       "detall": "20′",
       "passos": [
-       "Mobilitat de malucs, turmells i espatlles · 10′",
-       "Core: planxa frontal i lateral, bird-dog · 10′"
+       "Cercles de maluc · 20″ cada sentit",
+       "Balanceig de cama endavant i enrere · 30″ per cama",
+       "Estirament del flexor del maluc (genoll a terra) · 40″ per costat",
+       "Esquat profund aguantat · 45″",
+       "Turmell: genoll a la paret · 30″ per cama",
+       "Pont de glutis · 45″",
+       "Espatlles: pas del pal per sobre del cap · 45″",
+       "Planxa · 3 × 40″",
+       "Planxa lateral · 2 × 30″ per costat",
+       "Bird-dog · 2 × 40″"
       ],
-      "test": false
+      "test": false,
+      "forca": {
+       "mode": "series",
+       "auto": true,
+       "clauDesc": "mob",
+       "descansExercici": 15,
+       "nota": "Tot va per temps: cada exercici comença sol. Moviments lents i sense dolor.",
+       "exercicis": [
+        {
+         "id": "cerclesmaluc",
+         "nom": "Cercles de maluc",
+         "series": 1,
+         "objectiu": "20″",
+         "pas": 0,
+         "unitat": "temps",
+         "tipus": "mobilitat",
+         "pes": false,
+         "costat": "sentit",
+         "segons": 20
+        },
+        {
+         "id": "balanceig",
+         "nom": "Balanceig de cama endavant i enrere",
+         "series": 1,
+         "objectiu": "30″",
+         "pas": 1,
+         "unitat": "temps",
+         "tipus": "mobilitat",
+         "pes": false,
+         "costat": "cama",
+         "segons": 30
+        },
+        {
+         "id": "flexormaluc",
+         "nom": "Estirament del flexor del maluc",
+         "series": 1,
+         "objectiu": "40″",
+         "pas": 2,
+         "unitat": "temps",
+         "tipus": "mobilitat",
+         "pes": false,
+         "costat": "costat",
+         "segons": 40
+        },
+        {
+         "id": "esquatprofund",
+         "nom": "Esquat profund aguantat",
+         "series": 1,
+         "objectiu": "45″",
+         "pas": 3,
+         "unitat": "temps",
+         "tipus": "mobilitat",
+         "pes": false,
+         "segons": 45
+        },
+        {
+         "id": "turmell",
+         "nom": "Turmell: genoll a la paret",
+         "series": 1,
+         "objectiu": "30″",
+         "pas": 4,
+         "unitat": "temps",
+         "tipus": "mobilitat",
+         "pes": false,
+         "costat": "cama",
+         "segons": 30
+        },
+        {
+         "id": "pont",
+         "nom": "Pont de glutis",
+         "series": 1,
+         "objectiu": "45″",
+         "pas": 5,
+         "unitat": "temps",
+         "tipus": "mobilitat",
+         "pes": false,
+         "segons": 45
+        },
+        {
+         "id": "pal",
+         "nom": "Pas del pal per sobre del cap",
+         "series": 1,
+         "objectiu": "45″",
+         "pas": 6,
+         "unitat": "temps",
+         "tipus": "mobilitat",
+         "pes": false,
+         "segons": 45
+        },
+        {
+         "id": "planxa",
+         "nom": "Planxa",
+         "series": 3,
+         "objectiu": "40″",
+         "pas": 7,
+         "unitat": "temps",
+         "tipus": "mobilitat",
+         "pes": false,
+         "segons": 40,
+         "descans": 20
+        },
+        {
+         "id": "planxalat",
+         "nom": "Planxa lateral",
+         "series": 2,
+         "objectiu": "30″",
+         "pas": 8,
+         "unitat": "temps",
+         "tipus": "mobilitat",
+         "pes": false,
+         "costat": "costat",
+         "segons": 30,
+         "descans": 20
+        },
+        {
+         "id": "birddog",
+         "nom": "Bird-dog",
+         "series": 2,
+         "objectiu": "40″",
+         "pas": 9,
+         "unitat": "temps",
+         "tipus": "mobilitat",
+         "pes": false,
+         "segons": 40,
+         "descans": 20
+        }
+       ]
+      }
      },
      "abans": false
     },
@@ -2583,10 +3258,145 @@
       "titol": "Mobilitat i core",
       "detall": "20′",
       "passos": [
-       "Mobilitat de malucs, turmells i espatlles · 10′",
-       "Core: planxa frontal i lateral, bird-dog · 10′"
+       "Cercles de maluc · 20″ cada sentit",
+       "Balanceig de cama endavant i enrere · 30″ per cama",
+       "Estirament del flexor del maluc (genoll a terra) · 40″ per costat",
+       "Esquat profund aguantat · 45″",
+       "Turmell: genoll a la paret · 30″ per cama",
+       "Pont de glutis · 45″",
+       "Espatlles: pas del pal per sobre del cap · 45″",
+       "Planxa · 3 × 40″",
+       "Planxa lateral · 2 × 30″ per costat",
+       "Bird-dog · 2 × 40″"
       ],
-      "test": false
+      "test": false,
+      "forca": {
+       "mode": "series",
+       "auto": true,
+       "clauDesc": "mob",
+       "descansExercici": 15,
+       "nota": "Tot va per temps: cada exercici comença sol. Moviments lents i sense dolor.",
+       "exercicis": [
+        {
+         "id": "cerclesmaluc",
+         "nom": "Cercles de maluc",
+         "series": 1,
+         "objectiu": "20″",
+         "pas": 0,
+         "unitat": "temps",
+         "tipus": "mobilitat",
+         "pes": false,
+         "costat": "sentit",
+         "segons": 20
+        },
+        {
+         "id": "balanceig",
+         "nom": "Balanceig de cama endavant i enrere",
+         "series": 1,
+         "objectiu": "30″",
+         "pas": 1,
+         "unitat": "temps",
+         "tipus": "mobilitat",
+         "pes": false,
+         "costat": "cama",
+         "segons": 30
+        },
+        {
+         "id": "flexormaluc",
+         "nom": "Estirament del flexor del maluc",
+         "series": 1,
+         "objectiu": "40″",
+         "pas": 2,
+         "unitat": "temps",
+         "tipus": "mobilitat",
+         "pes": false,
+         "costat": "costat",
+         "segons": 40
+        },
+        {
+         "id": "esquatprofund",
+         "nom": "Esquat profund aguantat",
+         "series": 1,
+         "objectiu": "45″",
+         "pas": 3,
+         "unitat": "temps",
+         "tipus": "mobilitat",
+         "pes": false,
+         "segons": 45
+        },
+        {
+         "id": "turmell",
+         "nom": "Turmell: genoll a la paret",
+         "series": 1,
+         "objectiu": "30″",
+         "pas": 4,
+         "unitat": "temps",
+         "tipus": "mobilitat",
+         "pes": false,
+         "costat": "cama",
+         "segons": 30
+        },
+        {
+         "id": "pont",
+         "nom": "Pont de glutis",
+         "series": 1,
+         "objectiu": "45″",
+         "pas": 5,
+         "unitat": "temps",
+         "tipus": "mobilitat",
+         "pes": false,
+         "segons": 45
+        },
+        {
+         "id": "pal",
+         "nom": "Pas del pal per sobre del cap",
+         "series": 1,
+         "objectiu": "45″",
+         "pas": 6,
+         "unitat": "temps",
+         "tipus": "mobilitat",
+         "pes": false,
+         "segons": 45
+        },
+        {
+         "id": "planxa",
+         "nom": "Planxa",
+         "series": 3,
+         "objectiu": "40″",
+         "pas": 7,
+         "unitat": "temps",
+         "tipus": "mobilitat",
+         "pes": false,
+         "segons": 40,
+         "descans": 20
+        },
+        {
+         "id": "planxalat",
+         "nom": "Planxa lateral",
+         "series": 2,
+         "objectiu": "30″",
+         "pas": 8,
+         "unitat": "temps",
+         "tipus": "mobilitat",
+         "pes": false,
+         "costat": "costat",
+         "segons": 30,
+         "descans": 20
+        },
+        {
+         "id": "birddog",
+         "nom": "Bird-dog",
+         "series": 2,
+         "objectiu": "40″",
+         "pas": 9,
+         "unitat": "temps",
+         "tipus": "mobilitat",
+         "pes": false,
+         "segons": 40,
+         "descans": 20
+        }
+       ]
+      }
      },
      "abans": false
     },
@@ -3037,10 +3847,145 @@
       "titol": "Mobilitat i core",
       "detall": "20′",
       "passos": [
-       "Mobilitat de malucs, turmells i espatlles · 10′",
-       "Core: planxa frontal i lateral, bird-dog · 10′"
+       "Cercles de maluc · 20″ cada sentit",
+       "Balanceig de cama endavant i enrere · 30″ per cama",
+       "Estirament del flexor del maluc (genoll a terra) · 40″ per costat",
+       "Esquat profund aguantat · 45″",
+       "Turmell: genoll a la paret · 30″ per cama",
+       "Pont de glutis · 45″",
+       "Espatlles: pas del pal per sobre del cap · 45″",
+       "Planxa · 3 × 40″",
+       "Planxa lateral · 2 × 30″ per costat",
+       "Bird-dog · 2 × 40″"
       ],
-      "test": false
+      "test": false,
+      "forca": {
+       "mode": "series",
+       "auto": true,
+       "clauDesc": "mob",
+       "descansExercici": 15,
+       "nota": "Tot va per temps: cada exercici comença sol. Moviments lents i sense dolor.",
+       "exercicis": [
+        {
+         "id": "cerclesmaluc",
+         "nom": "Cercles de maluc",
+         "series": 1,
+         "objectiu": "20″",
+         "pas": 0,
+         "unitat": "temps",
+         "tipus": "mobilitat",
+         "pes": false,
+         "costat": "sentit",
+         "segons": 20
+        },
+        {
+         "id": "balanceig",
+         "nom": "Balanceig de cama endavant i enrere",
+         "series": 1,
+         "objectiu": "30″",
+         "pas": 1,
+         "unitat": "temps",
+         "tipus": "mobilitat",
+         "pes": false,
+         "costat": "cama",
+         "segons": 30
+        },
+        {
+         "id": "flexormaluc",
+         "nom": "Estirament del flexor del maluc",
+         "series": 1,
+         "objectiu": "40″",
+         "pas": 2,
+         "unitat": "temps",
+         "tipus": "mobilitat",
+         "pes": false,
+         "costat": "costat",
+         "segons": 40
+        },
+        {
+         "id": "esquatprofund",
+         "nom": "Esquat profund aguantat",
+         "series": 1,
+         "objectiu": "45″",
+         "pas": 3,
+         "unitat": "temps",
+         "tipus": "mobilitat",
+         "pes": false,
+         "segons": 45
+        },
+        {
+         "id": "turmell",
+         "nom": "Turmell: genoll a la paret",
+         "series": 1,
+         "objectiu": "30″",
+         "pas": 4,
+         "unitat": "temps",
+         "tipus": "mobilitat",
+         "pes": false,
+         "costat": "cama",
+         "segons": 30
+        },
+        {
+         "id": "pont",
+         "nom": "Pont de glutis",
+         "series": 1,
+         "objectiu": "45″",
+         "pas": 5,
+         "unitat": "temps",
+         "tipus": "mobilitat",
+         "pes": false,
+         "segons": 45
+        },
+        {
+         "id": "pal",
+         "nom": "Pas del pal per sobre del cap",
+         "series": 1,
+         "objectiu": "45″",
+         "pas": 6,
+         "unitat": "temps",
+         "tipus": "mobilitat",
+         "pes": false,
+         "segons": 45
+        },
+        {
+         "id": "planxa",
+         "nom": "Planxa",
+         "series": 3,
+         "objectiu": "40″",
+         "pas": 7,
+         "unitat": "temps",
+         "tipus": "mobilitat",
+         "pes": false,
+         "segons": 40,
+         "descans": 20
+        },
+        {
+         "id": "planxalat",
+         "nom": "Planxa lateral",
+         "series": 2,
+         "objectiu": "30″",
+         "pas": 8,
+         "unitat": "temps",
+         "tipus": "mobilitat",
+         "pes": false,
+         "costat": "costat",
+         "segons": 30,
+         "descans": 20
+        },
+        {
+         "id": "birddog",
+         "nom": "Bird-dog",
+         "series": 2,
+         "objectiu": "40″",
+         "pas": 9,
+         "unitat": "temps",
+         "tipus": "mobilitat",
+         "pes": false,
+         "segons": 40,
+         "descans": 20
+        }
+       ]
+      }
      },
      "abans": false
     },
@@ -3491,10 +4436,145 @@
       "titol": "Mobilitat i core",
       "detall": "20′",
       "passos": [
-       "Mobilitat de malucs, turmells i espatlles · 10′",
-       "Core: planxa frontal i lateral, bird-dog · 10′"
+       "Cercles de maluc · 20″ cada sentit",
+       "Balanceig de cama endavant i enrere · 30″ per cama",
+       "Estirament del flexor del maluc (genoll a terra) · 40″ per costat",
+       "Esquat profund aguantat · 45″",
+       "Turmell: genoll a la paret · 30″ per cama",
+       "Pont de glutis · 45″",
+       "Espatlles: pas del pal per sobre del cap · 45″",
+       "Planxa · 3 × 40″",
+       "Planxa lateral · 2 × 30″ per costat",
+       "Bird-dog · 2 × 40″"
       ],
-      "test": false
+      "test": false,
+      "forca": {
+       "mode": "series",
+       "auto": true,
+       "clauDesc": "mob",
+       "descansExercici": 15,
+       "nota": "Tot va per temps: cada exercici comença sol. Moviments lents i sense dolor.",
+       "exercicis": [
+        {
+         "id": "cerclesmaluc",
+         "nom": "Cercles de maluc",
+         "series": 1,
+         "objectiu": "20″",
+         "pas": 0,
+         "unitat": "temps",
+         "tipus": "mobilitat",
+         "pes": false,
+         "costat": "sentit",
+         "segons": 20
+        },
+        {
+         "id": "balanceig",
+         "nom": "Balanceig de cama endavant i enrere",
+         "series": 1,
+         "objectiu": "30″",
+         "pas": 1,
+         "unitat": "temps",
+         "tipus": "mobilitat",
+         "pes": false,
+         "costat": "cama",
+         "segons": 30
+        },
+        {
+         "id": "flexormaluc",
+         "nom": "Estirament del flexor del maluc",
+         "series": 1,
+         "objectiu": "40″",
+         "pas": 2,
+         "unitat": "temps",
+         "tipus": "mobilitat",
+         "pes": false,
+         "costat": "costat",
+         "segons": 40
+        },
+        {
+         "id": "esquatprofund",
+         "nom": "Esquat profund aguantat",
+         "series": 1,
+         "objectiu": "45″",
+         "pas": 3,
+         "unitat": "temps",
+         "tipus": "mobilitat",
+         "pes": false,
+         "segons": 45
+        },
+        {
+         "id": "turmell",
+         "nom": "Turmell: genoll a la paret",
+         "series": 1,
+         "objectiu": "30″",
+         "pas": 4,
+         "unitat": "temps",
+         "tipus": "mobilitat",
+         "pes": false,
+         "costat": "cama",
+         "segons": 30
+        },
+        {
+         "id": "pont",
+         "nom": "Pont de glutis",
+         "series": 1,
+         "objectiu": "45″",
+         "pas": 5,
+         "unitat": "temps",
+         "tipus": "mobilitat",
+         "pes": false,
+         "segons": 45
+        },
+        {
+         "id": "pal",
+         "nom": "Pas del pal per sobre del cap",
+         "series": 1,
+         "objectiu": "45″",
+         "pas": 6,
+         "unitat": "temps",
+         "tipus": "mobilitat",
+         "pes": false,
+         "segons": 45
+        },
+        {
+         "id": "planxa",
+         "nom": "Planxa",
+         "series": 3,
+         "objectiu": "40″",
+         "pas": 7,
+         "unitat": "temps",
+         "tipus": "mobilitat",
+         "pes": false,
+         "segons": 40,
+         "descans": 20
+        },
+        {
+         "id": "planxalat",
+         "nom": "Planxa lateral",
+         "series": 2,
+         "objectiu": "30″",
+         "pas": 8,
+         "unitat": "temps",
+         "tipus": "mobilitat",
+         "pes": false,
+         "costat": "costat",
+         "segons": 30,
+         "descans": 20
+        },
+        {
+         "id": "birddog",
+         "nom": "Bird-dog",
+         "series": 2,
+         "objectiu": "40″",
+         "pas": 9,
+         "unitat": "temps",
+         "tipus": "mobilitat",
+         "pes": false,
+         "segons": 40,
+         "descans": 20
+        }
+       ]
+      }
      },
      "abans": false
     },
@@ -3945,10 +5025,145 @@
       "titol": "Mobilitat i core",
       "detall": "20′",
       "passos": [
-       "Mobilitat de malucs, turmells i espatlles · 10′",
-       "Core: planxa frontal i lateral, bird-dog · 10′"
+       "Cercles de maluc · 20″ cada sentit",
+       "Balanceig de cama endavant i enrere · 30″ per cama",
+       "Estirament del flexor del maluc (genoll a terra) · 40″ per costat",
+       "Esquat profund aguantat · 45″",
+       "Turmell: genoll a la paret · 30″ per cama",
+       "Pont de glutis · 45″",
+       "Espatlles: pas del pal per sobre del cap · 45″",
+       "Planxa · 3 × 40″",
+       "Planxa lateral · 2 × 30″ per costat",
+       "Bird-dog · 2 × 40″"
       ],
-      "test": false
+      "test": false,
+      "forca": {
+       "mode": "series",
+       "auto": true,
+       "clauDesc": "mob",
+       "descansExercici": 15,
+       "nota": "Tot va per temps: cada exercici comença sol. Moviments lents i sense dolor.",
+       "exercicis": [
+        {
+         "id": "cerclesmaluc",
+         "nom": "Cercles de maluc",
+         "series": 1,
+         "objectiu": "20″",
+         "pas": 0,
+         "unitat": "temps",
+         "tipus": "mobilitat",
+         "pes": false,
+         "costat": "sentit",
+         "segons": 20
+        },
+        {
+         "id": "balanceig",
+         "nom": "Balanceig de cama endavant i enrere",
+         "series": 1,
+         "objectiu": "30″",
+         "pas": 1,
+         "unitat": "temps",
+         "tipus": "mobilitat",
+         "pes": false,
+         "costat": "cama",
+         "segons": 30
+        },
+        {
+         "id": "flexormaluc",
+         "nom": "Estirament del flexor del maluc",
+         "series": 1,
+         "objectiu": "40″",
+         "pas": 2,
+         "unitat": "temps",
+         "tipus": "mobilitat",
+         "pes": false,
+         "costat": "costat",
+         "segons": 40
+        },
+        {
+         "id": "esquatprofund",
+         "nom": "Esquat profund aguantat",
+         "series": 1,
+         "objectiu": "45″",
+         "pas": 3,
+         "unitat": "temps",
+         "tipus": "mobilitat",
+         "pes": false,
+         "segons": 45
+        },
+        {
+         "id": "turmell",
+         "nom": "Turmell: genoll a la paret",
+         "series": 1,
+         "objectiu": "30″",
+         "pas": 4,
+         "unitat": "temps",
+         "tipus": "mobilitat",
+         "pes": false,
+         "costat": "cama",
+         "segons": 30
+        },
+        {
+         "id": "pont",
+         "nom": "Pont de glutis",
+         "series": 1,
+         "objectiu": "45″",
+         "pas": 5,
+         "unitat": "temps",
+         "tipus": "mobilitat",
+         "pes": false,
+         "segons": 45
+        },
+        {
+         "id": "pal",
+         "nom": "Pas del pal per sobre del cap",
+         "series": 1,
+         "objectiu": "45″",
+         "pas": 6,
+         "unitat": "temps",
+         "tipus": "mobilitat",
+         "pes": false,
+         "segons": 45
+        },
+        {
+         "id": "planxa",
+         "nom": "Planxa",
+         "series": 3,
+         "objectiu": "40″",
+         "pas": 7,
+         "unitat": "temps",
+         "tipus": "mobilitat",
+         "pes": false,
+         "segons": 40,
+         "descans": 20
+        },
+        {
+         "id": "planxalat",
+         "nom": "Planxa lateral",
+         "series": 2,
+         "objectiu": "30″",
+         "pas": 8,
+         "unitat": "temps",
+         "tipus": "mobilitat",
+         "pes": false,
+         "costat": "costat",
+         "segons": 30,
+         "descans": 20
+        },
+        {
+         "id": "birddog",
+         "nom": "Bird-dog",
+         "series": 2,
+         "objectiu": "40″",
+         "pas": 9,
+         "unitat": "temps",
+         "tipus": "mobilitat",
+         "pes": false,
+         "segons": 40,
+         "descans": 20
+        }
+       ]
+      }
      },
      "abans": false
     },
@@ -4399,10 +5614,145 @@
       "titol": "Mobilitat i core",
       "detall": "20′",
       "passos": [
-       "Mobilitat de malucs, turmells i espatlles · 10′",
-       "Core: planxa frontal i lateral, bird-dog · 10′"
+       "Cercles de maluc · 20″ cada sentit",
+       "Balanceig de cama endavant i enrere · 30″ per cama",
+       "Estirament del flexor del maluc (genoll a terra) · 40″ per costat",
+       "Esquat profund aguantat · 45″",
+       "Turmell: genoll a la paret · 30″ per cama",
+       "Pont de glutis · 45″",
+       "Espatlles: pas del pal per sobre del cap · 45″",
+       "Planxa · 3 × 40″",
+       "Planxa lateral · 2 × 30″ per costat",
+       "Bird-dog · 2 × 40″"
       ],
-      "test": false
+      "test": false,
+      "forca": {
+       "mode": "series",
+       "auto": true,
+       "clauDesc": "mob",
+       "descansExercici": 15,
+       "nota": "Tot va per temps: cada exercici comença sol. Moviments lents i sense dolor.",
+       "exercicis": [
+        {
+         "id": "cerclesmaluc",
+         "nom": "Cercles de maluc",
+         "series": 1,
+         "objectiu": "20″",
+         "pas": 0,
+         "unitat": "temps",
+         "tipus": "mobilitat",
+         "pes": false,
+         "costat": "sentit",
+         "segons": 20
+        },
+        {
+         "id": "balanceig",
+         "nom": "Balanceig de cama endavant i enrere",
+         "series": 1,
+         "objectiu": "30″",
+         "pas": 1,
+         "unitat": "temps",
+         "tipus": "mobilitat",
+         "pes": false,
+         "costat": "cama",
+         "segons": 30
+        },
+        {
+         "id": "flexormaluc",
+         "nom": "Estirament del flexor del maluc",
+         "series": 1,
+         "objectiu": "40″",
+         "pas": 2,
+         "unitat": "temps",
+         "tipus": "mobilitat",
+         "pes": false,
+         "costat": "costat",
+         "segons": 40
+        },
+        {
+         "id": "esquatprofund",
+         "nom": "Esquat profund aguantat",
+         "series": 1,
+         "objectiu": "45″",
+         "pas": 3,
+         "unitat": "temps",
+         "tipus": "mobilitat",
+         "pes": false,
+         "segons": 45
+        },
+        {
+         "id": "turmell",
+         "nom": "Turmell: genoll a la paret",
+         "series": 1,
+         "objectiu": "30″",
+         "pas": 4,
+         "unitat": "temps",
+         "tipus": "mobilitat",
+         "pes": false,
+         "costat": "cama",
+         "segons": 30
+        },
+        {
+         "id": "pont",
+         "nom": "Pont de glutis",
+         "series": 1,
+         "objectiu": "45″",
+         "pas": 5,
+         "unitat": "temps",
+         "tipus": "mobilitat",
+         "pes": false,
+         "segons": 45
+        },
+        {
+         "id": "pal",
+         "nom": "Pas del pal per sobre del cap",
+         "series": 1,
+         "objectiu": "45″",
+         "pas": 6,
+         "unitat": "temps",
+         "tipus": "mobilitat",
+         "pes": false,
+         "segons": 45
+        },
+        {
+         "id": "planxa",
+         "nom": "Planxa",
+         "series": 3,
+         "objectiu": "40″",
+         "pas": 7,
+         "unitat": "temps",
+         "tipus": "mobilitat",
+         "pes": false,
+         "segons": 40,
+         "descans": 20
+        },
+        {
+         "id": "planxalat",
+         "nom": "Planxa lateral",
+         "series": 2,
+         "objectiu": "30″",
+         "pas": 8,
+         "unitat": "temps",
+         "tipus": "mobilitat",
+         "pes": false,
+         "costat": "costat",
+         "segons": 30,
+         "descans": 20
+        },
+        {
+         "id": "birddog",
+         "nom": "Bird-dog",
+         "series": 2,
+         "objectiu": "40″",
+         "pas": 9,
+         "unitat": "temps",
+         "tipus": "mobilitat",
+         "pes": false,
+         "segons": 40,
+         "descans": 20
+        }
+       ]
+      }
      },
      "abans": false
     },
@@ -4778,10 +6128,145 @@
       "titol": "Mobilitat i core",
       "detall": "20′",
       "passos": [
-       "Mobilitat de malucs, turmells i espatlles · 10′",
-       "Core: planxa frontal i lateral, bird-dog · 10′"
+       "Cercles de maluc · 20″ cada sentit",
+       "Balanceig de cama endavant i enrere · 30″ per cama",
+       "Estirament del flexor del maluc (genoll a terra) · 40″ per costat",
+       "Esquat profund aguantat · 45″",
+       "Turmell: genoll a la paret · 30″ per cama",
+       "Pont de glutis · 45″",
+       "Espatlles: pas del pal per sobre del cap · 45″",
+       "Planxa · 3 × 40″",
+       "Planxa lateral · 2 × 30″ per costat",
+       "Bird-dog · 2 × 40″"
       ],
-      "test": false
+      "test": false,
+      "forca": {
+       "mode": "series",
+       "auto": true,
+       "clauDesc": "mob",
+       "descansExercici": 15,
+       "nota": "Tot va per temps: cada exercici comença sol. Moviments lents i sense dolor.",
+       "exercicis": [
+        {
+         "id": "cerclesmaluc",
+         "nom": "Cercles de maluc",
+         "series": 1,
+         "objectiu": "20″",
+         "pas": 0,
+         "unitat": "temps",
+         "tipus": "mobilitat",
+         "pes": false,
+         "costat": "sentit",
+         "segons": 20
+        },
+        {
+         "id": "balanceig",
+         "nom": "Balanceig de cama endavant i enrere",
+         "series": 1,
+         "objectiu": "30″",
+         "pas": 1,
+         "unitat": "temps",
+         "tipus": "mobilitat",
+         "pes": false,
+         "costat": "cama",
+         "segons": 30
+        },
+        {
+         "id": "flexormaluc",
+         "nom": "Estirament del flexor del maluc",
+         "series": 1,
+         "objectiu": "40″",
+         "pas": 2,
+         "unitat": "temps",
+         "tipus": "mobilitat",
+         "pes": false,
+         "costat": "costat",
+         "segons": 40
+        },
+        {
+         "id": "esquatprofund",
+         "nom": "Esquat profund aguantat",
+         "series": 1,
+         "objectiu": "45″",
+         "pas": 3,
+         "unitat": "temps",
+         "tipus": "mobilitat",
+         "pes": false,
+         "segons": 45
+        },
+        {
+         "id": "turmell",
+         "nom": "Turmell: genoll a la paret",
+         "series": 1,
+         "objectiu": "30″",
+         "pas": 4,
+         "unitat": "temps",
+         "tipus": "mobilitat",
+         "pes": false,
+         "costat": "cama",
+         "segons": 30
+        },
+        {
+         "id": "pont",
+         "nom": "Pont de glutis",
+         "series": 1,
+         "objectiu": "45″",
+         "pas": 5,
+         "unitat": "temps",
+         "tipus": "mobilitat",
+         "pes": false,
+         "segons": 45
+        },
+        {
+         "id": "pal",
+         "nom": "Pas del pal per sobre del cap",
+         "series": 1,
+         "objectiu": "45″",
+         "pas": 6,
+         "unitat": "temps",
+         "tipus": "mobilitat",
+         "pes": false,
+         "segons": 45
+        },
+        {
+         "id": "planxa",
+         "nom": "Planxa",
+         "series": 3,
+         "objectiu": "40″",
+         "pas": 7,
+         "unitat": "temps",
+         "tipus": "mobilitat",
+         "pes": false,
+         "segons": 40,
+         "descans": 20
+        },
+        {
+         "id": "planxalat",
+         "nom": "Planxa lateral",
+         "series": 2,
+         "objectiu": "30″",
+         "pas": 8,
+         "unitat": "temps",
+         "tipus": "mobilitat",
+         "pes": false,
+         "costat": "costat",
+         "segons": 30,
+         "descans": 20
+        },
+        {
+         "id": "birddog",
+         "nom": "Bird-dog",
+         "series": 2,
+         "objectiu": "40″",
+         "pas": 9,
+         "unitat": "temps",
+         "tipus": "mobilitat",
+         "pes": false,
+         "segons": 40,
+         "descans": 20
+        }
+       ]
+      }
      },
      "abans": false
     },
@@ -5229,10 +6714,145 @@
       "titol": "Mobilitat i core",
       "detall": "20′",
       "passos": [
-       "Mobilitat de malucs, turmells i espatlles · 10′",
-       "Core: planxa frontal i lateral, bird-dog · 10′"
+       "Cercles de maluc · 20″ cada sentit",
+       "Balanceig de cama endavant i enrere · 30″ per cama",
+       "Estirament del flexor del maluc (genoll a terra) · 40″ per costat",
+       "Esquat profund aguantat · 45″",
+       "Turmell: genoll a la paret · 30″ per cama",
+       "Pont de glutis · 45″",
+       "Espatlles: pas del pal per sobre del cap · 45″",
+       "Planxa · 3 × 40″",
+       "Planxa lateral · 2 × 30″ per costat",
+       "Bird-dog · 2 × 40″"
       ],
-      "test": false
+      "test": false,
+      "forca": {
+       "mode": "series",
+       "auto": true,
+       "clauDesc": "mob",
+       "descansExercici": 15,
+       "nota": "Tot va per temps: cada exercici comença sol. Moviments lents i sense dolor.",
+       "exercicis": [
+        {
+         "id": "cerclesmaluc",
+         "nom": "Cercles de maluc",
+         "series": 1,
+         "objectiu": "20″",
+         "pas": 0,
+         "unitat": "temps",
+         "tipus": "mobilitat",
+         "pes": false,
+         "costat": "sentit",
+         "segons": 20
+        },
+        {
+         "id": "balanceig",
+         "nom": "Balanceig de cama endavant i enrere",
+         "series": 1,
+         "objectiu": "30″",
+         "pas": 1,
+         "unitat": "temps",
+         "tipus": "mobilitat",
+         "pes": false,
+         "costat": "cama",
+         "segons": 30
+        },
+        {
+         "id": "flexormaluc",
+         "nom": "Estirament del flexor del maluc",
+         "series": 1,
+         "objectiu": "40″",
+         "pas": 2,
+         "unitat": "temps",
+         "tipus": "mobilitat",
+         "pes": false,
+         "costat": "costat",
+         "segons": 40
+        },
+        {
+         "id": "esquatprofund",
+         "nom": "Esquat profund aguantat",
+         "series": 1,
+         "objectiu": "45″",
+         "pas": 3,
+         "unitat": "temps",
+         "tipus": "mobilitat",
+         "pes": false,
+         "segons": 45
+        },
+        {
+         "id": "turmell",
+         "nom": "Turmell: genoll a la paret",
+         "series": 1,
+         "objectiu": "30″",
+         "pas": 4,
+         "unitat": "temps",
+         "tipus": "mobilitat",
+         "pes": false,
+         "costat": "cama",
+         "segons": 30
+        },
+        {
+         "id": "pont",
+         "nom": "Pont de glutis",
+         "series": 1,
+         "objectiu": "45″",
+         "pas": 5,
+         "unitat": "temps",
+         "tipus": "mobilitat",
+         "pes": false,
+         "segons": 45
+        },
+        {
+         "id": "pal",
+         "nom": "Pas del pal per sobre del cap",
+         "series": 1,
+         "objectiu": "45″",
+         "pas": 6,
+         "unitat": "temps",
+         "tipus": "mobilitat",
+         "pes": false,
+         "segons": 45
+        },
+        {
+         "id": "planxa",
+         "nom": "Planxa",
+         "series": 3,
+         "objectiu": "40″",
+         "pas": 7,
+         "unitat": "temps",
+         "tipus": "mobilitat",
+         "pes": false,
+         "segons": 40,
+         "descans": 20
+        },
+        {
+         "id": "planxalat",
+         "nom": "Planxa lateral",
+         "series": 2,
+         "objectiu": "30″",
+         "pas": 8,
+         "unitat": "temps",
+         "tipus": "mobilitat",
+         "pes": false,
+         "costat": "costat",
+         "segons": 30,
+         "descans": 20
+        },
+        {
+         "id": "birddog",
+         "nom": "Bird-dog",
+         "series": 2,
+         "objectiu": "40″",
+         "pas": 9,
+         "unitat": "temps",
+         "tipus": "mobilitat",
+         "pes": false,
+         "segons": 40,
+         "descans": 20
+        }
+       ]
+      }
      },
      "abans": false
     },
@@ -5429,10 +7049,145 @@
       "titol": "Mobilitat i core",
       "detall": "20′",
       "passos": [
-       "Mobilitat de malucs, turmells i espatlles · 10′",
-       "Core: planxa frontal i lateral, bird-dog · 10′"
+       "Cercles de maluc · 20″ cada sentit",
+       "Balanceig de cama endavant i enrere · 30″ per cama",
+       "Estirament del flexor del maluc (genoll a terra) · 40″ per costat",
+       "Esquat profund aguantat · 45″",
+       "Turmell: genoll a la paret · 30″ per cama",
+       "Pont de glutis · 45″",
+       "Espatlles: pas del pal per sobre del cap · 45″",
+       "Planxa · 3 × 40″",
+       "Planxa lateral · 2 × 30″ per costat",
+       "Bird-dog · 2 × 40″"
       ],
-      "test": false
+      "test": false,
+      "forca": {
+       "mode": "series",
+       "auto": true,
+       "clauDesc": "mob",
+       "descansExercici": 15,
+       "nota": "Tot va per temps: cada exercici comença sol. Moviments lents i sense dolor.",
+       "exercicis": [
+        {
+         "id": "cerclesmaluc",
+         "nom": "Cercles de maluc",
+         "series": 1,
+         "objectiu": "20″",
+         "pas": 0,
+         "unitat": "temps",
+         "tipus": "mobilitat",
+         "pes": false,
+         "costat": "sentit",
+         "segons": 20
+        },
+        {
+         "id": "balanceig",
+         "nom": "Balanceig de cama endavant i enrere",
+         "series": 1,
+         "objectiu": "30″",
+         "pas": 1,
+         "unitat": "temps",
+         "tipus": "mobilitat",
+         "pes": false,
+         "costat": "cama",
+         "segons": 30
+        },
+        {
+         "id": "flexormaluc",
+         "nom": "Estirament del flexor del maluc",
+         "series": 1,
+         "objectiu": "40″",
+         "pas": 2,
+         "unitat": "temps",
+         "tipus": "mobilitat",
+         "pes": false,
+         "costat": "costat",
+         "segons": 40
+        },
+        {
+         "id": "esquatprofund",
+         "nom": "Esquat profund aguantat",
+         "series": 1,
+         "objectiu": "45″",
+         "pas": 3,
+         "unitat": "temps",
+         "tipus": "mobilitat",
+         "pes": false,
+         "segons": 45
+        },
+        {
+         "id": "turmell",
+         "nom": "Turmell: genoll a la paret",
+         "series": 1,
+         "objectiu": "30″",
+         "pas": 4,
+         "unitat": "temps",
+         "tipus": "mobilitat",
+         "pes": false,
+         "costat": "cama",
+         "segons": 30
+        },
+        {
+         "id": "pont",
+         "nom": "Pont de glutis",
+         "series": 1,
+         "objectiu": "45″",
+         "pas": 5,
+         "unitat": "temps",
+         "tipus": "mobilitat",
+         "pes": false,
+         "segons": 45
+        },
+        {
+         "id": "pal",
+         "nom": "Pas del pal per sobre del cap",
+         "series": 1,
+         "objectiu": "45″",
+         "pas": 6,
+         "unitat": "temps",
+         "tipus": "mobilitat",
+         "pes": false,
+         "segons": 45
+        },
+        {
+         "id": "planxa",
+         "nom": "Planxa",
+         "series": 3,
+         "objectiu": "40″",
+         "pas": 7,
+         "unitat": "temps",
+         "tipus": "mobilitat",
+         "pes": false,
+         "segons": 40,
+         "descans": 20
+        },
+        {
+         "id": "planxalat",
+         "nom": "Planxa lateral",
+         "series": 2,
+         "objectiu": "30″",
+         "pas": 8,
+         "unitat": "temps",
+         "tipus": "mobilitat",
+         "pes": false,
+         "costat": "costat",
+         "segons": 30,
+         "descans": 20
+        },
+        {
+         "id": "birddog",
+         "nom": "Bird-dog",
+         "series": 2,
+         "objectiu": "40″",
+         "pas": 9,
+         "unitat": "temps",
+         "tipus": "mobilitat",
+         "pes": false,
+         "segons": 40,
+         "descans": 20
+        }
+       ]
+      }
      },
      "abans": false
     },

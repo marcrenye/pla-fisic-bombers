@@ -6,7 +6,7 @@ import { creaForca } from './forca.js';
 import { exercicisDelPas, dibuixos } from './exercicis.js';
 import { iniciaArrossegar } from './arrossega.js';
 
-const VERSIO = '2.5';
+const VERSIO = '2.6';
 const $app = document.getElementById('app');
 let pla = null;
 let obert = null;            // sessió amb el panell «Canviar» obert (clau data|franja)
@@ -267,7 +267,7 @@ function darrerPes(id, abansDe) {
 let missatgeStrava = null;
 async function importaSessions(sessions, forca = false) {
   // sessions: [[data, franja], ...] → importa les que encara no estan fetes (o totes, si forca)
-  const pendents = sessions.filter(([d, f]) => (forca || !feta(d, f)) && !['descans', 'forca'].includes(sessio(d, f).tipus) && d <= avui());
+  const pendents = sessions.filter(([d, f]) => (forca || !feta(d, f)) && !['descans', 'forca', 'mobilitat'].includes(sessio(d, f).tipus) && d <= avui());
   if (!pendents.length) return { fetes: 0, cap: true };
   const dates = pendents.map(([d]) => d).sort();
   const acts = await strava.activitats(dates[0], dates[dates.length - 1]);
@@ -421,9 +421,9 @@ function vistaDia(data, franja) {
     <a class="petit-enllac" href="#/dia/${data}/${altra}">Veure la sessió de la ${FRANGES[altra].toLowerCase()} ›</a>
   </header>
 
-  ${s.tipus === 'forca' && !s.anulada ? forca.bloc(data, franja, s) : ''}
+  ${GUIADES.has(s.tipus) && !s.anulada ? forca.bloc(data, franja, s) : ''}
 
-  ${s.passos?.length && !(s.tipus === 'forca' && forca.enMarxa()) ? `<section class="bloc">
+  ${s.passos?.length && !(GUIADES.has(s.tipus) && forca.enMarxaA(clau)) ? `<section class="bloc">
     <h2>Què has de fer</h2>
     ${s.passos.map((p, i) => `<div class="pas-caixa">
       <label class="pas"><input type="checkbox" data-accio="pas" data-clau="${clau}" data-i="${i}" ${passos[i] ? 'checked' : ''}><span>${esc(p)}</span></label>
@@ -442,13 +442,13 @@ function vistaDia(data, franja) {
 
   ${s.tipus !== 'descans' && !s.anulada ? `<section class="bloc">
     <div class="titol-bloc"><h2>Com ha anat</h2>
-      ${s.tipus !== 'forca' && strava.configurat() ? (!strava.connectat()
+      ${!GUIADES.has(s.tipus) && strava.configurat() ? (!strava.connectat()
         ? `<button class="btn strava" type="button" data-accio="strava-connecta">Connectar l'Strava per importar</button>`
         : data <= avui() ? `<button class="btn strava" type="button" data-accio="strava-sessio" data-clau="${clau}">Importar de Strava</button>`
         : `<button class="btn strava" type="button" disabled>Importar de Strava</button>`) : ''}</div>
-    ${s.tipus !== 'forca' && strava.configurat() && strava.connectat() && data > avui() ? `<p class="ajuda">Podràs importar-la de l'Strava a partir del ${dataTxt(data)}, quan l'hagis feta.</p>` : ''}
-    ${s.tipus !== 'forca' ? avisStrava() : ''}
-    ${s.tipus === 'forca' ? `<p class="ajuda">La durada s'apunta sola amb el comptador guiat. També la pots escriure a mà.</p>` : ''}
+    ${!GUIADES.has(s.tipus) && strava.configurat() && strava.connectat() && data > avui() ? `<p class="ajuda">Podràs importar-la de l'Strava a partir del ${dataTxt(data)}, quan l'hagis feta.</p>` : ''}
+    ${!GUIADES.has(s.tipus) ? avisStrava() : ''}
+    ${GUIADES.has(s.tipus) ? `<p class="ajuda">La durada s'apunta sola amb el comptador guiat. També la pots escriure a mà.</p>` : ''}
     ${r.strava ? `<p class="ajuda">Dades de l'Strava (${esc(r.esport || '')}${r.fcmax ? ` · FC màx. ${r.fcmax}` : ''}) · <a href="https://www.strava.com/activities/${esc(r.strava)}" target="_blank" rel="noopener">obrir a l'Strava</a></p>` : ''}
     ${s.tipus === 'piscina' && r.strava && !r.fc ? `<p class="ajuda">L'Strava no té les pulsacions de la natació: si les vols, mira-les a Mi Fitness i escriu-les a FC mitjana.</p>` : ''}
     ${s.tipus === 'cursa' && !s.dur && Number(r.fc) > 150 ? `<div class="avis">FC mitjana ${esc(r.fc)} ppm: per sobre de la Z2 (fins a 150). La propera sessió suau, baixa el ritme fins a 130-145 ppm.</div>` : ''}
@@ -739,6 +739,8 @@ function estructura(s) {
   }
   return null;
 }
+// Sessions amb comptador guiat (sense importar de l'Strava)
+const GUIADES = new Set(['forca', 'mobilitat']);
 const forca = creaForca({ store, esc, render, dibuixos, darrerPes, estructura });
 
 // Arrossegar sessions entre dies i setmanes

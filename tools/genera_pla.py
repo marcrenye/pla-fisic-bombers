@@ -207,8 +207,36 @@ def forca(s, quina):
 
 
 def mobilitat():
-    return sessio("mobilitat", False, "Mobilitat i core", "20′",
-                  ["Mobilitat de malucs, turmells i espatlles · 10′", "Core: planxa frontal i lateral, bird-dog · 10′"])
+    """Mobilitat de malucs, turmells i espatlles + core, guiada pel comptador (tot per temps, sense pes)."""
+    s = sessio("mobilitat", False, "Mobilitat i core", "20′",
+               ["Cercles de maluc · 20″ cada sentit",
+                "Balanceig de cama endavant i enrere · 30″ per cama",
+                "Estirament del flexor del maluc (genoll a terra) · 40″ per costat",
+                "Esquat profund aguantat · 45″",
+                "Turmell: genoll a la paret · 30″ per cama",
+                "Pont de glutis · 45″",
+                "Espatlles: pas del pal per sobre del cap · 45″",
+                "Planxa · 3 × 40″",
+                "Planxa lateral · 2 × 30″ per costat",
+                "Bird-dog · 2 × 40″"])
+    t = lambda id, nom, series, segons, pas, costat=None, descans=None: {
+        **ex(id, nom, series, f"{segons}″", pas, unitat="temps", segons=segons, costat=costat, tipus="mobilitat", pes=False),
+        **({"descans": descans} if descans else {})}
+    s["forca"] = {"mode": "series", "auto": True, "clauDesc": "mob", "descansExercici": 15,
+                  "nota": "Tot va per temps: cada exercici comença sol. Moviments lents i sense dolor.",
+                  "exercicis": [
+                      t("cerclesmaluc", "Cercles de maluc", 1, 20, 0, costat="sentit"),
+                      t("balanceig", "Balanceig de cama endavant i enrere", 1, 30, 1, costat="cama"),
+                      t("flexormaluc", "Estirament del flexor del maluc", 1, 40, 2, costat="costat"),
+                      t("esquatprofund", "Esquat profund aguantat", 1, 45, 3),
+                      t("turmell", "Turmell: genoll a la paret", 1, 30, 4, costat="cama"),
+                      t("pont", "Pont de glutis", 1, 45, 5),
+                      t("pal", "Pas del pal per sobre del cap", 1, 45, 6),
+                      t("planxa", "Planxa", 3, 40, 7, descans=20),
+                      t("planxalat", "Planxa lateral", 2, 30, 8, costat="costat", descans=20),
+                      t("birddog", "Bird-dog", 2, 40, 9, descans=20),
+                  ]}
+    return s
 
 
 def descans():

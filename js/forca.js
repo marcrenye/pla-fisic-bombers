@@ -8,8 +8,15 @@ export function creaForca({ store, esc, render, dibuixos, darrerPes, estructura 
   // ---------- descansos desats (es recorden per a les properes sessions) ----------
   const llegeixDesc = (clau, defecte) => { const v = store.llegeix('descansos', clau); return v && Number.isFinite(v.s) ? v.s : defecte; };
   const desaDesc = (clau, s) => store.posa('descansos', clau, { s });
-  const descSerie = (e) => llegeixDesc(`serie:${e.id}`, e.tipus === 'accessori' ? DESC.accessori : DESC.principal);
-  const descExercici = () => llegeixDesc('exercici', DESC.exercici);
+  const clauSerie = (e, est) => `serie:${est?.clauDesc ? `${est.clauDesc}-` : ''}${e.id}`;
+  const defSerie = (e) => e.descans ?? (e.tipus === 'accessori' ? DESC.accessori : DESC.principal);
+  const descSerie = (e, est) => llegeixDesc(clauSerie(e, est), defSerie(e));
+  const clauExercici = (est) => (est?.clauDesc ? `exercici:${est.clauDesc}` : 'exercici');
+  const defExercici = (est) => est?.descansExercici ?? DESC.exercici;
+  const descExercici = (est) => llegeixDesc(clauExercici(est), defExercici(est));
+  // Noms dels dos costats d'un exercici per temps
+  const COSTATS = { sentit: ['Cap a un costat', 'Cap a l\'altre costat'], cama: ['Cama dreta', 'Cama esquerra'], costat: ['Costat dret', 'Costat esquerre'], 'braç': ['Braç dret', 'Braç esquerre'] };
+  const CANVI = { sentit: 'Canvia de sentit', cama: 'Canvia de cama', costat: 'Canvia de costat', 'braç': 'Canvia de braç' };
   const descCircuitEx = () => llegeixDesc('circuit-exercici', DESC.circuitEx);
   const clauVolta = (titol) => `volta:${titol.split('·')[0].trim()}`;
   const descVolta = (est, titol) => llegeixDesc(clauVolta(titol), est.descansVolta || 120);
@@ -24,7 +31,7 @@ export function creaForca({ store, esc, render, dibuixos, darrerPes, estructura 
     return h ? `${h}:${String(m).padStart(2, '0')}:${String(x).padStart(2, '0')}` : `${m}:${String(x).padStart(2, '0')}`; };
   const durTxt = (s) => (s >= 60 ? `${Math.floor(s / 60)}′${s % 60 ? `${String(s % 60).padStart(2, '0')}″` : ''}` : `${s}″`);
   function objectiuTxt(e) {
-    if (e.unitat === 'temps') return `${e.segons}″${e.costat ? ' per costat' : ''}`;
+    if (e.unitat === 'temps') return `${e.segons}″${e.costat ? (e.costat === 'sentit' ? ' cada sentit' : e.costat === 'cama' ? ' per cama' : ' per costat') : ''}`;
     if (e.unitat === 'dist') return e.objectiu;
     const m = e.objectiu.match(/^(\d+(?:-\d+)?)( per (?:cama|braç))?$/);
     return m ? `${m[1]} repeticions${m[2] || ''}` : e.objectiu;
@@ -41,10 +48,14 @@ export function creaForca({ store, esc, render, dibuixos, darrerPes, estructura 
     const exs = est.exercicis;
     const serie = (ei, e, extra) => {
       if (e.unitat === 'temps' && e.costat) {
-        ps.push({ t: 'serie', ei, ...extra, costatTxt: 'Costat dret', primer: true });
-        ps.push({ t: 'serie', ei, ...extra, costatTxt: 'Costat esquerre' });
+        const [c1, c2] = COSTATS[e.costat] || COSTATS.costat;
+        const parell = ps.length;
+        ps.push({ t: 'serie', ei, ...extra, costatTxt: c1, primer: true });
+        ps.push({ t: 'descans', dur: 5, motiu: 'costat', seg: ei, txt: CANVI[e.costat] || CANVI.costat });
+        ps.push({ t: 'serie', ei, ...extra, costatTxt: c2, segon: true, parell });
       } else ps.push({ t: 'serie', ei, ...extra });
     };
+    if (est.auto) ps.push({ t: 'descans', dur: 5, motiu: 'inici', seg: 0, txt: 'Prepara\'t' });
     if (est.mode === 'circuit') {
       const V = voltesDe(clau, est);
       for (let v = 1; v <= V; v++) {
@@ -59,9 +70,9 @@ export function creaForca({ store, esc, render, dibuixos, darrerPes, estructura 
         const n = seriesDe(clau, ei, e);
         for (let k = 1; k <= n; k++) {
           serie(ei, e, { k, n });
-          if (k < n) ps.push({ t: 'descans', dur: descSerie(e), motiu: 'serie', seg: ei });
+          if (k < n) ps.push({ t: 'descans', dur: descSerie(e, est), motiu: 'serie', seg: ei });
         }
-        if (ei < exs.length - 1) ps.push({ t: 'descans', dur: descExercici(), motiu: 'exercici', seg: ei + 1 });
+        if (ei < exs.length - 1) ps.push({ t: 'descans', dur: descExercici(est), motiu: 'exercici', seg: ei + 1 });
       });
     }
     return ps;
@@ -113,9 +124,16 @@ export function creaForca({ store, esc, render, dibuixos, darrerPes, estructura 
     if (st.idx >= st.ps.length) return acaba(quan);
     const n = st.ps[st.idx];
     if (st.est.mode === 'circuit' && n.t === 'serie' && n.ei === 0 && (n.primer || !n.costatTxt)) st.voltaInici = quan;
-    if (n.t === 'serie' && n.costatTxt && !n.primer) st.compte = quan;   // el segon costat comença sol
+    // El segon costat comença sol; a la mobilitat, tots els exercicis per temps comencen sols
+    if (n.t === 'serie' && (n.segon || (st.est.auto && st.est.exercicis[n.ei].unitat === 'temps'))) st.compte = quan;
     so(n.t === 'serie' ? 990 : 660, n.t === 'serie' ? 320 : 180);
     desa(); render();
+  }
+
+  // A la mobilitat, en arribar a un exercici per temps el compte comença sol
+  function autoCompte() {
+    const p = st.ps[st.idx];
+    if (p?.t === 'serie' && st.est.auto && st.est.exercicis[p.ei].unitat === 'temps') st.compte = Date.now();
   }
 
   function tic() {
@@ -174,15 +192,15 @@ export function creaForca({ store, esc, render, dibuixos, darrerPes, estructura 
       <div class="fc-config">
         ${circuit ? `
           <div class="fc-fila"><div><strong>Voltes</strong><small>${est.exercicis.length} exercicis per volta</small></div>${comptador(`voltes|${clau}`, voltesDe(clau, est), 'Voltes', 1)}</div>
-          <div class="fc-fila"><div><strong>Descans entre voltes</strong></div>${comptador(`volta|${s.titol}|${est.descansVolta || 120}`, durTxt(descVolta(est, s.titol)), 'Descans entre voltes')}</div>
+          <div class="fc-fila"><div><strong>Descans entre voltes</strong></div>${comptador(`desc|${clauVolta(s.titol)}|${est.descansVolta || 120}`, durTxt(descVolta(est, s.titol)), 'Descans entre voltes')}</div>
           <div class="fc-fila"><div><strong>Descans entre exercicis</strong><small>${descCircuitEx() ? '' : 'Ara: seguits, sense descans'}</small></div>${comptador('circuit-exercici', durTxt(descCircuitEx()), 'Descans entre exercicis')}</div>
           <ol class="fc-llista-ex">${est.exercicis.map((e) => `<li>${esc(e.nom)} · <strong>${esc(objectiuTxt(e))}</strong></li>`).join('')}</ol>`
         : `${est.exercicis.map((e, ei) => `<div class="fc-ex">
             <div class="fc-ex-nom"><strong>${ei + 1}. ${esc(e.nom)}</strong><small>${esc(objectiuTxt(e))}</small></div>
             <div class="fc-fila"><span>Sèries</span>${comptador(`series|${clau}|${ei}`, seriesDe(clau, ei, e), 'Sèries', 1)}</div>
-            <div class="fc-fila"><span>Descans entre sèries</span>${comptador(`serie|${e.id}|${e.tipus}`, durTxt(descSerie(e)), 'Descans entre sèries')}</div>
+            ${seriesDe(clau, ei, e) > 1 ? `<div class="fc-fila"><span>Descans entre sèries</span>${comptador(`desc|${clauSerie(e, est)}|${defSerie(e)}`, durTxt(descSerie(e, est)), 'Descans entre sèries', est.auto ? 5 : 15)}</div>` : ''}
           </div>`).join('')}
-          <div class="fc-fila fc-global"><div><strong>Descans entre exercicis</strong></div>${comptador('exercici', durTxt(descExercici()), 'Descans entre exercicis')}</div>`}
+          <div class="fc-fila fc-global"><div><strong>Descans entre exercicis</strong></div>${comptador(`desc|${clauExercici(est)}|${defExercici(est)}`, durTxt(descExercici(est)), 'Descans entre exercicis', est.auto ? 5 : 15)}</div>`}
       </div>
       <button class="btn gran primari fc-comenca" type="button" data-accio="fc-comenca" data-data="${data}" data-franja="${franja}">Començar la sessió</button>
     </section>`;
@@ -211,7 +229,7 @@ export function creaForca({ store, esc, render, dibuixos, darrerPes, estructura 
     const actual = x.ps[x.idx];
     const ara = (i) => i === x.idx || (actual?.t === 'descans' && i === x.idx + 1);
     // Als exercicis per temps amb dos costats, el punt és el del segon costat: compta com a fet quan s'acaben tots dos
-    const marca = (i) => (fet.has(i) ? 'fet' : actiu && (ara(i) || (x.ps[i].costatTxt && ara(i - 1))) ? 'ara' : '');
+    const marca = (i) => (fet.has(i) ? 'fet' : actiu && (ara(i) || (x.ps[i].segon && x.idx >= x.ps[i].parell && x.idx < i)) ? 'ara' : '');
     const series = (filtre) => x.ps.map((p, i) => [p, i]).filter(([p]) => p.t === 'serie' && !p.primer && filtre(p));
     const fila = (nom, ll) => {
       const fetes = ll.filter(([, i]) => fet.has(i)).length;
@@ -235,8 +253,8 @@ export function creaForca({ store, esc, render, dibuixos, darrerPes, estructura 
       const seg = st.ps[st.idx + 1];
       const e = est.exercicis[seg.ei];
       const d = dibuixos(e.id);
-      const titol = p.motiu === 'serie' ? 'Descans entre sèries' : p.motiu === 'volta' ? 'Descans entre voltes' : 'Descans · canvi d\'exercici';
-      const quin = est.mode === 'circuit' ? `Volta ${seg.volta} de ${seg.V} · ${e.nom}` : `${e.nom} · sèrie ${seg.k} de ${seg.n}`;
+      const titol = p.txt || (p.motiu === 'serie' ? 'Descans entre sèries' : p.motiu === 'volta' ? 'Descans entre voltes' : est.auto ? 'Següent exercici' : 'Descans · canvi d\'exercici');
+      const quin = est.mode === 'circuit' ? `Volta ${seg.volta} de ${seg.V} · ${e.nom}` : `${e.nom}${seg.n > 1 ? ` · sèrie ${seg.k} de ${seg.n}` : ''}${seg.costatTxt ? ` · ${seg.costatTxt.toLowerCase()}` : ''}`;
       return `<section class="bloc fc fc-descans" id="fc">
         ${total}
         <p class="fc-fase">${titol}</p>
@@ -248,7 +266,7 @@ export function creaForca({ store, esc, render, dibuixos, darrerPes, estructura 
           <button class="btn gran primari" type="button" data-accio="fc-salta">Saltar el descans</button>
           <button class="btn gran" type="button" data-accio="fc-mes30">+30″</button>
         </div>
-        <button class="btn petit fc-desfes" type="button" data-accio="fc-desfes">‹ No l'he acabada: tornar a la sèrie</button>
+        ${p.motiu !== 'inici' ? `<button class="btn petit fc-desfes" type="button" data-accio="fc-desfes">‹ No l'he acabada: tornar-hi</button>` : ''}
       </section>`;
     }
     const e = est.exercicis[p.ei];
@@ -258,7 +276,7 @@ export function creaForca({ store, esc, render, dibuixos, darrerPes, estructura 
     const darrer = e.pes ? darrerPes(e.id, st.data) : null;
     const on = est.mode === 'circuit'
       ? `Volta ${p.volta} de ${p.V} · exercici ${p.ei + 1} de ${est.exercicis.length}`
-      : `Exercici ${p.ei + 1} de ${est.exercicis.length} · <strong>Sèrie ${p.k} de ${p.n}</strong>`;
+      : `Exercici ${p.ei + 1} de ${est.exercicis.length}${p.n > 1 ? ` · <strong>Sèrie ${p.k} de ${p.n}</strong>` : ''}`;
     const temps = e.unitat === 'temps';
     return `<section class="bloc fc fc-serie" id="fc">
       ${total}
@@ -330,9 +348,7 @@ export function creaForca({ store, esc, render, dibuixos, darrerPes, estructura 
         ajustos[cl].series[ei] = Math.min(10, Math.max(1, seriesDe(cl, ei, e) + d)); }
       else if (tipus === 'voltes') { const cl = `${a}|${b}`; const est = estructura(sessioDe(a, b));
         ajustos[cl] = ajustos[cl] || {}; ajustos[cl].voltes = Math.min(10, Math.max(1, voltesDe(cl, est) + d)); }
-      else if (tipus === 'serie') desaDesc(`serie:${a}`, Math.min(600, Math.max(0, llegeixDesc(`serie:${a}`, b === 'accessori' ? DESC.accessori : DESC.principal) + d)));
-      else if (tipus === 'volta') desaDesc(clauVolta(a), Math.min(900, Math.max(0, llegeixDesc(clauVolta(a), Number(b)) + d)));
-      else if (tipus === 'exercici') desaDesc('exercici', Math.min(900, Math.max(0, descExercici() + d)));
+      else if (tipus === 'desc') desaDesc(a, Math.min(900, Math.max(0, llegeixDesc(a, Number(b)) + d)));
       else if (tipus === 'circuit-exercici') desaDesc('circuit-exercici', Math.min(300, Math.max(0, descCircuitEx() + d)));
       render(); return true;
     }
@@ -346,7 +362,8 @@ export function creaForca({ store, esc, render, dibuixos, darrerPes, estructura 
       st = { ...f.estat, clau, data, franja, inici: ara - f.segons * 1000, fase: ara, compte: null, extra: 0, voltaInici: ara, avis: null };
       // Després d'una aturada no cal fer el descans: es torna directament a la sèrie
       while (st.idx < st.ps.length && st.ps[st.idx].t === 'descans') st.idx++;
-      if (st.ps[st.idx]?.costatTxt && !st.ps[st.idx].primer) st.idx--;
+      if (st.ps[st.idx]?.segon) { const pp = st.ps[st.idx].parell; st.fetes = st.fetes.filter((x) => x !== pp); st.idx = pp; }
+      if (st.est.auto && st.ps[st.idx]?.t === 'serie' && st.est.exercicis[st.ps[st.idx].ei].unitat === 'temps') st.compte = ara;
       desa(); so(660); arrenca(); render();
       document.getElementById('fc')?.scrollIntoView({ block: 'start' });
       return true;
@@ -362,8 +379,8 @@ export function creaForca({ store, esc, render, dibuixos, darrerPes, estructura 
       while (i >= 0 && st.ps[i].t !== 'serie') i--;
       if (i < 0) return true;
       st.fetes = st.fetes.filter((x) => x !== i);
-      if (st.ps[i].costatTxt && !st.ps[i].primer) { st.fetes = st.fetes.filter((x) => x !== i - 1); i--; }
-      st.idx = i; st.fase = Date.now(); st.compte = null; st.extra = 0;
+      if (st.ps[i].segon) { const pp = st.ps[i].parell; st.fetes = st.fetes.filter((x) => x !== pp); i = pp; }
+      st.idx = i; st.fase = Date.now(); st.compte = null; st.extra = 0; autoCompte();
       desa(); render(); return true;
     }
     if (nom === 'fc-salta-ex') {
@@ -371,7 +388,7 @@ export function creaForca({ store, esc, render, dibuixos, darrerPes, estructura 
       let i = st.idx;
       while (i < st.ps.length && !(st.ps[i].t === 'serie' && st.ps[i].ei > ei)) i++;
       if (i >= st.ps.length) { acaba(Date.now()); return true; }
-      st.idx = i; st.fase = Date.now(); st.compte = null; st.extra = 0;
+      st.idx = i; st.fase = Date.now(); st.compte = null; st.extra = 0; autoCompte();
       so(990, 320); desa(); render(); return true;
     }
     if (nom === 'fc-atura') {
@@ -382,5 +399,6 @@ export function creaForca({ store, esc, render, dibuixos, darrerPes, estructura 
   }
   if (st) arrenca();
   const enMarxa = () => Boolean(st);
-  return { bloc, accio, avisEnMarxa, enMarxa, pinta };
+  const enMarxaA = (clau) => st?.clau === clau;
+  return { bloc, accio, avisEnMarxa, enMarxa, enMarxaA, pinta };
 }

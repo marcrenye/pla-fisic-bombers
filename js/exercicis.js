@@ -79,6 +79,16 @@ const P = {
     <rect x="${f(w[0] - 6)}" y="${f(w[1] - 1.8)}" width="12" height="3.6" rx="1.5" fill="${C.ferro}"/></g>`,
   tanca: (y) => `<g><rect x="20" y="${f(y)}" width="3.5" height="${f(TERRA - y)}" fill="${C.metall}"/><rect x="116" y="${f(y)}" width="3.5" height="${f(TERRA - y)}" fill="${C.metall}"/>
     <rect x="16" y="${f(y - 2)}" width="108" height="5" rx="2" fill="#F2C230"/><rect x="34" y="${f(y - 2)}" width="10" height="5" fill="${C.ferro}"/><rect x="62" y="${f(y - 2)}" width="10" height="5" fill="${C.ferro}"/><rect x="90" y="${f(y - 2)}" width="10" height="5" fill="${C.ferro}"/></g>`,
+  paret: (x) => `<g><rect x="${x}" y="8" width="${140 - x}" height="${TERRA - 8}" fill="#DCD5C8"/><line x1="${x}" y1="8" x2="${x}" y2="${TERRA}" stroke="#B9B0A0" stroke-width="2"/></g>`,
+  pal: (w) => `<g><circle cx="${f(w[0])}" cy="${f(w[1])}" r="3.6" fill="#B07A3C" stroke="#6E4A20" stroke-width="1.2"/></g>`,
+  estora: (x0, x1) => `<rect x="${x0}" y="${TERRA - 3}" width="${x1 - x0}" height="3" rx="1.5" fill="#5B8A72"/>`,
+  fletxaCorba: (a, b, costat = 1) => {
+    const m = [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2], d = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1;
+    const c = [m[0] - ((b[1] - a[1]) / d) * d * 0.4 * costat, m[1] + ((b[0] - a[0]) / d) * d * 0.4 * costat];
+    return `<path d="M${pt(a)} Q${pt(c)} ${pt(b)}" stroke="${C.accent}" stroke-width="2.4" fill="none" stroke-linecap="round" marker-end="url(#mov)"/>`;
+  },
+  cercle: (h) => `<ellipse cx="${f(h[0])}" cy="${f(h[1] + 2)}" rx="15" ry="6" fill="none" stroke="${C.accent}" stroke-width="2" stroke-dasharray="4 3"/>
+    <path d="M${f(h[0] + 13)} ${f(h[1] + 5.5)} l5 -1.5 l-1 5" fill="none" stroke="${C.accent}" stroke-width="2" stroke-linecap="round"/>`,
   fletxa: (a, b) => `<path d="M${pt(a)} L${pt(b)}" stroke="${C.accent}" stroke-width="2.4" fill="none" stroke-linecap="round" marker-end="url(#mov)"/>`,
 };
 
@@ -87,7 +97,8 @@ function figura(p, extra = () => [], fantasma = false) {
   const t = p.t || 0;
   const amunt = [Math.sin(rad(t)), -Math.cos(rad(t))];
   const davant = [Math.cos(rad(t)), Math.sin(rad(t))];
-  const peu = (k, fp, color) => { const d = unit(k, fp); const v = [d[1], -d[0]]; return tros(fp, [fp[0] + v[0] * 7, fp[1] + v[1] * 7], color, 5.5); };
+  const peu = (k, fp, color) => { const d = unit(k, fp); const aTerra = Math.abs(fp[1] - TERRA) < 6 && Math.abs(d[1]) > 0.5;
+    const v = aTerra ? [1, 0] : [d[1], -d[0]]; return tros(fp, [fp[0] + v[0] * 7, fp[1] + v[1] * 7], color, 5.5); };
   const cama = (k, fp, prop) => `${tros(J.h, k, prop ? C.pantalo : C.pantaloL, 9)}${tros(k, fp, prop ? C.pell : C.pellL, 6.8)}${peu(k, fp, prop ? C.sabata : C.sabataL)}`;
   const bras = (e, w, prop) => `${tros(J.s, e, prop ? C.samarreta : C.samarretaL, 7)}${tros(e, w, prop ? C.pell : C.pellL, 5.6)}<circle cx="${f(w[0])}" cy="${f(w[1])}" r="3.1" fill="${prop ? C.pell : C.pellL}"/>`;
   // Cap: cabell a la part del darrere i un ull a la part de davant
@@ -264,6 +275,70 @@ const EX = {
     nom: 'Gateig sota tanques', consells: ['A quatre grapes o reptant.', 'Cap part del cos per sobre de 91 cm.', 'Moviment continu: mà i genoll contraris alhora.'],
     fotos: [{ t: 92, x: 50, l1: [0, -90], l2: [10, -80], a1: [0, 0], a2: [-12, 0], terra: true, extra: (J) => [P.tanca(J.c[1] - 14)] }],
   },
+  // ---------- mobilitat i core ----------
+  cerclesmaluc: {
+    nom: 'Cercles de maluc', consells: ['Dret, peus a l\'amplada de les espatlles i mans a la cintura.', 'Dibuixa cercles grans amb el maluc, sense moure gaire les espatlles.', 'Fes la meitat del temps cap a un costat i l\'altra meitat cap a l\'altre.'],
+    fotos: [
+      { t: -10, x: 70, l1: [-10, 0], l2: [-6, 0], a1: [-35, 95], a2: [-35, 95], terra: true },
+      { t: 12, x: 56, l1: [10, 0], l2: [14, 0], a1: [-20, 85], a2: [-20, 85], terra: true, extra: (J) => [P.cercle(J.h)] },
+    ],
+  },
+  balanceig: {
+    mou: 'f1', arc: -1,
+    nom: 'Balanceig de cama', consells: ['De costat a una paret, aguanta\'t amb una mà.', 'Balanceja la cama endavant i enrere, relaxada i amb la cama gairebé estirada.', 'Comença suau i fes el moviment més gran a poc a poc. Després, l\'altra cama.'],
+    fotos: [
+      { t: 0, x: 76, l1: [55, 45], l2: [0, 0], a1: [-5, 5], a2: [72, 100], terra: true, extra: () => ['', P.paret(112)] },
+      { t: 6, x: 76, l1: [-38, -42], l2: [0, 0], a1: [-5, 5], a2: [72, 100], terra: true, extra: () => ['', P.paret(112)] },
+    ],
+  },
+  flexormaluc: {
+    mou: 'h',
+    nom: 'Estirament del flexor del maluc', consells: ['Un genoll a terra (posa-hi una tovallola) i l\'altre peu davant, com un cavaller.', 'Tronc recte i cul apretat: porta el maluc endavant fins que notis estirar la part de davant de la cuixa del darrere.', 'No arquegis l\'esquena. Aguanta i canvia de cama.'],
+    fotos: [
+      { t: 0, x: 58, l1: [-12, -92], l2: [85, 0], a1: [30, 55], a2: [30, 55], terra: true, extra: () => ['', P.estora(20, 70)] },
+      { t: -4, x: 66, l1: [-38, -92], l2: [70, -12], a1: [30, 55], a2: [30, 55], terra: true, extra: () => ['', P.estora(20, 70)] },
+    ],
+  },
+  esquatprofund: {
+    mou: 'h',
+    nom: 'Esquat profund aguantat', consells: ['Peus una mica més oberts que les espatlles, puntes cap a fora.', 'Baixa tan avall com puguis amb els talons a terra i el pit amunt.', 'Pots empènyer els genolls cap a fora amb els colzes. Respira i relaxa\'t a baix.'],
+    fotos: [
+      { t: 0, x: 62, l1: [0, 0], l2: [3, 0], a1: [90, 90], a2: [90, 90], terra: true },
+      { t: 32, x: 52, l1: [112, -28], l2: [114, -26], a1: [60, 110], a2: [60, 110], terra: true },
+    ],
+  },
+  turmell: {
+    mou: 'k1',
+    nom: 'Turmell: genoll a la paret', consells: ['De cara a la paret, un peu a un pam de la paret i l\'altre enrere.', 'Porta el genoll de davant cap a la paret sense aixecar el taló.', 'Si toques fàcilment, allunya una mica el peu. Fes-ho amb les dues cames.'],
+    fotos: [
+      { t: 0, x: 78, l1: [22, -6], l2: [-28, -12], a1: [70, 100], a2: [70, 100], terra: true, extra: () => ['', P.paret(112)] },
+      { t: 6, x: 84, l1: [58, -32], l2: [-30, -20], a1: [62, 100], a2: [62, 100], terra: true, extra: () => ['', P.paret(112)] },
+    ],
+  },
+  pont: {
+    mou: 'h',
+    nom: 'Pont de glutis', consells: ['Estirat d\'esquena, genolls doblegats i peus a terra.', 'Puja el maluc apretant el cul fins que el cos faci una línia de les espatlles als genolls.', 'Aguanta a dalt 2-3″ i baixa a poc a poc.'],
+    fotos: [
+      { t: -90, x: 72, y: 128, l1: [138, 12], l2: [138, 12], a1: [90, 90], a2: [90, 90], terra: true, extra: () => ['', P.estora(16, 124)] },
+      { t: -68, x: 74, y: 112, l1: [112, 2], l2: [112, 2], a1: [80, 90], a2: [80, 90], terra: true, extra: () => ['', P.estora(16, 124)] },
+    ],
+  },
+  pal: {
+    mou: 'w1', arc: 1,
+    nom: 'Pas del pal per sobre del cap', consells: ['Agafa un pal o una tovallola amb les mans ben separades.', 'Amb els braços estirats, passa el pal per sobre del cap fins al darrere i torna.', 'Si costa, obre més les mans. Sense dolor i sense arquejar l\'esquena.'],
+    fotos: [
+      { t: 0, x: 62, l1: [0, 0], l2: [3, 0], a1: [22, 22], a2: [22, 22], terra: true, extra: (J) => [P.pal(J.w1)] },
+      { t: 0, x: 62, l1: [0, 0], l2: [3, 0], a1: [196, 196], a2: [196, 196], terra: true, extra: (J) => [P.pal(J.w1)] },
+    ],
+  },
+  birddog: {
+    mou: 'w1',
+    nom: 'Bird-dog', consells: ['A quatre grapes: mans sota les espatlles i genolls sota el maluc.', 'Estira alhora un braç endavant i la cama contrària enrere, sense girar el maluc.', 'Aguanta 2″, torna i canvia de costat. Esquena plana com una taula.'],
+    fotos: [
+      { t: 90, x: 50, l1: [0, -90], l2: [0, -90], a1: [0, 0], a2: [0, 0], terra: true, extra: () => ['', P.estora(16, 124)] },
+      { t: 90, x: 50, l1: [0, -90], l2: [-90, -90], a1: [92, 92], a2: [0, 0], terra: true, extra: () => ['', P.estora(16, 124)] },
+    ],
+  },
 };
 
 // Rotació externa: vista de davant, dibuixada a part
@@ -289,6 +364,8 @@ const RECONEIX = [
   [/jalons? (amb )?(els )?braços estirats/i, 'jalobracos'], [/tríceps a la politja/i, 'triceps'], [/tríceps per sobre/i, 'tricepscap'],
   [/rem inclinat/i, 'reminclinat'], [/rems? amb manuella/i, 'rem'], [/press banca/i, 'press'], [/pullover/i, 'pullover'],
   [/ocells/i, 'ocells'], [/rotació externa/i, 'rotacio'], [/flexions/i, 'flexions'], [/discos/i, 'discos'], [/gateig/i, 'gateig'], [/esprint/i, 'esprint'],
+  [/cercles de maluc/i, 'cerclesmaluc'], [/balanceig/i, 'balanceig'], [/flexor del maluc/i, 'flexormaluc'], [/esquat profund/i, 'esquatprofund'],
+  [/genoll a la paret/i, 'turmell'], [/pont de glutis/i, 'pont'], [/pas del pal/i, 'pal'], [/bird-dog/i, 'birddog'],
 ];
 
 // Exercicis que surten en un pas (pot ser més d'un)
@@ -314,7 +391,7 @@ export function dibuixos(id) {
       if (e.mou) {
         const a = articulacions(p0)[e.mou], b = articulacions(p)[e.mou];
         const d = Math.hypot(b[0] - a[0], b[1] - a[1]);
-        if (d > 8) { const u = [(b[0] - a[0]) / d, (b[1] - a[1]) / d]; fletxa = P.fletxa([a[0] + u[0] * 3, a[1] + u[1] * 3], [b[0] - u[0] * 6, b[1] - u[1] * 6]); }
+        if (d > 8) { const u = [(b[0] - a[0]) / d, (b[1] - a[1]) / d]; const a2 = [a[0] + u[0] * 3, a[1] + u[1] * 3], b2 = [b[0] - u[0] * 6, b[1] - u[1] * 6]; fletxa = e.arc ? P.fletxaCorba(a2, b2, e.arc) : P.fletxa(a2, b2); }
       }
       cos = figura(p0, ext(p0), true) + cos + fletxa;
     }
