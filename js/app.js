@@ -6,7 +6,7 @@ import { creaForca } from './forca.js';
 import { exercicisDelPas, dibuixos } from './exercicis.js';
 import { iniciaArrossegar } from './arrossega.js';
 
-const VERSIO = '2.0';
+const VERSIO = '2.1';
 const $app = document.getElementById('app');
 let pla = null;
 let obert = null;            // sessió amb el panell «Canviar» obert (clau data|franja)
@@ -347,6 +347,7 @@ function vistaSetmana(n) {
   const dures = sessions.filter(([, , x]) => x.dur).length;
   const av = avisos(s);
   return `
+  ${targetaSync()}
   <header class="cap">
     <div>
       <p class="etiqueta">Setmana ${s.num} de ${pla.setmanes.length} · ${esc(s.fase)}${s.descarrega ? ' · <span class="descarrega">Descàrrega</span>' : ''}</p>
@@ -641,19 +642,14 @@ function vistaEvolucio() {
 }
 
 function vistaDades() {
-  const e = drive.estat();
   return `
-  <header class="cap"><div><p class="etiqueta">Dades</p><h1>Desar i sincronitzar</h1></div></header>
+  <header class="cap"><div><p class="etiqueta">Dades</p><h1>Sincronització i còpies</h1></div></header>
   <section class="bloc">
     <h2>Google Drive</h2>
     ${drive.configurat() ? `
       <p>Les dades es desen en un fitxer <code>pla-fisic-bombers-dades.json</code> al teu Drive, i així el PC i la tablet tenen el mateix. L'app només pot veure aquest fitxer.</p>
-      <p class="estat-drive ${e.classe}">Estat: ${esc(e.text)}</p>
-      <div class="botons">
-        ${drive.connectat() ? `<button class="btn primari" data-accio="drive-sincronitza">Sincronitzar ara</button>
-          <button class="btn" data-accio="drive-desconnecta">Desconnectar</button>`
-          : `<button class="btn primari" data-accio="drive-connecta">Connectar amb Google Drive</button>`}
-      </div>` : `
+      ${targetaSync()}
+      ${drive.connectat() ? `<p class="ajuda">Cada vegada que desis una dada, se sincronitza sola. <button class="enllac" data-accio="drive-desconnecta">Desconnectar</button></p>` : ''}` : `
       <p>Encara falta un pas de configuració: crear un client de Google perquè l'app pugui desar a Drive. Quan el tinguis, s'escriu a <code>js/config.js</code> i aquest botó s'activa.</p>`}
   </section>
   <section class="bloc">
@@ -703,13 +699,30 @@ function render() {
   const v = document.getElementById('versio'); if (v) v.textContent = `v${VERSIO}`;
 }
 
+// Targeta de sincronització, igual que a l'app de tests
+const horaSync = (ms) => new Date(ms).toLocaleString('ca-ES', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' });
+function targetaSync() {
+  if (!drive.configurat()) return '';
+  const i = drive.info();
+  const sub = i.error ? `<span class="msg">${esc(i.error)}</span>`
+    : !i.connectat ? 'Per tenir-ho a tots els dispositius'
+    : i.ocupat ? 'Sincronitzant…'
+    : i.pendent ? 'Pendent de sincronitzar'
+    : i.darrera ? `Sincronitzat: ${horaSync(i.darrera)}` : 'Sense sincronitzar';
+  return `<div class="synctop ${i.connectat ? 'on' : ''} ${i.ocupat ? 'busy' : ''} ${i.pendent && !i.ocupat ? 'pend' : ''}" id="synctop"><i class="dot" aria-hidden="true"></i>
+    <div class="st"><b>${i.connectat ? 'Drive connectat' : 'Drive no connectat'}</b><span class="l2">${sub}</span></div>
+    <button class="btn ${i.connectat ? 'primari' : ''} sb" type="button" data-accio="sync" ${i.ocupat ? 'disabled' : ''}>${i.ocupat ? 'Sincronitzant…' : i.connectat ? 'Sincronitzar' : 'Connectar'}</button></div>`;
+}
 function pintaEstatDrive() {
+  const t = document.getElementById('synctop');
+  if (t) t.outerHTML = targetaSync();
   const el = document.getElementById('drive-estat');
   if (!el) return;
-  const e = drive.estat();
+  const i = drive.info();
   el.hidden = !drive.configurat();
-  el.textContent = drive.connectat() ? (drive.teToken() || e.classe ? e.text : 'Toca per desar a Drive') : 'Drive: sense connectar';
-  el.className = 'pastilla ' + (e.classe || '');
+  el.textContent = !i.connectat ? 'Drive no connectat' : i.ocupat ? 'Sincronitzant…' : i.error ? 'Error en sincronitzar'
+    : i.pendent ? 'Pendent de sincronitzar' : i.darrera ? `Sincronitzat ${new Date(i.darrera).toLocaleTimeString('ca-ES', { hour: '2-digit', minute: '2-digit' })}` : 'Sense sincronitzar';
+  el.className = 'pastilla ' + (!i.connectat ? '' : i.ocupat ? 'treballant' : i.error ? 'error' : i.pendent ? 'pendent' : 'ok');
 }
 
 const apnea = creaApnea({ store, esc, dataTxt, avui, pla: () => pla, render });
@@ -750,8 +763,10 @@ const arrossegar = iniciaArrossegar({
 // ---------- esdeveniments ----------
 document.addEventListener('click', async (ev) => {
   const el = ev.target.closest('[data-accio]');
+  // Com a l'app de tests: el primer toc renova el permís de Google si ha caducat i sincronitza
+  if (ev.target.closest('a[href^="#/"], [data-accio], button')) drive.toca();
   if (ev.target.closest('#drive-estat') && drive.configurat() && drive.connectat()) {
-    ev.preventDefault(); await drive.sincronitza(); render(); return;
+    ev.preventDefault(); drive.sincronitza(); return;
   }
   if (!el || el.tagName === 'INPUT') return;
   const { accio, clau, id } = el.dataset;
@@ -794,8 +809,7 @@ document.addEventListener('click', async (ev) => {
   }
   else if (accio === 'esborra-pes') { if (confirm('Vols esborrar aquesta pesada?')) { store.esborra('pes', el.dataset.data); render(); } }
   else if (accio === 'esborra-test') { if (confirm('Vols esborrar aquest test?')) { store.esborra('tests', el.dataset.data); render(); } }
-  else if (accio === 'drive-connecta') { try { await drive.connecta(); } catch (e) { alert(e.message); } render(); }
-  else if (accio === 'drive-sincronitza') { await drive.sincronitza(); render(); }
+  else if (accio === 'sync') { if (drive.connectat()) drive.sincronitza(); else drive.connecta().catch(() => {}); }
   else if (accio === 'drive-desconnecta') { drive.desconnecta(); render(); }
   else if (accio === 'exporta') {
     const blob = new Blob([store.exporta()], { type: 'application/json' });
@@ -806,6 +820,7 @@ document.addEventListener('click', async (ev) => {
 
 document.addEventListener('change', async (ev) => {
   const el = ev.target;
+  drive.toca();
   if (el.dataset.accio === 'pes') {
     const r = store.llegeix('registre', el.dataset.clau) || {};
     const pesos = { ...(r.pesos || {}) };

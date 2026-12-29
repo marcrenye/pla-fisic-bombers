@@ -55,8 +55,10 @@ export const store = {
   // Fusiona dades d'una altra font (Drive o un fitxer importat).
   fusiona(altres) {
     if (!altres || altres.v !== 1) throw new Error('El fitxer no és de l\'app del pla físic.');
+    const abans = JSON.stringify({ ...dades, actualitzat: 0 });
     dades = fusionaObj(dades, altres);
-    desa('fusio');
+    // Només es torna a pintar si de veritat ha arribat alguna cosa nova
+    if (JSON.stringify({ ...dades, actualitzat: 0 }) !== abans) desa('fusio');
   },
   substitueix(noves) {
     if (!noves || noves.v !== 1) throw new Error('El fitxer no és de l\'app del pla físic.');

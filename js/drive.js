@@ -10,31 +10,43 @@ const CLAU_CONNECTAT = 'pfb-drive-connectat';
 let token = null;
 let caducitat = 0;
 let clientToken = null;
-let estat = { text: 'Sense connectar', classe: '' };
+const CLAU_DARRERA = 'pfb-drive-darrera';
+// Estat que es mostra a la targeta (igual que a l'app de tests)
+let estat = { ocupat: false, error: '', pendent: false };
 const escoltes = [];
 let temporitzador = null;
 let sincronitzant = false;
+let tornaAFer = false;
 
-function posaEstat(text, classe = '') {
-  estat = { text, classe, quan: new Date() };
-  escoltes.forEach((f) => f(estat));
+function posaEstat(canvis) {
+  estat = { ...estat, ...canvis };
+  escoltes.forEach((f) => f(drive.info()));
 }
 
 export const drive = {
   configurat: () => Boolean(GOOGLE_CLIENT_ID),
   connectat: () => localStorage.getItem(CLAU_CONNECTAT) === '1',
-  estat: () => estat,
+  info: () => ({ ...estat, connectat: drive.connectat(), darrera: Number(localStorage.getItem(CLAU_DARRERA)) || 0 }),
   enEstat: (f) => escoltes.push(f),
-  connecta: () => demanaToken(true).then(sincronitza),
+  connecta: () => demanaToken(true).then(() => sincronitza(true)),
   desconnecta() {
     if (token && window.google?.accounts?.oauth2) google.accounts.oauth2.revoke(token);
     token = null;
     localStorage.removeItem(CLAU_CONNECTAT);
-    posaEstat('Sense connectar');
+    localStorage.removeItem(CLAU_DARRERA);
+    posaEstat({ ocupat: false, error: '', pendent: false });
   },
   sincronitza: () => sincronitza(true),
+  // Com a l'app de tests: amb el primer toc, si el permís de Google ha caducat, el renova i sincronitza
+  toca() {
+    if (!drive.configurat() || !drive.connectat() || drive.teToken() || sincronitzant) return;
+    sincronitza(true);
+  },
   teToken: () => Boolean(token && Date.now() < caducitat - 60000),
 };
+
+// Si ja està connectat, carreguem el servei de Google d'entrada perquè el primer toc pugui renovar el permís
+if (GOOGLE_CLIENT_ID && localStorage.getItem(CLAU_CONNECTAT) === '1') setTimeout(() => carregaGis().catch(() => {}), 0);
 
 function carregaGis() {
   if (window.google?.accounts?.oauth2) return Promise.resolve();
@@ -62,7 +74,7 @@ async function demanaToken(interactiu) {
         localStorage.setItem(CLAU_CONNECTAT, '1');
         ok(token);
       },
-      error_callback: (e) => ko(new Error(e?.type === 'popup_closed' ? 'Has tancat la finestra de Google.' : 'No s\'ha pogut connectar amb Google.')),
+      error_callback: () => ko(new Error('No s\'ha pogut connectar')),
     });
     clientToken.requestAccessToken({ prompt: interactiu ? 'consent' : '' });
   });
@@ -70,8 +82,8 @@ async function demanaToken(interactiu) {
 
 async function api(url, opcions = {}) {
   const r = await fetch(url, { ...opcions, headers: { Authorization: 'Bearer ' + token, ...(opcions.headers || {}) } });
-  if (r.status === 401) { token = null; throw new Error('La sessió de Google ha caducat. Torna a connectar.'); }
-  if (!r.ok) throw new Error('Error de Drive (' + r.status + ').');
+  if (r.status === 401) { token = null; throw new Error('Sessió caducada: torna a sincronitzar'); }
+  if (!r.ok) throw new Error('Error en sincronitzar (' + r.status + ')');
   return r;
 }
 
@@ -105,12 +117,12 @@ async function puja(id, contingut) {
 }
 
 async function sincronitza(perUsuari = false) {
-  if (sincronitzant) return;
-  // Sense un clic de l'usuari, el navegador bloqueja la finestra de Google:
-  // si no tenim permís vigent, esperem que premi el botó.
-  if (!perUsuari && !drive.teToken()) { posaEstat('Toca per desar a Drive', 'pendent'); return; }
+  if (sincronitzant) { tornaAFer = true; return; }
+  // Sense un toc de l'usuari, el navegador bloqueja la finestra de Google:
+  // si no tenim permís vigent, queda pendent fins al proper toc.
+  if (!perUsuari && !drive.teToken()) { posaEstat({ pendent: true }); return; }
   sincronitzant = true;
-  posaEstat('Sincronitzant…', 'treballant');
+  posaEstat({ ocupat: true, error: '' });
   try {
     await demanaToken(false);
     let id = await buscaFitxer();
@@ -123,18 +135,20 @@ async function sincronitza(perUsuari = false) {
       }
     }
     await puja(id, store.exporta());
-    posaEstat('Desat a Drive', 'ok');
+    localStorage.setItem(CLAU_DARRERA, String(Date.now()));
+    posaEstat({ ocupat: false, pendent: false, error: '' });
   } catch (e) {
-    posaEstat(e.message, 'error');
+    posaEstat({ ocupat: false, error: e.message || 'Error en sincronitzar' });
   } finally {
     sincronitzant = false;
+    if (tornaAFer) { tornaAFer = false; sincronitza(false); }
   }
 }
 
-// Després de cada canvi local, desa a Drive al cap de 4 segons (si està connectat).
+// Com a l'app de tests: cada vegada que es desa una dada, se sincronitza al cap d'un segon i mig.
 store.enCanvi((origen) => {
   if (origen !== 'local' || !drive.configurat() || !drive.connectat()) return;
   clearTimeout(temporitzador);
-  posaEstat('Canvis pendents de desar…', 'treballant');
-  temporitzador = setTimeout(() => sincronitza(false), 4000);
+  if (!drive.teToken()) { posaEstat({ pendent: true }); return; }
+  temporitzador = setTimeout(() => sincronitza(false), 1500);
 });
