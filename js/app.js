@@ -5,7 +5,7 @@ import { creaApnea } from './apnea.js';
 import { exercicisDelPas, dibuixos } from './exercicis.js';
 import { iniciaArrossegar } from './arrossega.js';
 
-const VERSIO = '1.21';
+const VERSIO = '1.22';
 const $app = document.getElementById('app');
 let pla = null;
 let obert = null;            // sessió amb el panell «Canviar» obert (clau data|franja)
@@ -349,11 +349,11 @@ function vistaSetmana(n) {
     ${s.dies.map((d) => `
     <section class="dia ${d.data === avui() ? 'es-avui' : ''} ${d.abans ? 'abans' : ''} ${esFestiu(d.data) ? 'festiu' : ''}" ${d.abans ? '' : `data-dia="${d.data}"`}>
       <h2>${d.nom} <span>${dataTxt(d.data)}</span></h2>
+      ${xipCreatina(d.data)}
       ${botoFestiu(d)}
       ${targetaSessio(d, 'mati')}
       ${targetaSessio(d, 'tarda')}
       ${apnea.xip(d.data)}
-      ${xipCreatina(d.data)}
     </section>`).join('')}
   </div>
   <div class="resum">
