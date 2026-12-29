@@ -473,3 +473,4 @@ body.arrossegant, body.arrossegant * { cursor: grabbing !important; -webkit-user
 .actu.gira svg { animation: actu 0.8s linear infinite; }
 @keyframes actu { to { transform: rotate(360deg); } }
 @media (max-width: 600px) { .actu { width: 34px; height: 30px; } }
+.btn.strava:disabled { background: #F3D3C2; border-color: #F3D3C2; color: #8A5A40; cursor: default; }
