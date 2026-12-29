@@ -6,7 +6,7 @@ import { creaForca } from './forca.js';
 import { exercicisDelPas, dibuixos } from './exercicis.js';
 import { iniciaArrossegar } from './arrossega.js';
 
-const VERSIO = '2.3';
+const VERSIO = '2.4';
 const $app = document.getElementById('app');
 let pla = null;
 let obert = null;            // sessió amb el panell «Canviar» obert (clau data|franja)
@@ -442,7 +442,9 @@ function vistaDia(data, franja) {
 
   ${s.tipus !== 'descans' && !s.anulada ? `<section class="bloc">
     <div class="titol-bloc"><h2>Com ha anat</h2>
-      ${s.tipus !== 'forca' && strava.configurat() && strava.connectat() && data <= avui() ? `<button class="btn strava" type="button" data-accio="strava-sessio" data-clau="${clau}">Importar de Strava</button>` : ''}</div>
+      ${s.tipus !== 'forca' && strava.configurat() && data <= avui() ? (strava.connectat()
+        ? `<button class="btn strava" type="button" data-accio="strava-sessio" data-clau="${clau}">Importar de Strava</button>`
+        : `<button class="btn strava" type="button" data-accio="strava-connecta">Connectar l'Strava per importar</button>`) : ''}</div>
     ${s.tipus !== 'forca' ? avisStrava() : ''}
     ${s.tipus === 'forca' ? `<p class="ajuda">La durada s'apunta sola amb el comptador guiat. També la pots escriure a mà.</p>` : ''}
     ${r.strava ? `<p class="ajuda">Dades de l'Strava (${esc(r.esport || '')}${r.fcmax ? ` · FC màx. ${r.fcmax}` : ''}) · <a href="https://www.strava.com/activities/${esc(r.strava)}" target="_blank" rel="noopener">obrir a l'Strava</a></p>` : ''}
