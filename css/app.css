@@ -362,3 +362,10 @@ body.arrossegant, body.arrossegant * { cursor: grabbing !important; -webkit-user
 .sessio-apnea .creu { position: absolute; top: 8px; right: 8px; width: 34px; height: 34px; }
 .sessio-apnea.ok strong, .sessio-apnea.anul strong { padding-right: 40px; }
 .sessio.anulada .creu { top: 8px; }
+/* Pes corporal */
+.llegenda { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-size: 13px; color: var(--text-suau, #6B675E); }
+.punt-gris { width: 10px; height: 10px; border-radius: 50%; background: var(--vora); border: 1px solid #9A968C; display: inline-block; }
+.linia-forca { width: 22px; height: 3px; background: var(--forca); display: inline-block; vertical-align: middle; }
+.llegenda > span { display: inline-flex; align-items: center; gap: 6px; margin-right: 12px; }
+.llista-pes { list-style: none; padding: 0; margin: 8px 0 0; display: flex; flex-direction: column; gap: 6px; }
+.llista-pes li { display: flex; align-items: center; gap: 8px; }

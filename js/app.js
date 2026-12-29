@@ -5,7 +5,7 @@ import { creaApnea } from './apnea.js';
 import { exercicisDelPas, dibuixos } from './exercicis.js';
 import { iniciaArrossegar } from './arrossega.js';
 
-const VERSIO = '1.18';
+const VERSIO = '1.19';
 const $app = document.getElementById('app');
 let pla = null;
 let obert = null;            // sessió amb el panell «Canviar» obert (clau data|franja)
@@ -437,6 +437,71 @@ const MARQUES = [
   { id: 'apnea', nom: 'Apnea en sec (màxim, segons)', unitat: '', millor: 'max' },
 ];
 
+// ---------- pes corporal ----------
+const FI_DEFICIT = '2027-02-15';
+function dilluns(data) { const d = new Date(data + 'T12:00:00'); d.setDate(d.getDate() - ((d.getDay() + 6) % 7)); return d.toISOString().slice(0, 10); }
+function seccioPes() {
+  const punts = store.entrades('pes').map(([x, e]) => ({ x, y: Number(e.kg) })).filter((p) => p.y).sort((a, b) => a.x.localeCompare(b.x));
+  // Mitjana mòbil de 7 dies (els registres dels 7 dies anteriors, inclòs el dia)
+  const mitj = punts.map((p) => {
+    const t = Date.parse(p.x);
+    const fin = punts.filter((q) => Date.parse(q.x) <= t && t - Date.parse(q.x) < 7 * 864e5);
+    return { x: p.x, y: fin.reduce((a, q) => a + q.y, 0) / fin.length };
+  });
+  // Mitjanes per setmana (de dilluns a diumenge)
+  const set = {};
+  punts.forEach((p) => { (set[dilluns(p.x)] ||= []).push(p.y); });
+  const setmanes = Object.entries(set).sort((a, b) => a[0].localeCompare(b[0])).map(([d, v]) => ({ d, m: v.reduce((a, b) => a + b, 0) / v.length, n: v.length }));
+  const kg = (v, dec = 1) => v.toFixed(dec).replace('.', ',');
+  let estat = '';
+  const ara = mitj[mitj.length - 1];
+  const abans = ara && [...mitj].reverse().find((p) => Date.parse(ara.x) - Date.parse(p.x) >= 7 * 864e5);
+  if (abans) {
+    const dies = (Date.parse(ara.x) - Date.parse(abans.x)) / 864e5;
+    const dif = ((ara.y - abans.y) / dies) * 7;
+    const txt = `<span>Ritme: <strong>${dif > 0 ? '+' : ''}${kg(dif, 2)} kg per setmana</strong> (mitjana de 7 dies).`;
+    if (avui() >= FI_DEFICIT) estat = `<div class="avis info">${txt} Ja és la fase de manteniment: menja el que gastes i intenta que el pes es mantingui fins a les proves.</span></div>`;
+    else if (dif < -0.5) estat = `<div class="avis">${txt} Baixes massa de pressa: menja una mica més (un hidrat al dinar o al berenar) per no perdre múscul ni força.</span></div>`;
+    else if (dif <= -0.25) estat = `<div class="avis ok">${txt} Ritme correcte: l'objectiu és entre −0,25 i −0,5 kg per setmana.</span></div>`;
+    else estat = `<div class="avis info">${txt} Per sota de l'objectiu (−0,25 a −0,5 kg per setmana). Si fa 2-3 setmanes que no baixa, retalla una mica (menys galetes o menys pa al sopar). Si prens creatina, les primeres setmanes el pes puja per l'aigua: mira també la cintura.</span></div>`;
+  } else if (punts.length) estat = `<p class="ajuda">El ritme setmanal sortirà quan tinguis pesades d'almenys 7 dies.</p>`;
+  const W = 720, H = 220, L = 56, R = 16, T = 16, B = 32;
+  let svg = `<p class="buit">Apunta el pes 2-3 cops per setmana, al matí, en dejú i després d'anar al lavabo.</p>`;
+  if (punts.length) {
+    const xs = punts.map((p) => Date.parse(p.x)); const ys = punts.map((p) => p.y);
+    let x0 = Math.min(...xs), x1 = Math.max(...xs); if (x0 === x1) { x0 -= 864e5 * 3; x1 += 864e5 * 3; }
+    let y0 = Math.min(...ys) - 0.5, y1 = Math.max(...ys) + 0.5;
+    const X = (x) => L + ((Date.parse(x) - x0) / (x1 - x0)) * (W - L - R);
+    const Y = (y) => H - B - ((y - y0) / (y1 - y0)) * (H - T - B);
+    const ticks = [0, 0.5, 1].map((f) => y0 + f * (y1 - y0));
+    svg = `<svg viewBox="0 0 ${W} ${H}" class="grafica" role="img" aria-label="Evolució del pes">
+      ${ticks.map((t) => `<line x1="${L}" x2="${W - R}" y1="${Y(t)}" y2="${Y(t)}" class="graella"/><text x="${L - 8}" y="${Y(t) + 4}" text-anchor="end">${kg(t)}</text>`).join('')}
+      ${punts.map((p) => `<circle cx="${X(p.x)}" cy="${Y(p.y)}" r="3.5" fill="var(--vora)" stroke="#9A968C" stroke-width="1"><title>${dataTxt(p.x)}: ${kg(p.y)} kg</title></circle>`).join('')}
+      <polyline points="${mitj.map((p) => `${X(p.x).toFixed(1)},${Y(p.y).toFixed(1)}`).join(' ')}" fill="none" stroke="var(--forca)" stroke-width="3"/>
+      <text x="${L}" y="${H - 8}">${dataTxt(punts[0].x)}</text>
+      <text x="${W - R}" y="${H - 8}" text-anchor="end">${dataTxt(punts[punts.length - 1].x)}</text>
+    </svg>
+    <p class="llegenda"><span><span class="punt-gris"></span> Cada pesada</span><span><span class="linia-forca"></span> Mitjana dels últims 7 dies (la que compta)</span></p>`;
+  }
+  const ult = [...punts].reverse().slice(0, 8);
+  return `<section class="bloc">
+    <h2>Pes corporal</h2>
+    <p class="ajuda">Objectiu: baixar 0,25-0,5 kg per setmana fins al ${dataTxt(FI_DEFICIT)}, i després mantenir el pes fins a les proves. Fixa't en la mitjana, no en una pesada sola.</p>
+    <form class="en-linia" data-form="pes">
+      <label>Data<input name="data" type="date" value="${avui()}"></label>
+      <label>Pes (kg)<input name="kg" inputmode="decimal" placeholder="${punts.length ? kg(punts[punts.length - 1].y) : '65,0'}"></label>
+      <button class="btn primari" type="submit">Afegir</button>
+    </form>
+    ${estat}
+    ${svg}
+    ${setmanes.length ? `<div class="taula-caixa"><table><thead><tr><th>Setmana del</th><th>Mitjana</th><th>Canvi</th><th>Pesades</th></tr></thead><tbody>
+      ${setmanes.slice(-6).reverse().map((w, i, arr) => { const prev = arr[i + 1]; const dif = prev ? w.m - prev.m : null;
+        return `<tr><td>${dataTxt(w.d)}</td><td>${kg(w.m)} kg</td><td>${dif == null ? '—' : `${dif > 0 ? '+' : ''}${kg(dif, 2)} kg`}</td><td>${w.n}</td></tr>`; }).join('')}
+    </tbody></table></div>` : ''}
+    ${ult.length ? `<details><summary>Últimes pesades</summary><ul class="llista-pes">${ult.map((p) => `<li>${dataTxt(p.x)}: <strong>${kg(p.y)} kg</strong> <button class="btn petit" data-accio="esborra-pes" data-data="${p.x}" aria-label="Esborrar el pes del ${dataTxt(p.x)}">✕</button></li>`).join('')}</ul></details>` : ''}
+  </section>`;
+}
+
 function vistaEvolucio() {
   const z2 = [
     ...pla.historic.map(([x, y]) => ({ x, y })),
@@ -454,6 +519,7 @@ function vistaEvolucio() {
   });
   return `
   <header class="cap"><div><p class="etiqueta">Evolució</p><h1>Com vas</h1></div></header>
+  ${seccioPes()}
   <div class="dues">
     <section class="bloc ample">
       <h2>Ritme de les curses suaus (min/km)</h2>
@@ -649,6 +715,7 @@ document.addEventListener('click', async (ev) => {
     menuAnula = null; obert = null; render();
   }
   else if (accio === 'desfes') { const r = store.llegeix('registre', clau); store.posa('registre', clau, { ...r, feta: false }); render(); }
+  else if (accio === 'esborra-pes') { if (confirm('Vols esborrar aquesta pesada?')) { store.esborra('pes', el.dataset.data); render(); } }
   else if (accio === 'esborra-test') { if (confirm('Vols esborrar aquest test?')) { store.esborra('tests', el.dataset.data); render(); } }
   else if (accio === 'drive-connecta') { try { await drive.connecta(); } catch (e) { alert(e.message); } render(); }
   else if (accio === 'drive-sincronitza') { await drive.sincronitza(); render(); }
@@ -690,6 +757,10 @@ document.addEventListener('submit', (ev) => {
     store.posa('registre', f.dataset.clau, { ...r, ...v, feta: true });
   } else if (f.dataset.form === 'repos') {
     if (num(v.valor)) store.posa('repos', f.dataset.data, { valor: num(v.valor) }); else store.esborra('repos', f.dataset.data);
+  } else if (f.dataset.form === 'pes') {
+    const kg = num(v.kg);
+    if (!v.data || !kg || kg < 30 || kg > 200) { alert('Escriu un pes vàlid en kg (p. ex. 64,8).'); return; }
+    store.posa('pes', v.data, { kg: Math.round(kg * 10) / 10 });
   } else if (f.dataset.form === 'test') {
     const t = { ex1: llegeixTemps(v.ex1), ex2: llegeixTemps(v.ex2), ex3: llegeixTemps(v.ex3) };
     if (!v.data || [t.ex1, t.ex2, t.ex3].every((x) => x == null)) { alert('Posa la data i almenys un temps.'); return; }
