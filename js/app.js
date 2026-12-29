@@ -5,7 +5,7 @@ import { creaApnea } from './apnea.js';
 import { exercicisDelPas, dibuixos } from './exercicis.js';
 import { iniciaArrossegar } from './arrossega.js';
 
-const VERSIO = '1.20';
+const VERSIO = '1.21';
 const $app = document.getElementById('app');
 let pla = null;
 let obert = null;            // sessió amb el panell «Canviar» obert (clau data|franja)
@@ -299,8 +299,8 @@ const avisStrava = () => (missatgeStrava ? `<div class="avis ${missatgeStrava.cl
 
 // ---------- vistes ----------
 // ---------- creatina ----------
-const CREATINA_INICI = '2026-12-30';
-const CREATINA_CARREGA_FINS = '2027-01-26';
+const CREATINA_INICI = '2027-01-01';
+const CREATINA_CARREGA_FINS = '2027-01-28';
 function creatina(data) {
   if (data < CREATINA_INICI) return null;
   const dosi = data <= CREATINA_CARREGA_FINS ? { g: '5 g', txt: 'un cacet i mig' } : { g: '3,5 g', txt: 'un cacet' };
@@ -362,7 +362,7 @@ function vistaSetmana(n) {
     <div class="xifra"><span>Millor apnea en sec</span><strong>${apnea.maxActual() ? `${apnea.maxActual()}″` : '—'}</strong><small>Els tests d'apnea ajusten les taules soles.</small></div>
     ${(() => { const dies = s.dies.filter((d) => creatina(d.data) && d.data <= avui()); if (!dies.length) return '';
       const preses = dies.filter((d) => creatina(d.data).presa).length;
-      return `<div class="xifra"><span>Creatina</span><strong>${preses} / ${dies.length} dies</strong><small>${avui() <= CREATINA_CARREGA_FINS ? 'Fins al 26 de gener, 5 g al dia. Després, 3,5 g.' : '3,5 g al dia (un cacet), també el dia de la prova.'}</small></div>`; })()}
+      return `<div class="xifra"><span>Creatina</span><strong>${preses} / ${dies.length} dies</strong><small>${avui() <= CREATINA_CARREGA_FINS ? `Fins al ${dataTxt(CREATINA_CARREGA_FINS)}, 5 g al dia. Després, 3,5 g.` : '3,5 g al dia (un cacet), també el dia de la prova.'}</small></div>`; })()}
     <div class="xifra"><span>FC en repòs avui</span><strong>${store.llegeix('repos', avui())?.valor ?? '—'} ppm</strong><small><a href="#/dia/${avui()}/mati">Apunta-la a la sessió del matí</a></small></div>
   </div>`;
 }

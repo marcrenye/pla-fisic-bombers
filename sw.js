@@ -1,11 +1,11 @@
 // Service worker: fa que l'app s'instal·li i funcioni sense connexió.
 // Estratègia: xarxa primer (sempre la versió nova si hi ha connexió) i, si no n'hi ha, la còpia desada.
 // Canvia CACHE en cada versió.
-const CACHE = 'pla-fisic-v1.20';
+const CACHE = 'pla-fisic-v1.21';
 const BASE = [
   './', './index.html', './manifest.webmanifest',
-  './css/app.css?v=1.20', './js/app.js?v=1.20', './js/store.js', './js/drive.js', './js/config.js', './js/strava.js', './js/apnea.js', './js/exercicis.js', './js/arrossega.js',
-  './data/pla.json?v=1.20', './img/logo.svg', './img/icon-192.png', './img/favicon-32.png',
+  './css/app.css?v=1.21', './js/app.js?v=1.21', './js/store.js', './js/drive.js', './js/config.js', './js/strava.js', './js/apnea.js', './js/exercicis.js', './js/arrossega.js',
+  './data/pla.json?v=1.21', './img/logo.svg', './img/icon-192.png', './img/favicon-32.png',
 ];
 
 self.addEventListener('install', (e) => {
