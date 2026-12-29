@@ -148,7 +148,9 @@ export function creaForca({ store, esc, render, dibuixos, darrerPes, estructura 
     store.posa('registre', st.clau, {
       ...r, feta: true, durada: Math.max(1, Math.round(segons / 60)),
       passos: parcial ? r.passos : Array.from({ length: st.np }, () => true),
-      forca: { inici: st.inici, fi: quan, segons, series, total: st.ps.filter((p) => p.t === 'serie' && !p.primer).length, voltes: st.voltes, parcial },
+      forca: { inici: st.inici, fi: quan, segons, series, total: st.ps.filter((p) => p.t === 'serie' && !p.primer).length, voltes: st.voltes, parcial,
+        // Per veure-ho al resum i, si s'ha acabat a mitges, poder-la reprendre (també des d'un altre dispositiu)
+        estat: { est: st.est, ps: st.ps, fetes: st.fetes, idx: st.idx, voltes: st.voltes, titol: st.titol, np: st.np } },
     });
     st = null; desa();
     so(440, 400);
@@ -186,31 +188,42 @@ export function creaForca({ store, esc, render, dibuixos, darrerPes, estructura 
     </section>`;
   }
 
-  function resum(r) {
+  function resum(r, data, franja) {
     const f = r.forca;
+    const pot = f.parcial && f.estat && f.series < f.total;
     return `<section class="bloc fc-resum">
-      <h2>✓ Sessió feta${f.parcial ? ' (acabada abans d\'hora)' : ''}</h2>
+      <h2 class="${pot ? 'mitges' : ''}">${f.parcial && f.series < f.total ? 'Sessió feta a mitges' : '✓ Sessió feta'}</h2>
       <div class="fc-xifres">
         <div><span>Temps total</span><strong>${mmss(f.segons)}</strong></div>
         <div><span>Sèries fetes</span><strong>${f.series} / ${f.total}</strong></div>
       </div>
-      ${f.voltes?.length ? `<p><strong>Temps de cada volta:</strong> ${f.voltes.map((v, i) => `${i + 1}a: ${mmss(v)}`).join(' · ')}</p>` : ''}
+      ${f.estat ? `<h3 class="fc-h3">${f.estat.est.mode === 'circuit' ? 'Voltes' : 'Cada exercici'}</h3>${llista(f.estat, false)}` : ''}
+      ${!f.estat && f.voltes?.length ? `<p><strong>Temps de cada volta:</strong> ${f.voltes.map((v, i) => `${i + 1}a: ${mmss(v)}`).join(' · ')}</p>` : ''}
+      ${pot ? `<button class="btn gran primari" type="button" data-accio="fc-repren" data-data="${data}" data-franja="${franja}">Reprendre on ho vas deixar</button>
+        <p class="ajuda">Continua a la sèrie on et vas quedar. El temps total segueix comptant des de ${mmss(f.segons)}.</p>` : ''}
     </section>`;
   }
 
-  // Llista de la sessió: cada exercici amb les seves sèries (o cada volta)
-  function llista() {
-    const est = st.est;
-    const fet = new Set(st.fetes);
-    const actual = st.ps[st.idx];
-    const marca = (i) => (fet.has(i) ? 'fet' : i === st.idx || (actual.t === 'descans' && i === st.idx + 1) ? 'ara' : '');
+  // Llista de la sessió: cada exercici amb les sèries fetes i les que falten (o cada volta, als circuits)
+  function llista(x = st, actiu = true) {
+    const est = x.est;
+    const fet = new Set(x.fetes);
+    const actual = x.ps[x.idx];
+    const ara = (i) => i === x.idx || (actual?.t === 'descans' && i === x.idx + 1);
+    // Als exercicis per temps amb dos costats, el punt és el del segon costat: compta com a fet quan s'acaben tots dos
+    const marca = (i) => (fet.has(i) ? 'fet' : actiu && (ara(i) || (x.ps[i].costatTxt && ara(i - 1))) ? 'ara' : '');
+    const series = (filtre) => x.ps.map((p, i) => [p, i]).filter(([p]) => p.t === 'serie' && !p.primer && filtre(p));
+    const fila = (nom, ll) => {
+      const fetes = ll.filter(([, i]) => fet.has(i)).length;
+      const falten = ll.length - fetes;
+      return `<li><span class="fc-li-nom">${esc(nom)}</span> <span class="fc-punts">${ll.map(([p, i]) => `<i class="${marca(i)}"${est.mode === 'circuit' ? ` title="${esc(est.exercicis[p.ei].nom)}"` : ''}></i>`).join('')}</span>
+        <span class="fc-compte ${falten ? '' : 'complet'}">${fetes}/${ll.length}${falten && !actiu ? ` · en falten ${falten}` : ''}</span></li>`;
+    };
     if (est.mode === 'circuit') {
-      const V = st.ps.reduce((m, p) => Math.max(m, p.volta || 0), 0);
-      return `<ol class="fc-llista">${Array.from({ length: V }, (_, v) => `<li><span class="fc-li-nom">Volta ${v + 1}${st.voltes[v] != null ? ` · ${mmss(st.voltes[v])}` : ''}</span><span class="fc-punts">
-        ${st.ps.map((p, i) => (p.t === 'serie' && p.volta === v + 1 && !p.primer ? `<i class="${marca(i) || (p.costatTxt && marca(i - 1))}" title="${esc(est.exercicis[p.ei].nom)}"></i>` : '')).join('')}</span></li>`).join('')}</ol>`;
+      const V = x.ps.reduce((m, p) => Math.max(m, p.volta || 0), 0);
+      return `<ol class="fc-llista">${Array.from({ length: V }, (_, v) => fila(`Volta ${v + 1}${x.voltes[v] != null ? ` · ${mmss(x.voltes[v])}` : ''}`, series((p) => p.volta === v + 1))).join('')}</ol>`;
     }
-    return `<ol class="fc-llista">${est.exercicis.map((e, ei) => `<li><span class="fc-li-nom">${esc(e.nom)}</span><span class="fc-punts">
-      ${st.ps.map((p, i) => (p.t === 'serie' && p.ei === ei && !p.primer ? `<i class="${marca(i) || (p.costatTxt && marca(i - 1))}"></i>` : '')).join('')}</span></li>`).join('')}</ol>`;
+    return `<ol class="fc-llista">${est.exercicis.map((e, ei) => fila(e.nom, series((p) => p.ei === ei))).join('')}</ol>`;
   }
 
   function pantalla() {
@@ -295,7 +308,7 @@ export function creaForca({ store, esc, render, dibuixos, darrerPes, estructura 
       if (!interval) arrenca();
       return `${pantalla()}<section class="bloc"><h2>Tota la sessió</h2>${llista()}</section>`;
     }
-    if (r.feta && r.forca) return resum(r);
+    if (r.feta && r.forca) return resum(r, data, franja);
     if (r.feta) return '';
     const est = estructura(s);
     if (!est) return '';
@@ -324,6 +337,20 @@ export function creaForca({ store, esc, render, dibuixos, darrerPes, estructura 
       render(); return true;
     }
     if (nom === 'fc-comenca') { const { data, franja } = el.dataset; comenca(data, franja, sessioDe(data, franja)); return true; }
+    if (nom === 'fc-repren') {
+      const { data, franja } = el.dataset;
+      const clau = `${data}|${franja}`;
+      const f = store.llegeix('registre', clau)?.forca;
+      if (!f?.estat || st) return true;
+      const ara = Date.now();
+      st = { ...f.estat, clau, data, franja, inici: ara - f.segons * 1000, fase: ara, compte: null, extra: 0, voltaInici: ara, avis: null };
+      // Després d'una aturada no cal fer el descans: es torna directament a la sèrie
+      while (st.idx < st.ps.length && st.ps[st.idx].t === 'descans') st.idx++;
+      if (st.ps[st.idx]?.costatTxt && !st.ps[st.idx].primer) st.idx--;
+      desa(); so(660); arrenca(); render();
+      document.getElementById('fc')?.scrollIntoView({ block: 'start' });
+      return true;
+    }
     if (!st) return false;
     if (nom === 'fc-acabat') { seguent(Date.now(), true); return true; }
     if (nom === 'fc-compte') { st.compte = Date.now(); st.avis = null; so(990, 200); desa(); render(); return true; }
@@ -348,7 +375,7 @@ export function creaForca({ store, esc, render, dibuixos, darrerPes, estructura 
       so(990, 320); desa(); render(); return true;
     }
     if (nom === 'fc-atura') {
-      if (confirm('Vols acabar la sessió aquí? Es marcarà com a feta amb el temps que portes.')) acaba(Date.now(), true);
+      if (confirm('Vols acabar la sessió aquí? Es desarà el temps i les sèries que portes, i després la podràs reprendre on la deixes.')) acaba(Date.now(), true);
       return true;
     }
     return false;
