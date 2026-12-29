@@ -6,7 +6,7 @@ import { creaForca } from './forca.js';
 import { exercicisDelPas, dibuixos } from './exercicis.js';
 import { iniciaArrossegar } from './arrossega.js';
 
-const VERSIO = '2.2';
+const VERSIO = '2.3';
 const $app = document.getElementById('app');
 let pla = null;
 let obert = null;            // sessió amb el panell «Canviar» obert (clau data|franja)
@@ -883,5 +883,21 @@ fetch(`data/pla.json?v=${VERSIO}`)
 
 // App instal·lable i sense connexió
 if ('serviceWorker' in navigator) {
-  window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
+  window.addEventListener('load', () => navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' }).catch(() => {}));
+}
+
+// Botó «Actualitza» (com a l'app de tests): torna a carregar l'última versió.
+// No surt durant una apnea, perquè es perdria; la sessió de força sí, perquè continua on era.
+{
+  const b = document.getElementById('actu');
+  if (b) {
+    b.onclick = () => {
+      if (apnea.enMarxa()) return;
+      b.classList.add('gira');
+      const recarrega = () => location.reload();
+      navigator.serviceWorker?.getRegistration().then((r) => (r ? r.update() : null)).catch(() => {}).finally(recarrega);
+      setTimeout(recarrega, 2500);
+    };
+    setInterval(() => { b.hidden = apnea.enMarxa(); }, 1000);
+  }
 }

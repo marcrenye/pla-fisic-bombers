@@ -464,3 +464,12 @@ body.arrossegant, body.arrossegant * { cursor: grabbing !important; -webkit-user
 .fc-compte.complet { color: var(--ok); }
 .fc-h3 { font-size: 16px; margin-top: 4px; }
 .fc-resum h2.mitges { color: var(--cursa); }
+
+/* Botó per actualitzar l'aplicació (com a l'app de tests) */
+.actu { display: grid; place-items: center; flex: none; width: 38px; height: 32px; padding: 0; color: #fff; background: none; border: 1.5px solid rgba(255,255,255,0.7); border-radius: 999px; cursor: pointer; position: relative; }
+.actu::after { content: ''; position: absolute; inset: -6px -3px; }
+.actu[hidden] { display: none; }
+.actu:hover { background: rgba(255,255,255,0.15); }
+.actu.gira svg { animation: actu 0.8s linear infinite; }
+@keyframes actu { to { transform: rotate(360deg); } }
+@media (max-width: 600px) { .actu { width: 34px; height: 30px; } }
