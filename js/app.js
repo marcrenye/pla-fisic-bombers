@@ -5,7 +5,7 @@ import { creaApnea } from './apnea.js';
 import { exercicisDelPas, dibuixos } from './exercicis.js';
 import { iniciaArrossegar } from './arrossega.js';
 
-const VERSIO = '1.19';
+const VERSIO = '1.20';
 const $app = document.getElementById('app');
 let pla = null;
 let obert = null;            // sessió amb el panell «Canviar» obert (clau data|franja)
@@ -298,6 +298,24 @@ async function accioStrava(sessions, quin, forca = false) {
 const avisStrava = () => (missatgeStrava ? `<div class="avis ${missatgeStrava.cls}">${esc(missatgeStrava.text)}</div>` : '');
 
 // ---------- vistes ----------
+// ---------- creatina ----------
+const CREATINA_INICI = '2026-12-30';
+const CREATINA_CARREGA_FINS = '2027-01-26';
+function creatina(data) {
+  if (data < CREATINA_INICI) return null;
+  const dosi = data <= CREATINA_CARREGA_FINS ? { g: '5 g', txt: 'un cacet i mig' } : { g: '3,5 g', txt: 'un cacet' };
+  return { ...dosi, presa: !!store.llegeix('creatina', data) };
+}
+function xipCreatina(data) {
+  const c = creatina(data);
+  if (!c) return '';
+  const pot = data <= avui();
+  return `<button class="xip-creatina ${c.presa ? 'presa' : ''}" type="button" data-accio="creatina" data-data="${data}" ${pot ? '' : 'disabled'} aria-pressed="${c.presa}">
+    <span class="caixa" aria-hidden="true">${c.presa ? '✓' : ''}</span>
+    <span><strong>Creatina ${c.g}</strong> <small>${c.txt}</small></span>
+  </button>`;
+}
+
 function vistaSetmana(n) {
   const s = pla.setmanes[n - 1];
   const fi = s.dies[s.dies.length - 1].data;
@@ -335,12 +353,16 @@ function vistaSetmana(n) {
       ${targetaSessio(d, 'mati')}
       ${targetaSessio(d, 'tarda')}
       ${apnea.xip(d.data)}
+      ${xipCreatina(d.data)}
     </section>`).join('')}
   </div>
   <div class="resum">
     <div class="xifra"><span>Sessions fetes</span><strong>${fetes} / ${sessions.length}</strong><div class="barra"><i style="width:${sessions.length ? (fetes / sessions.length) * 100 : 0}%"></i></div></div>
     <div class="xifra"><span>Sessions dures</span><strong>${dures} de ${sessions.length}</strong><small>Al voltant d'un 20-35 % de la feina; la resta, suau.</small></div>
     <div class="xifra"><span>Millor apnea en sec</span><strong>${apnea.maxActual() ? `${apnea.maxActual()}″` : '—'}</strong><small>Els tests d'apnea ajusten les taules soles.</small></div>
+    ${(() => { const dies = s.dies.filter((d) => creatina(d.data) && d.data <= avui()); if (!dies.length) return '';
+      const preses = dies.filter((d) => creatina(d.data).presa).length;
+      return `<div class="xifra"><span>Creatina</span><strong>${preses} / ${dies.length} dies</strong><small>${avui() <= CREATINA_CARREGA_FINS ? 'Fins al 26 de gener, 5 g al dia. Després, 3,5 g.' : '3,5 g al dia (un cacet), també el dia de la prova.'}</small></div>`; })()}
     <div class="xifra"><span>FC en repòs avui</span><strong>${store.llegeix('repos', avui())?.valor ?? '—'} ppm</strong><small><a href="#/dia/${avui()}/mati">Apunta-la a la sessió del matí</a></small></div>
   </div>`;
 }
@@ -715,6 +737,11 @@ document.addEventListener('click', async (ev) => {
     menuAnula = null; obert = null; render();
   }
   else if (accio === 'desfes') { const r = store.llegeix('registre', clau); store.posa('registre', clau, { ...r, feta: false }); render(); }
+  else if (accio === 'creatina') {
+    const dd = el.dataset.data;
+    if (store.llegeix('creatina', dd)) store.esborra('creatina', dd); else store.posa('creatina', dd, { presa: true });
+    render();
+  }
   else if (accio === 'esborra-pes') { if (confirm('Vols esborrar aquesta pesada?')) { store.esborra('pes', el.dataset.data); render(); } }
   else if (accio === 'esborra-test') { if (confirm('Vols esborrar aquest test?')) { store.esborra('tests', el.dataset.data); render(); } }
   else if (accio === 'drive-connecta') { try { await drive.connecta(); } catch (e) { alert(e.message); } render(); }

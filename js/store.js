@@ -6,7 +6,7 @@
 const CLAU = 'pfb-dades-v1';
 
 function buit() {
-  return { v: 1, canvis: {}, registre: {}, repos: {}, tests: {}, marques: {}, festius: {}, apnea: {}, apneamou: {}, pes: {}, actualitzat: 0 };
+  return { v: 1, canvis: {}, registre: {}, repos: {}, tests: {}, marques: {}, festius: {}, apnea: {}, apneamou: {}, pes: {}, creatina: {}, actualitzat: 0 };
 }
 
 let dades = carrega();
