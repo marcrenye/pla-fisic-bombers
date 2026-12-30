@@ -6,7 +6,7 @@ import { creaForca } from './forca.js';
 import { exercicisDelPas, dibuixos } from './exercicis.js';
 import { iniciaArrossegar } from './arrossega.js';
 
-const VERSIO = '2.6';
+const VERSIO = '2.7';
 const $app = document.getElementById('app');
 let pla = null;
 let obert = null;            // sessió amb el panell «Canviar» obert (clau data|franja)
@@ -300,8 +300,8 @@ const avisStrava = () => (missatgeStrava ? `<div class="avis ${missatgeStrava.cl
 
 // ---------- vistes ----------
 // ---------- creatina ----------
-const CREATINA_INICI = '2027-01-01';
-const CREATINA_CARREGA_FINS = '2027-01-28';
+const CREATINA_INICI = '2026-12-30';
+const CREATINA_CARREGA_FINS = '2027-01-26';
 function creatina(data) {
   if (data < CREATINA_INICI) return null;
   const dosi = data <= CREATINA_CARREGA_FINS ? { g: '5 g', txt: 'un cacet i mig' } : { g: '3,5 g', txt: 'un cacet' };
