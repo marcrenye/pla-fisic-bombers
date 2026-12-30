@@ -6,7 +6,7 @@ import { creaForca } from './forca.js';
 import { exercicisDelPas, dibuixos } from './exercicis.js';
 import { iniciaArrossegar } from './arrossega.js';
 
-const VERSIO = '2.8';
+const VERSIO = '2.9';
 const $app = document.getElementById('app');
 let pla = null;
 let obert = null;            // sessió amb el panell «Canviar» obert (clau data|franja)
@@ -307,7 +307,9 @@ function creatina(data) {
   const dosi = data <= CREATINA_CARREGA_FINS ? { g: '5 g', txt: 'un cacet i mig' } : { g: '3,5 g', txt: 'un cacet' };
   return { ...dosi, presa: !!store.llegeix('creatina', data) };
 }
-const BETA_INICI = '2027-01-01';
+// Primera presa: el sopar del 30/12 (les pastilles van arribar aquell vespre); l'esmorzar, des de l'endemà
+const BETA_INICI = '2026-12-30';
+const BETA_PRESES = (data) => (data === BETA_INICI ? ['sopar'] : ['esmorzar', 'sopar']);
 const BETA_FI = '2027-03-31';
 const COMPRA_BETA = '2027-01-15';
 function xipSuplement({ accio, data, presa, titol, detall, cls = '' }) {
@@ -350,19 +352,19 @@ function xipCreatina(data) {
   if (rep) xips.push(rep);
   if (c) xips.push(xipSuplement({ accio: 'creatina', data, presa: c.presa, titol: `Creatina ${c.g}`, detall: c.txt }));
   if (data >= BETA_INICI && data <= BETA_FI) {
-    ['esmorzar', 'sopar'].forEach((m) => xips.push(xipSuplement({ accio: `beta-${m}`, data, presa: !!store.llegeix('betaalanina', `${data}|${m}`),
+    BETA_PRESES(data).forEach((m) => xips.push(xipSuplement({ accio: `beta-${m}`, data, presa: !!store.llegeix('betaalanina', `${data}|${m}`),
       titol: 'Beta-alanina', detall: `${m} · 2`, cls: 'beta' })));
   }
   if (data === COMPRA_BETA) {
     const fet = !!store.llegeix('recordatoris', 'compra-beta');
     xips.push(`<button class="xip-sup compra ${fet ? 'presa' : ''}" type="button" data-accio="compra-beta" aria-pressed="${fet}">
-      <span class="caixa" aria-hidden="true">${fet ? '✓' : ''}</span><span><strong>Comprar 2 pots de beta-alanina</strong> <small>el primer s'acaba el 30 de gener</small></span></button>`);
+      <span class="caixa" aria-hidden="true">${fet ? '✓' : ''}</span><span><strong>Comprar 2 pots de beta-alanina</strong> <small>el primer s'acaba el 29 de gener</small></span></button>`);
   }
   return xips.length ? `<div class="suplements">${xips.join('')}</div>` : '';
 }
 function avisCompra() {
-  if (avui() < COMPRA_BETA || avui() > '2027-01-30' || store.llegeix('recordatoris', 'compra-beta')) return '';
-  return `<div class="avis"><span>🛒 <strong>Recordatori:</strong> compra 2 pots més de beta-alanina (Crown Slow Absorption, 120 pastilles). El primer s'acaba el 30 de gener.</span>
+  if (avui() < COMPRA_BETA || avui() > '2027-01-29' || store.llegeix('recordatoris', 'compra-beta')) return '';
+  return `<div class="avis"><span>🛒 <strong>Recordatori:</strong> compra 2 pots més de beta-alanina (Crown Slow Absorption, 120 pastilles). El primer s'acaba el 29 de gener.</span>
     <button class="btn petit" data-accio="compra-beta">Ja els he comprat</button></div>`;
 }
 
@@ -417,8 +419,8 @@ function vistaSetmana(n) {
     ${(() => { const dies = s.dies.filter((d) => creatina(d.data) && d.data <= avui()); if (!dies.length) return '';
       const preses = dies.filter((d) => creatina(d.data).presa).length;
       const betaDies = dies.filter((d) => d.data >= BETA_INICI);
-      const betaPreses = betaDies.reduce((a, d) => a + ['esmorzar', 'sopar'].filter((m) => store.llegeix('betaalanina', `${d.data}|${m}`)).length, 0);
-      const betaTxt = betaDies.length ? ` · Beta-alanina ${betaPreses} / ${betaDies.length * 2} preses` : '';
+      const betaPreses = betaDies.reduce((a, d) => a + BETA_PRESES(d.data).filter((m) => store.llegeix('betaalanina', `${d.data}|${m}`)).length, 0);
+      const betaTxt = betaDies.length ? ` · Beta-alanina ${betaPreses} / ${betaDies.reduce((a, d) => a + BETA_PRESES(d.data).length, 0)} preses` : '';
       return `<div class="xifra"><span>Suplements</span><strong>Creatina ${preses} / ${dies.length} dies</strong><small>${betaTxt ? betaTxt.slice(3) + '. ' : ''}${avui() <= CREATINA_CARREGA_FINS ? `Fins al ${dataTxt(CREATINA_CARREGA_FINS)}, 5 g al dia. Després, 3,5 g.` : '3,5 g al dia (un cacet), també el dia de la prova.'}</small></div>`; })()}
     ${(() => { const r = reposEstat(avui()); return `<div class="xifra ${r.alta ? 'alerta' : ''}"><span>FC en repòs avui</span><strong>${r.valor ?? '—'} ppm</strong><small>${r.alta ? `+${r.dif} sobre el teu normal (${r.normal}): avui només Z2 suau.` : r.normal ? `El teu normal: ${r.normal} ppm.` : 'El normal sortirà quan en tinguis 3 dies.'}</small></div>`; })()}
   </div>`;
