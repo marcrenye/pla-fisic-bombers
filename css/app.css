@@ -474,3 +474,16 @@ body.arrossegant, body.arrossegant * { cursor: grabbing !important; -webkit-user
 @keyframes actu { to { transform: rotate(360deg); } }
 @media (max-width: 600px) { .actu { width: 34px; height: 30px; } }
 .btn.strava:disabled { background: #F3D3C2; border-color: #F3D3C2; color: #8A5A40; cursor: default; }
+/* FC en repòs al calendari */
+.xip-sup.repos { flex-direction: row; flex-wrap: wrap; row-gap: 4px; text-align: left; margin: 0; font-weight: 400; cursor: text; border-color: #9DC3D8; background: #EEF6FA; color: #164A63; }
+.xip-sup.repos small { color: #3F6E85; }
+.xip-sup.repos .caixa { border-color: #3D86AA; }
+.xip-sup.repos.presa { border-style: solid; background: #E1EFF6; }
+.xip-sup.repos.presa .caixa { background: #2C7398; border-color: #2C7398; }
+.xip-sup.repos.alta { border-color: #D9534F; background: #FDEDEC; color: #7A1F1C; }
+.xip-sup.repos.alta small { color: #A3302B; font-weight: 600; }
+.xip-sup.repos.alta .caixa { background: #C0392B; border-color: #C0392B; }
+.repos-txt { flex: 1 1 130px; min-width: 0; }
+.repos-camp { display: inline-flex; align-items: center; gap: 4px; font-size: 13px; flex: none; margin-left: auto; }
+.repos-camp input { width: 48px; min-height: 0; height: 30px; padding: 2px 4px; font: inherit; font-weight: 700; text-align: center; border: 1px solid #9DC3D8; border-radius: 8px; background: #fff; }
+.xifra.alerta { border-color: #D9534F; background: #FDEDEC; }

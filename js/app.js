@@ -6,7 +6,7 @@ import { creaForca } from './forca.js';
 import { exercicisDelPas, dibuixos } from './exercicis.js';
 import { iniciaArrossegar } from './arrossega.js';
 
-const VERSIO = '2.7';
+const VERSIO = '2.8';
 const $app = document.getElementById('app');
 let pla = null;
 let obert = null;            // sessió amb el panell «Canviar» obert (clau data|franja)
@@ -317,9 +317,37 @@ function xipSuplement({ accio, data, presa, titol, detall, cls = '' }) {
     <span><strong>${titol}</strong> <small>${detall}</small></span>
   </button>`;
 }
+// ---------- FC en repòs ----------
+// El normal és la mediana de les últimes 7 mesures dels 14 dies anteriors (cal tenir-ne almenys 3)
+function reposNormal(data) {
+  const t = Date.parse(data);
+  const vals = store.entrades('repos').filter(([x, e]) => x < data && t - Date.parse(x) <= 14 * 864e5 && Number(e.valor))
+    .sort((a, b) => a[0].localeCompare(b[0])).slice(-7).map(([, e]) => Number(e.valor)).sort((a, b) => a - b);
+  if (vals.length < 3) return null;
+  const m = Math.floor(vals.length / 2);
+  return vals.length % 2 ? vals[m] : Math.round((vals[m - 1] + vals[m]) / 2);
+}
+function reposEstat(data) {
+  const valor = Number(store.llegeix('repos', data)?.valor) || null;
+  const normal = reposNormal(data);
+  const dif = valor && normal ? valor - normal : null;
+  return { valor, normal, dif, alta: dif != null && dif >= 5 };
+}
+function xipRepos(data) {
+  if (data > avui() || data < pla.comenca) return '';
+  const r = reposEstat(data);
+  return `<label class="xip-sup repos ${r.valor ? 'presa' : ''} ${r.alta ? 'alta' : ''}">
+    <span class="caixa" aria-hidden="true">${r.valor ? '✓' : ''}</span>
+    <span class="repos-txt"><strong>FC en repòs</strong> <small>${r.alta ? `+${r.dif} sobre el normal · avui només Z2 suau` : r.normal ? `normal: ${r.normal} ppm` : 'en llevar-te'}</small></span>
+    <span class="repos-camp"><input inputmode="numeric" data-accio="repos" data-data="${data}" value="${r.valor ?? ''}" placeholder="—" aria-label="FC en repòs del ${dataTxt(data)}"> ppm</span>
+  </label>`;
+}
+
 function xipCreatina(data) {
   const c = creatina(data);
   const xips = [];
+  const rep = xipRepos(data);
+  if (rep) xips.push(rep);
   if (c) xips.push(xipSuplement({ accio: 'creatina', data, presa: c.presa, titol: `Creatina ${c.g}`, detall: c.txt }));
   if (data >= BETA_INICI && data <= BETA_FI) {
     ['esmorzar', 'sopar'].forEach((m) => xips.push(xipSuplement({ accio: `beta-${m}`, data, presa: !!store.llegeix('betaalanina', `${data}|${m}`),
@@ -364,6 +392,7 @@ function vistaSetmana(n) {
   </header>
   <p class="ajuda pista-arrossega">Per moure una sessió, mantén-la premuda i arrossega-la a un altre dia. Si la portes a «Setmana següent», canvia de setmana.</p>
   ${intercanvi ? `<div class="avis info">Tria a quina sessió vols posar «${esc(sessio(...intercanvi.split('|')).titol)}» i prem <strong>Posar aquí</strong>. <button class="btn petit" data-accio="cancela">Cancel·lar</button></div>` : ''}
+  ${(() => { const e = reposEstat(avui()); return e.alta && s.dies.some((d) => d.data === avui()) ? `<div class="avis"><span>❤️ <strong>FC en repòs alta avui: ${e.valor} ppm (+${e.dif} sobre el teu normal).</strong> Encara no t'has recuperat del tot: si avui tens una sessió dura, canvia-la per Z2 suau o descansa.</span></div>` : ''; })()}
   ${forca.avisEnMarxa()}
   ${avisCompra()}
   ${av.map((a) => `<div class="avis">${esc(a)}</div>`).join('')}
@@ -391,7 +420,7 @@ function vistaSetmana(n) {
       const betaPreses = betaDies.reduce((a, d) => a + ['esmorzar', 'sopar'].filter((m) => store.llegeix('betaalanina', `${d.data}|${m}`)).length, 0);
       const betaTxt = betaDies.length ? ` · Beta-alanina ${betaPreses} / ${betaDies.length * 2} preses` : '';
       return `<div class="xifra"><span>Suplements</span><strong>Creatina ${preses} / ${dies.length} dies</strong><small>${betaTxt ? betaTxt.slice(3) + '. ' : ''}${avui() <= CREATINA_CARREGA_FINS ? `Fins al ${dataTxt(CREATINA_CARREGA_FINS)}, 5 g al dia. Després, 3,5 g.` : '3,5 g al dia (un cacet), també el dia de la prova.'}</small></div>`; })()}
-    <div class="xifra"><span>FC en repòs avui</span><strong>${store.llegeix('repos', avui())?.valor ?? '—'} ppm</strong><small><a href="#/dia/${avui()}/mati">Apunta-la a la sessió del matí</a></small></div>
+    ${(() => { const r = reposEstat(avui()); return `<div class="xifra ${r.alta ? 'alerta' : ''}"><span>FC en repòs avui</span><strong>${r.valor ?? '—'} ppm</strong><small>${r.alta ? `+${r.dif} sobre el teu normal (${r.normal}): avui només Z2 suau.` : r.normal ? `El teu normal: ${r.normal} ppm.` : 'El normal sortirà quan en tinguis 3 dies.'}</small></div>`; })()}
   </div>`;
 }
 
@@ -476,7 +505,8 @@ function vistaDia(data, franja) {
       <label>En llevar-te, abans d'aixecar-te<input name="valor" inputmode="numeric" value="${esc(repos?.valor ?? '')}" placeholder="ppm"></label>
       <button class="btn primari" type="submit">Desar</button>
     </form>
-    <p class="ajuda">Si un dia surt 5-7 ppm per sobre del normal, aquell dia fes només Z2 suau.</p>
+    ${(() => { const e = reposEstat(data); return e.alta ? `<div class="avis"><span><strong>+${e.dif} ppm sobre el teu normal (${e.normal}).</strong> Encara no t'has recuperat: avui fes només Z2 suau o descansa.</span></div>`
+      : `<p class="ajuda">${e.normal ? `El teu normal: ${e.normal} ppm. ` : ''}Si un dia surt 5 ppm o més per sobre del normal, l'app t'avisarà: aquell dia, només Z2 suau.</p>`; })()}
   </section>` : ''}
 
   ${!r.feta && !s.anulada && (s.tipus !== 'descans' || s.canviada) ? `<section class="bloc gris">
@@ -827,6 +857,14 @@ document.addEventListener('click', async (ev) => {
 document.addEventListener('change', async (ev) => {
   const el = ev.target;
   drive.toca();
+  if (el.dataset.accio === 'repos') {
+    const v = num(el.value);
+    if (v && v >= 30 && v <= 120) store.posa('repos', el.dataset.data, { valor: Math.round(v) });
+    else if (!el.value.trim()) store.esborra('repos', el.dataset.data);
+    else { alert('Escriu les pulsacions en repòs (entre 30 i 120).'); return; }
+    render();
+    return;
+  }
   if (el.dataset.accio === 'pes') {
     const r = store.llegeix('registre', el.dataset.clau) || {};
     const pesos = { ...(r.pesos || {}) };
