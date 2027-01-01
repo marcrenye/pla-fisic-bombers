@@ -6,7 +6,7 @@ import { creaForca } from './forca.js';
 import { exercicisDelPas, dibuixos } from './exercicis.js';
 import { iniciaArrossegar } from './arrossega.js';
 
-const VERSIO = '2.9';
+const VERSIO = '2.10';
 const $app = document.getElementById('app');
 let pla = null;
 let obert = null;            // sessió amb el panell «Canviar» obert (clau data|franja)
@@ -309,7 +309,10 @@ function creatina(data) {
 }
 // Primera presa: el sopar del 30/12 (les pastilles van arribar aquell vespre); l'esmorzar, des de l'endemà
 const BETA_INICI = '2026-12-30';
-const BETA_PRESES = (data) => (data === BETA_INICI ? ['sopar'] : ['esmorzar', 'sopar']);
+// Des de l'1/1/2027 (petició d'en Marc), les 2 de l'esmorzar es reparteixen: 1 a l'esmorzar i 1 al dinar
+const BETA_REPARTIT = '2027-01-01';
+const BETA_PRESES = (data) => (data === BETA_INICI ? ['sopar'] : data >= BETA_REPARTIT ? ['esmorzar', 'dinar', 'sopar'] : ['esmorzar', 'sopar']);
+const betaPastilles = (data, m) => (data >= BETA_REPARTIT && m !== 'sopar' ? 1 : 2);
 const BETA_FI = '2027-03-31';
 const COMPRA_BETA = '2027-01-15';
 function xipSuplement({ accio, data, presa, titol, detall, cls = '' }) {
@@ -353,7 +356,7 @@ function xipCreatina(data) {
   if (c) xips.push(xipSuplement({ accio: 'creatina', data, presa: c.presa, titol: `Creatina ${c.g}`, detall: c.txt }));
   if (data >= BETA_INICI && data <= BETA_FI) {
     BETA_PRESES(data).forEach((m) => xips.push(xipSuplement({ accio: `beta-${m}`, data, presa: !!store.llegeix('betaalanina', `${data}|${m}`),
-      titol: 'Beta-alanina', detall: `${m} · 2`, cls: 'beta' })));
+      titol: 'Beta-alanina', detall: `${m} · ${betaPastilles(data, m)}`, cls: 'beta' })));
   }
   if (data === COMPRA_BETA) {
     const fet = !!store.llegeix('recordatoris', 'compra-beta');
@@ -836,7 +839,7 @@ document.addEventListener('click', async (ev) => {
     if (store.llegeix('creatina', dd)) store.esborra('creatina', dd); else store.posa('creatina', dd, { presa: true });
     render();
   }
-  else if (accio === 'beta-esmorzar' || accio === 'beta-sopar') {
+  else if (accio === 'beta-esmorzar' || accio === 'beta-dinar' || accio === 'beta-sopar') {
     const k = `${el.dataset.data}|${accio.slice(5)}`;
     if (store.llegeix('betaalanina', k)) store.esborra('betaalanina', k); else store.posa('betaalanina', k, { presa: true });
     render();
